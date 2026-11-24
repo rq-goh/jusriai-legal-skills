@@ -1,0 +1,1871 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jusriai.local/generation/assembly-model.json",
+  "title": "Document Assembly Model [F011 STEP 27 PROPOSED - NOT APPROVED, NOT THE SHARED SCHEMA]",
+  "description": "Machine-readable structural contract for the fully resolved renderer-independent assembly produced by the generation engine. Legal wording is opaque run text. No condition, calculation, repeat directive or renderer decision is executable here.",
+  "type": "object",
+  "$ref": "#/$defs/document",
+  "x-registry-version": "1.2.0",
+  "x-source": "knowledge/shared/generation/document-assembly-model.md",
+  "x-contract": "knowledge/shared/generation/assembly-contract.md",
+  "x-renderer-contract": "knowledge/shared/rendering/renderer-contract.md",
+  "x-matter-schema": "knowledge/shared/schemas/matter.schema.json",
+  "x-condition-model": "knowledge/shared/generation/condition-model.json",
+  "x-calculation-registry": "knowledge/shared/calculations/calculation.rules.json",
+  "x-validation-registry": "knowledge/shared/validation/validation.rules.json",
+  "x-catalogue": {
+    "catalogue_groups": 11,
+    "kind_bearing_node_types": 19,
+    "groups": {
+      "document": [
+        "document"
+      ],
+      "section": [
+        "section",
+        "header",
+        "footer"
+      ],
+      "paragraph": [
+        "paragraph"
+      ],
+      "run": [
+        "run"
+      ],
+      "numbered_paragraph": [
+        "numbered_paragraph"
+      ],
+      "numbering": [
+        "numbering_definition",
+        "numbering_instance"
+      ],
+      "table": [
+        "table",
+        "row",
+        "cell"
+      ],
+      "signature_block": [
+        "signature_block"
+      ],
+      "manual_blank": [
+        "manual_blank",
+        "inline_manual_blank"
+      ],
+      "breaks_and_spacing": [
+        "page_break",
+        "spacer"
+      ],
+      "resolved_audit_wrappers": [
+        "resolved_conditional",
+        "resolved_repeat"
+      ]
+    }
+  },
+  "x-canonical-serialization": {
+    "encoding": "UTF-8",
+    "bom": false,
+    "newline": "LF",
+    "indent_spaces": 2,
+    "array_order": "preserve",
+    "object_key_order": "schema-defined first, then lexicographic for extension-free nested maps",
+    "null_policy": "optional properties are absent, never null",
+    "numeric_policy": "JSON numbers use invariant culture; integers have no decimal suffix",
+    "determinism": "No timestamp, random value, locale-specific formatting or ambient state is permitted."
+  },
+  "x-contract-emission": {
+    "generation_contract_version": "1.0.0",
+    "strip_everywhere": [
+      "trace",
+      "order"
+    ],
+    "document_metadata_from": [
+      "spec_version",
+      "matter_ref"
+    ],
+    "document_direct_fields": [
+      "kind",
+      "document_key",
+      "title",
+      "base_styles",
+      "required_styles",
+      "numbering_definitions",
+      "numbering_instances",
+      "sections"
+    ],
+    "numbered_paragraph": {
+      "kind": "paragraph",
+      "move": {
+        "numbering_instance_id": "numbering.instance_id",
+        "numbering_level": "numbering.level"
+      }
+    },
+    "manual_blank_strip": [
+      "prohibited_sources"
+    ],
+    "trace_to_renderer_id": "Before trace is stripped, trace.spec_block_id is copied to renderer id on nodes for which renderer-contract.md permits id. It is non-printing.",
+    "resolved_wrappers": "Preserved as transparent audit wrappers; no executable condition or repeat remains.",
+    "prohibition": "The emitter never formats, calculates, evaluates a condition, expands a repeat, invents wording or fills a manual blank.",
+    "signature_block_strip": [
+      "signer_role"
+    ],
+    "inline_manual_blank_strip": [
+      "prohibited_sources"
+    ]
+  },
+  "x-validation-checks": [
+    {
+      "id": "ASM-01",
+      "engine_check": 1,
+      "category": "ASSEMBLY_INCOMPLETE",
+      "name": "fully_resolved_structure",
+      "description": "Every included node is structurally valid, required properties are present, optional nulls are absent, sibling orders are explicit and contiguous."
+    },
+    {
+      "id": "ASM-02",
+      "engine_check": 2,
+      "category": "ASSEMBLY_INCOMPLETE",
+      "name": "no_unresolved_conditions",
+      "description": "No executable predicate, branch or condition operator survives into assembly. Audit condition_source strings are metadata only."
+    },
+    {
+      "id": "ASM-03",
+      "engine_check": 3,
+      "category": "SPEC_MAPPING_ERROR",
+      "name": "no_unresolved_legacy_fields",
+      "description": "No HotDocs token or legacy field alias occurs outside trace/audit metadata."
+    },
+    {
+      "id": "ASM-04",
+      "engine_check": 4,
+      "category": "INPUT_MISSING",
+      "name": "input_trace_available",
+      "description": "Every input canonical field named by an included node's trace resolves in the canonical matter, using repeat iteration context where applicable."
+    },
+    {
+      "id": "ASM-05",
+      "engine_check": 5,
+      "category": "CALCULATION_BLOCKED",
+      "name": "derived_trace_available",
+      "description": "Every derived canonical field named by an included node's trace is available, and declared calculation provenance names a producer of a consumed derived path."
+    },
+    {
+      "id": "ASM-06",
+      "engine_check": 6,
+      "category": "ASSEMBLY_INCOMPLETE",
+      "name": "manual_blanks_explicit",
+      "description": "Manual blanks are first-class manual_blank or inline_manual_blank nodes. Their prohibition flags and prohibited_sources remain intact."
+    },
+    {
+      "id": "ASM-07",
+      "engine_check": 7,
+      "category": "ASSEMBLY_INCOMPLETE",
+      "name": "block_order_matches_spec",
+      "description": "Flattened spec_block_id order matches the builder-supplied accepted specification order manifest."
+    },
+    {
+      "id": "ASM-08",
+      "engine_check": 8,
+      "category": "ASSEMBLY_INCOMPLETE",
+      "name": "repeat_expansion_complete",
+      "description": "Each resolved_repeat has exactly one iteration for each canonical collection entry, indexed 0..n-1 in source order."
+    },
+    {
+      "id": "ASM-09",
+      "engine_check": 9,
+      "category": "SPEC_MAPPING_ERROR",
+      "name": "numbering_references_resolve",
+      "description": "Every numbered_paragraph names a declared numbering instance; each instance names a declared definition and a valid level."
+    },
+    {
+      "id": "ASM-10",
+      "engine_check": 10,
+      "category": "ASSEMBLY_INCOMPLETE",
+      "name": "printed_money_traced",
+      "description": "Any node using a money rendering primitive has canonical field provenance and, for derived money, producer calculation provenance."
+    },
+    {
+      "id": "ASM-11",
+      "engine_check": 11,
+      "category": "ASSEMBLY_INCOMPLETE",
+      "name": "no_trace_text_leakage",
+      "description": "No trace metadata string is emitted as printed run text merely because it is trace metadata."
+    },
+    {
+      "id": "ASM-12",
+      "engine_check": 12,
+      "category": "DOCUMENT_CAPABILITY_EXCEEDED",
+      "name": "no_document_prohibited_data",
+      "description": "Document-specific prohibited data and foreign-document trace blocks do not appear in emitted content."
+    }
+  ],
+  "x-document-prohibitions": {
+    "F010": {
+      "forbidden_trace_document_ids": [
+        "F011",
+        "F050",
+        "F055",
+        "F060"
+      ],
+      "forbidden_canonical_prefixes": [
+        "document_specific.f011"
+      ],
+      "notes": [
+        "No no_top occupancy branch, no F011 assignment/developer content, no f010v2 wording."
+      ],
+      "forbidden_canonical_value_matches": {
+        "property.occupancy": [
+          "no_top"
+        ]
+      }
+    },
+    "F011": {
+      "forbidden_trace_document_ids": [
+        "F010",
+        "F050",
+        "F055",
+        "F060"
+      ],
+      "forbidden_canonical_prefixes": [
+        "vendors.addresses_joined"
+      ],
+      "notes": [
+        "No F010-only content."
+      ]
+    },
+    "F050": {
+      "forbidden_trace_document_ids": [
+        "F010",
+        "F011",
+        "F055",
+        "F060"
+      ],
+      "forbidden_canonical_prefixes": [
+        "cpf_refunds",
+        "loan_redemptions",
+        "agent",
+        "completion.vendor_solicitor_bills_amount",
+        "stakeholder_monies",
+        "completion_account.vendor"
+      ],
+      "notes": [
+        "No vendor-account CPF, loan, agent, solicitor-bills or stakeholding content, even when populated on the matter."
+      ]
+    },
+    "F055": {
+      "forbidden_trace_document_ids": [
+        "F010",
+        "F011",
+        "F050",
+        "F060"
+      ],
+      "forbidden_canonical_paths": [
+        "apportionments.property_tax.monthly_amount",
+        "apportionments.property_tax.whole_months",
+        "apportionments.property_tax.first_partial_numerator",
+        "apportionments.property_tax.first_partial_denominator",
+        "apportionments.property_tax.final_partial_numerator",
+        "apportionments.property_tax.final_partial_denominator",
+        "apportionments.maintenance.whole_months",
+        "apportionments.maintenance.first_partial_numerator",
+        "apportionments.maintenance.first_partial_denominator",
+        "apportionments.maintenance.final_partial_numerator",
+        "apportionments.maintenance.final_partial_denominator"
+      ],
+      "notes": [
+        "F055 uses apportionment amounts but must not print F050's monthly property-tax figure or month/day decomposition. F055 row order is separately enforced by ASM-07."
+      ]
+    },
+    "F060": {
+      "forbidden_trace_document_ids": [
+        "F010",
+        "F011",
+        "F050",
+        "F055"
+      ],
+      "forbidden_canonical_prefixes": [
+        "completion_account",
+        "cpf_refunds",
+        "loan_redemptions",
+        "agent",
+        "stakeholder_monies"
+      ],
+      "forbidden_calculation_ids": [
+        "CALC-001",
+        "CALC-002",
+        "CALC-003",
+        "CALC-004",
+        "CALC-005",
+        "CALC-006",
+        "CALC-007",
+        "CALC-008",
+        "CALC-009",
+        "CALC-010",
+        "CALC-011",
+        "CALC-012",
+        "CALC-013",
+        "CALC-014",
+        "CALC-015",
+        "CALC-016",
+        "CALC-017",
+        "CALC-018",
+        "CALC-019",
+        "CALC-020",
+        "CALC-021",
+        "CALC-022",
+        "CALC-023",
+        "CALC-025"
+      ],
+      "notes": [
+        "CALC-024 joined names is the only allowed calculation provenance. No amount or populated payment/banking value may appear.",
+        "F060-L-01 is an intentional open date blank and is not hard-prohibited. F060-P-01 to F060-P-05 are the five hard-prohibited payment blanks."
+      ],
+      "forbid_money_trace": true,
+      "forbid_populated_manual_blank": true,
+      "hard_prohibited_manual_blank_ids": [
+        "F060-P-01",
+        "F060-P-02",
+        "F060-P-03",
+        "F060-P-04",
+        "F060-P-05"
+      ],
+      "allowed_unbound_manual_blank_ids": [
+        "F060-L-01"
+      ]
+    }
+  },
+  "$defs": {
+    "trace": {
+      "type": "object",
+      "properties": {
+        "document_id": {
+          "type": "string",
+          "enum": [
+            "F010",
+            "F011",
+            "F050",
+            "F055",
+            "F060",
+            "SYNTHETIC"
+          ]
+        },
+        "spec_block_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "clause_or_row_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fragment_id": {
+          "type": "string",
+          "pattern": "^FRAG-[0-9]{3}$"
+        },
+        "canonical_fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "calculation_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^CALC-[0-9]{3}$"
+          },
+          "uniqueItems": true
+        },
+        "validation_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^VAL-(?:S|D)[0-9]{2}$"
+          },
+          "uniqueItems": true
+        },
+        "rendering_primitive_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^REN-[0-9]{3}$"
+          },
+          "uniqueItems": true
+        },
+        "condition_source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "wording_source": {
+          "type": "string",
+          "enum": [
+            "document_spec",
+            "shared_fragment",
+            "renderer_format"
+          ]
+        }
+      },
+      "required": [
+        "document_id",
+        "spec_block_id",
+        "canonical_fields",
+        "calculation_ids",
+        "validation_ids",
+        "rendering_primitive_ids",
+        "wording_source"
+      ],
+      "additionalProperties": false
+    },
+    "border": {
+      "oneOf": [
+        {
+          "const": "nil"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "style": {
+              "type": "string",
+              "minLength": 1
+            },
+            "size": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "color": {
+              "type": "string",
+              "pattern": "^(?:[0-9A-Fa-f]{6}|auto)$"
+            },
+            "space": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "style",
+            "size",
+            "color"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "cell_borders": {
+      "type": "object",
+      "properties": {
+        "top": {
+          "$ref": "#/$defs/border"
+        },
+        "bottom": {
+          "$ref": "#/$defs/border"
+        },
+        "left": {
+          "$ref": "#/$defs/border"
+        },
+        "right": {
+          "$ref": "#/$defs/border"
+        }
+      },
+      "required": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ],
+      "additionalProperties": false
+    },
+    "paragraph_borders": {
+      "type": "object",
+      "properties": {
+        "top": {
+          "$ref": "#/$defs/border"
+        },
+        "bottom": {
+          "$ref": "#/$defs/border"
+        },
+        "left": {
+          "$ref": "#/$defs/border"
+        },
+        "right": {
+          "$ref": "#/$defs/border"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "tab_stop": {
+      "type": "object",
+      "properties": {
+        "position": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "alignment": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right",
+            "center",
+            "decimal",
+            "bar"
+          ]
+        },
+        "leader": {
+          "type": "string",
+          "enum": [
+            "none",
+            "dot",
+            "hyphen",
+            "underscore"
+          ]
+        }
+      },
+      "required": [
+        "position",
+        "alignment",
+        "leader"
+      ],
+      "additionalProperties": false
+    },
+    "list_level": {
+      "type": "object",
+      "properties": {
+        "level": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "decimal",
+            "lower_letter",
+            "upper_letter",
+            "lower_roman",
+            "bullet"
+          ]
+        },
+        "text_pattern": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start_at": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "indent": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hanging_indent": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "alignment": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right"
+          ]
+        }
+      },
+      "required": [
+        "level",
+        "format",
+        "text_pattern",
+        "start_at",
+        "indent",
+        "hanging_indent",
+        "alignment"
+      ],
+      "additionalProperties": false
+    },
+    "level_override": {
+      "type": "object",
+      "properties": {
+        "level": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "start_at": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "level",
+        "start_at"
+      ],
+      "additionalProperties": false
+    },
+    "iteration": {
+      "type": "object",
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        }
+      },
+      "required": [
+        "index",
+        "blocks"
+      ],
+      "additionalProperties": false
+    },
+    "document": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "document"
+        },
+        "trace": {
+          "$ref": "#/$defs/trace"
+        },
+        "order": {
+          "const": 0
+        },
+        "document_key": {
+          "type": "string",
+          "enum": [
+            "option-to-purchase",
+            "option-under-development",
+            "completion-account-purchaser",
+            "completion-account-vendor",
+            "sale-proceeds-authority",
+            "synthetic-assembly"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "base_styles": {
+          "type": "string",
+          "minLength": 1
+        },
+        "spec_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "matter_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "required_styles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "numbering_definitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/numbering_definition"
+          }
+        },
+        "numbering_instances": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/numbering_instance"
+          }
+        },
+        "sections": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/section"
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "trace",
+        "order",
+        "document_key",
+        "title",
+        "base_styles",
+        "spec_version",
+        "matter_ref",
+        "required_styles",
+        "sections"
+      ],
+      "additionalProperties": false
+    },
+    "section": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "section"
+        },
+        "trace": {
+          "$ref": "#/$defs/trace"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "page_width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "page_height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "margin_top": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "margin_bottom": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "margin_left": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "margin_right": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "header": {
+          "$ref": "#/$defs/header"
+        },
+        "footer": {
+          "$ref": "#/$defs/footer"
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        },
+        "header_distance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5000
+        },
+        "footer_distance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5000
+        }
+      },
+      "required": [
+        "kind",
+        "trace",
+        "order",
+        "page_width",
+        "page_height",
+        "margin_top",
+        "margin_bottom",
+        "margin_left",
+        "margin_right",
+        "blocks"
+      ],
+      "additionalProperties": false
+    },
+    "header": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "header"
+        },
+        "trace": {
+          "$ref": "#/$defs/trace"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/header_paragraph"
+          }
+        },
+        "is_empty": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "trace",
+        "order",
+        "blocks",
+        "is_empty"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "is_empty": {
+                "const": true
+              }
+            },
+            "required": [
+              "is_empty"
+            ]
+          },
+          "then": {
+            "properties": {
+              "blocks": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "footer": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "footer"
+        },
+        "trace": {
+          "$ref": "#/$defs/trace"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        },
+        "is_empty": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "trace",
+        "order",
+        "blocks",
+        "is_empty"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "is_empty": {
+                "const": true
+              }
+            },
+            "required": [
+              "is_empty"
+            ]
+          },
+          "then": {
+            "properties": {
+              "blocks": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "paragraph": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "paragraph"
+        },
+        "trace": {
+          "$ref": "#/$defs/trace"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "runs": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/run"
+              },
+              {
+                "$ref": "#/$defs/inline_manual_blank"
+              }
+            ]
+          }
+        },
+        "style": {
+          "type": "string",
+          "minLength": 1
+        },
+        "alignment": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right",
+            "center",
+            "justify"
+          ]
+        },
+        "indent_left": {
+          "type": "integer"
+        },
+        "indent_right": {
+          "type": "integer"
+        },
+        "indent_first_line": {
+          "type": "integer"
+        },
+        "space_before": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "space_after": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tab_stops": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tab_stop"
+          }
+        },
+        "borders": {
+          "$ref": "#/$defs/paragraph_borders"
+        },
+        "keep_with_next": {
+          "type": "boolean"
+        },
+        "keep_together": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "trace",
+        "order",
+        "runs"
+      ],
+      "additionalProperties": false
+    },
+    "run": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "run"
+        },
+        "trace": {
+          "$ref": "#/$defs/trace"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "text": {
+          "type": "string"
+        },
+        "bold": {
+          "type": "boolean"
+        },
+        "italic": {
+          "type": "boolean"
+        },
+        "underline": {
+          "type": "boolean"
+        },
+        "break_before": {
+          "type": "string",
+          "enum": [
+            "line",
+            "page"
+          ]
+        },
+        "tab_before": {
+          "type": "boolean"
+        },
+        "preserve_verbatim": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "trace",
+        "order",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "numbered_paragraph": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "numbered_paragraph"
+        },
+        "trace": {
+          "$ref": "#/$defs/trace"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "runs": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/run"
+              },
+              {
+                "$ref": "#/$defs/inline_manual_blank"
+              }
+            ]
+          }
+        },
+        "style": {
+          "type": "string",
+          "minLength": 1
+        },
+        "alignment": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right",
+            "center",
+            "justify"
+          ]
+        },
+        "indent_left": {
+          "type": "integer"
+        },
+        "indent_right": {
+          "type": "integer"
+        },
+        "indent_first_line": {
+          "type": "integer"
+        },
+        "space_before": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "space_after": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tab_stops": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tab_stop"
+          }
+        },
+        "borders": {
+          "$ref": "#/$defs/paragraph_borders"
+        },
+        "keep_with_next": {
+          "type": "boolean"
+        },
+        "keep_together": {
+          "type": "boolean"
+        },
+        "numbering_instance_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "numbering_level": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "kind",
+        "trace",
+        "order",
+        "runs",
+        "numbering_instance_id",
+        "numbering_level"
+      ],
+      "additionalProperties": false
+    },
+    "numbering_definition": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "numbering_definition"
+        },
+        "trace": {
+          "$ref": "#/$defs/trace"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "definition_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "levels": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/list_level"
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "trace",
+        "order",
+        "definition_id",
+        "levels"
+      ],
+      "additionalProperties": false
+    },
+    "numbering_instance": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "numbering_instance"
+        },
+        "trace": {
+          "$ref": "#/$defs/trace"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "instance_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "definition_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "level_overrides": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/level_override"
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "trace",
+        "order",
+        "instance_id",
+        "definition_id",
+        "level_overrides"
+      ],
+      "additionalProperties": false
+    },
+    "table": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "table"
+        },
+        "trace": {
+          "$ref": "#/$defs/trace"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "column_widths": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "layout": {
+          "type": "string",
+          "enum": [
+            "fixed",
+            "auto"
+          ]
+        },
+        "default_borders": {
+          "$ref": "#/$defs/cell_borders"
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/row"
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "trace",
+        "order",
+        "column_widths",
+        "layout",
+        "rows"
+      ],
+      "additionalProperties": false
+    },
+    "row": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "row"
+        },
+        "trace": {
+          "$ref": "#/$defs/trace"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cells": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/cell"
+          }
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "is_header": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "trace",
+        "order",
+        "cells"
+      ],
+      "additionalProperties": false
+    },
+    "cell": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "cell"
+        },
+        "trace": {
+          "$ref": "#/$defs/trace"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "grid_span": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "vertical_merge": {
+          "type": "string",
+          "enum": [
+            "start",
+            "continue"
+          ]
+        },
+        "borders": {
+          "$ref": "#/$defs/cell_borders"
+        },
+        "vertical_alignment": {
+          "type": "string",
+          "enum": [
+            "top",
+            "center",
+            "bottom"
+          ]
+        },
+        "blocks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "trace",
+        "order",
+        "width",
+        "borders",
+        "blocks"
+      ],
+      "additionalProperties": false
+    },
+    "signature_block": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "signature_block"
+        },
+        "trace": {
+          "$ref": "#/$defs/trace"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "form": {
+          "type": "string",
+          "enum": [
+            "table",
+            "paragraphs"
+          ]
+        },
+        "signer_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "signer_role": {
+          "type": "string",
+          "enum": [
+            "vendor",
+            "purchaser"
+          ]
+        },
+        "signing_space_lines": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "signature_rule": {
+          "type": "boolean"
+        },
+        "keep_together": {
+          "type": "boolean"
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "trace",
+        "order",
+        "form",
+        "signer_index",
+        "signer_role",
+        "signature_rule",
+        "blocks"
+      ],
+      "additionalProperties": false
+    },
+    "manual_blank": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "manual_blank"
+        },
+        "trace": {
+          "$ref": "#/$defs/trace"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "label": {
+          "type": "string"
+        },
+        "blank_style": {
+          "type": "string",
+          "enum": [
+            "underscore_run",
+            "open_space",
+            "none"
+          ]
+        },
+        "length": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "prohibited_to_populate": {
+          "type": "boolean"
+        },
+        "prohibited_sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "trace",
+        "order",
+        "label",
+        "blank_style",
+        "prohibited_to_populate"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "blank_style": {
+                "const": "underscore_run"
+              }
+            },
+            "required": [
+              "blank_style"
+            ]
+          },
+          "then": {
+            "required": [
+              "length"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "prohibited_to_populate": {
+                "const": true
+              }
+            },
+            "required": [
+              "prohibited_to_populate"
+            ]
+          },
+          "then": {
+            "required": [
+              "prohibited_sources"
+            ],
+            "properties": {
+              "prohibited_sources": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "page_break": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "page_break"
+        },
+        "trace": {
+          "$ref": "#/$defs/trace"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "kind",
+        "trace",
+        "order"
+      ],
+      "additionalProperties": false
+    },
+    "spacer": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "spacer"
+        },
+        "trace": {
+          "$ref": "#/$defs/trace"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "kind",
+        "trace",
+        "order",
+        "count"
+      ],
+      "additionalProperties": false
+    },
+    "resolved_conditional": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "resolved_conditional"
+        },
+        "trace": {
+          "$ref": "#/$defs/trace"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "condition_source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "included",
+            "omitted"
+          ]
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "trace",
+        "order",
+        "condition_source",
+        "outcome"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "const": "included"
+              }
+            },
+            "required": [
+              "outcome"
+            ]
+          },
+          "then": {
+            "required": [
+              "blocks"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "const": "omitted"
+              }
+            },
+            "required": [
+              "outcome"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "blocks"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "resolved_repeat": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "resolved_repeat"
+        },
+        "trace": {
+          "$ref": "#/$defs/trace"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "collection_source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "iterations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/iteration"
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "trace",
+        "order",
+        "collection_source",
+        "iterations"
+      ],
+      "additionalProperties": false
+    },
+    "block": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/paragraph"
+        },
+        {
+          "$ref": "#/$defs/numbered_paragraph"
+        },
+        {
+          "$ref": "#/$defs/table"
+        },
+        {
+          "$ref": "#/$defs/signature_block"
+        },
+        {
+          "$ref": "#/$defs/manual_blank"
+        },
+        {
+          "$ref": "#/$defs/page_break"
+        },
+        {
+          "$ref": "#/$defs/spacer"
+        },
+        {
+          "$ref": "#/$defs/resolved_conditional"
+        },
+        {
+          "$ref": "#/$defs/resolved_repeat"
+        }
+      ]
+    },
+    "inline_manual_blank": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "inline_manual_blank"
+        },
+        "trace": {
+          "$ref": "#/$defs/trace"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "blank_style": {
+          "type": "string",
+          "enum": [
+            "underscore_run",
+            "open_space",
+            "none"
+          ]
+        },
+        "length": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "prohibited_to_populate": {
+          "type": "boolean"
+        },
+        "prohibited_sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "trace",
+        "order",
+        "blank_style",
+        "prohibited_to_populate"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "blank_style": {
+                "const": "underscore_run"
+              }
+            },
+            "required": [
+              "blank_style"
+            ]
+          },
+          "then": {
+            "required": [
+              "length"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "prohibited_to_populate": {
+                "const": true
+              }
+            },
+            "required": [
+              "prohibited_to_populate"
+            ]
+          },
+          "then": {
+            "required": [
+              "prohibited_sources"
+            ],
+            "properties": {
+              "prohibited_sources": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "field": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "field"
+        },
+        "trace": {
+          "$ref": "#/$defs/trace"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "field_type": {
+          "const": "PAGE"
+        },
+        "instruction": {
+          "const": "PAGE"
+        }
+      },
+      "required": [
+        "kind",
+        "trace",
+        "order",
+        "field_type",
+        "instruction"
+      ],
+      "additionalProperties": false
+    },
+    "header_paragraph": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "paragraph"
+        },
+        "trace": {
+          "$ref": "#/$defs/trace"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "runs": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/run"
+              },
+              {
+                "$ref": "#/$defs/inline_manual_blank"
+              },
+              {
+                "$ref": "#/$defs/field"
+              }
+            ]
+          }
+        },
+        "style": {
+          "type": "string",
+          "minLength": 1
+        },
+        "alignment": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right",
+            "center",
+            "justify"
+          ]
+        },
+        "indent_left": {
+          "type": "integer"
+        },
+        "indent_right": {
+          "type": "integer"
+        },
+        "indent_first_line": {
+          "type": "integer"
+        },
+        "space_before": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "space_after": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tab_stops": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tab_stop"
+          }
+        },
+        "borders": {
+          "$ref": "#/$defs/paragraph_borders"
+        },
+        "keep_with_next": {
+          "type": "boolean"
+        },
+        "keep_together": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "trace",
+        "order",
+        "runs"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "x-document-keys": {
+    "production": [
+      "option-to-purchase",
+      "option-under-development",
+      "completion-account-purchaser",
+      "completion-account-vendor",
+      "sale-proceeds-authority"
+    ],
+    "test_only": [
+      "synthetic-assembly"
+    ]
+  }
+}

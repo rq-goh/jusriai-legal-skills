@@ -1,0 +1,45 @@
+﻿JUSRIAI V2 — WORK SESSION CHECKPOINT
+Date: 17 November 2026
+Machine: HAZEL
+Project: C:\Projects\jusriai-legal-skills
+
+PHASE 9 STATUS
+
+Gate A — Regression testing: PASSED
+- All nine test suites exited successfully.
+- Previously recorded result: 452 checks/fixture outcomes, subject to schema counting distinction.
+
+Gate B — JSON Schema verification: PASSED
+- Ajv 8 installed locally.
+- ajv-formats installed locally.
+- Draft 2020-12 meta-schema validation: PASS.
+- Schema compilation: PASS.
+- Four valid fixtures accepted.
+- Eight invalid fixtures rejected.
+- Four calendar date controls passed.
+
+Gate C — Documentation: PASSED (closed 17 November 2026)
+- The original Phase 9 local backup was recorded at:
+  %TEMP%\jusriAI-gateC-backup
+- Original files backed up locally:
+  CLAUDE.md
+  knowledge\shared\schemas\matter-schema-contract.md
+- Repository structure inspected during the original Gate C work.
+- On 17 November 2026, the proposed CLAUDE.md replacement was approved and applied to the Google Drive master in place. It now describes the populated migration project rather than an empty scaffold.
+- On 17 November 2026, the approved update to matter-schema-contract.md §13 was applied to the Google Drive master in place. It records the previously completed Ajv Draft 2020-12 validation.
+- Both updated files were read back and checked against their approved proposals; their Google Drive file IDs were preserved.
+- Gate C documentation work is recorded as closed. Gate A and Gate B results above are historical checkpoint results; they were not rerun during this documentation update.
+
+IMPORTANT
+- Phase 9 Gates A, B and C are recorded as passed, based on the evidence described above.
+- Do not rerun Phase 9 unnecessarily; rerun relevant checks if future changes require them.
+- The unpacked Google Drive folder jusriai-legal-skills is the designated master:
+  https://drive.google.com/drive/folders/1YPiJ9_PZsWi8T3C1dD10D-lNT2XrHWfh
+- The local HAZEL project path and backup above document the original testing environment, not a second authoritative source.
+- No builders, JSON schemas, test fixtures or sharing permissions were changed to close Gate C.
+
+ENVIRONMENT
+- Node.js v26.13.1
+- npm 11.20.0
+- Ajv 8.20.0
+- ajv-formats 3.0.1
