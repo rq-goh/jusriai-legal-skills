@@ -1,0 +1,1059 @@
+{
+  "registry_version": "1.0.0",
+  "title": "Canonical Calculation Registry",
+  "description": "Machine-readable form of knowledge/shared/calculations/calculation-rules.md. Authoritative for future runtime implementation. Contains no executable code and no expression language: every step names one algorithm from the closed catalogue below and supplies typed parameters.",
+  "x-source": "knowledge/shared/calculations/calculation-rules.md",
+  "x-matter-schema": "https://jusriai.local/schemas/matter.schema.json",
+  "x-matter-schema-version": "1.0.0",
+  "x-validation-registry": "knowledge/shared/validation/validation.rules.json",
+
+  "conventions": {
+    "missing_input": "A calculation does not run on partial data. Where missing_input_behaviour is 'block', an unanswered required input leaves the output unset, reports the calculation blocked and names the field. No value is invented, inferred or defaulted.",
+    "zero_semantics": "The legacy ZERO(...) wrapper, preserved ONLY for the account line items in CALC-016 to CALC-022: an unanswered or inapplicable term contributes 0.00 rather than blocking. It does not apply to the option, deposit or completion calculations.",
+    "gated_lines": "Where a line is gated off (not tenanted, no MCST, not commercial, no agent) its amount is zero. Expressed here as a step's else_value, because the legacy template-side SET ... TO 0 is not migrated.",
+    "rounding": "TA-3. Intermediate arithmetic runs at full decimal precision. Rounding happens once, where a value becomes a money field: 2 decimal places, half-up. Statement totals are computed from the ROUNDED line items. Apportionment multipliers are never rounded - they are exact integer numerator/denominator pairs.",
+    "override": "'No' means derived and read-only, matching the legacy GRAY. A dual-mode pair is an input choice, not an override of a computed figure.",
+    "dates": "All date arithmetic is on calendar dates, date-only, no time and no timezone. Legacy DAYS FROM(a, b) means b - a; the reversed-argument defect at CALC-004 is not migrated.",
+    "no_overwrite": "Every step declares overwrite_policy. 'preserve_entered' means: if the output path already holds a value, the entered value stands, the step records preserved=true, and a computed value that differs is reported as a conflict rather than written."
+  },
+
+  "rounding_kinds": {
+    "none": "No rounding. Integers, dates, booleans, strings and exact fraction components.",
+    "money_2dp_half_up": "Money boundary. Round once to 2 decimal places, half-up.",
+    "percent_2dp_half_up": "Percentage boundary. Round once to 2 decimal places, half-up.",
+    "full_precision": "Held at full decimal precision for a downstream consumer; rounded only where printed."
+  },
+
+  "missing_input_kinds": {
+    "block": "An unanswered required input blocks the calculation and names the field.",
+    "block_line": "Blocks only the line being produced; other lines still compute.",
+    "zero": "ZERO() semantics: an unanswered term contributes 0.00.",
+    "none": "No inputs are required because nothing is derived."
+  },
+
+  "algorithms": {
+    "date_add_days": {
+      "params": { "base": "date path", "days": "integer path", "multiplier": "positive integer literal" },
+      "results": ["value"],
+      "description": "base + (days * multiplier) calendar days. multiplier 1 for a day count, 7 for a week count.",
+      "required_by": ["CALC-001", "CALC-003", "CALC-009"]
+    },
+    "date_diff_days": {
+      "params": { "from": "date path", "to": "date path" },
+      "results": ["value"],
+      "description": "to - from, in whole calendar days. Argument order is (from, to); the legacy reversed form is not migrated.",
+      "required_by": ["CALC-002", "CALC-004"]
+    },
+    "date_add_months_minus_day": {
+      "params": { "base": "date path", "months_from_billing_period": "billing_period enum path" },
+      "results": ["value"],
+      "description": "base + months_in_period months - 1 day, where months_in_period is 1 monthly, 3 quarterly, 6 half_yearly, 12 annual. Civil-calendar month addition clamps to the last valid day.",
+      "required_by": ["CALC-010"]
+    },
+    "percent_of": {
+      "params": { "base": "money path", "percent": "percent path", "divide_by": "positive integer literal, default 1" },
+      "results": ["value"],
+      "description": "base * percent / 100 / divide_by. divide_by 12 turns an annual charge into a monthly one.",
+      "required_by": ["CALC-005", "CALC-008", "CALC-011"]
+    },
+    "ratio_percent": {
+      "params": { "numerator": "money path", "denominator": "money path" },
+      "results": ["value"],
+      "description": "numerator * 100 / denominator. Blocks when the denominator is zero or absent.",
+      "required_by": ["CALC-007"]
+    },
+    "divide_by_billing_period": {
+      "params": { "amount": "money path", "billing_period": "billing_period enum path" },
+      "results": ["value"],
+      "description": "amount / months_in_period. The entered charge is the charge for one billing period, not a monthly figure.",
+      "required_by": ["CALC-011"]
+    },
+    "signed_sum": {
+      "params": { "terms": "array of { path, sign }", "zero_semantics": "boolean" },
+      "results": ["value"],
+      "description": "Sum of terms with per-term sign, in declared order. With zero_semantics true an absent term contributes 0.00; with false an absent term blocks. Signs come from calculation-rules.md and are never copied between documents.",
+      "required_by": ["CALC-006", "CALC-007", "CALC-019", "CALC-021", "CALC-022"]
+    },
+    "collection_sum": {
+      "params": { "projection": "repeat projection path", "zero_semantics": "boolean" },
+      "results": ["value"],
+      "description": "Sum over every entry of a repeat. An absent array sums to 0.00. Sums supplied amounts only; it never derives an entry amount.",
+      "required_by": ["CALC-016", "CALC-017"]
+    },
+    "copy": {
+      "params": { "from": "any path" },
+      "results": ["value"],
+      "description": "Copy a value unchanged. Combined with a step's when gate and else_value this expresses a conditional add-back or a gated base amount.",
+      "required_by": ["CALC-008", "CALC-020"]
+    },
+    "predicate_equals": {
+      "params": { "path": "any path", "equals": "literal" },
+      "results": ["value"],
+      "description": "Boolean: does the resolved value equal the literal. Absent resolves to false.",
+      "required_by": ["CALC-008"]
+    },
+    "apportionment_decomposition": {
+      "params": { "start_date": "date path [A]", "end_date": "date path [B]" },
+      "results": ["whole_months", "first_partial_numerator", "first_partial_denominator", "final_partial_numerator", "final_partial_denominator"],
+      "description": "CALC-012's five-case table. Exact integers only; the fraction pairs are never reduced to a rounded decimal. Requires [B] >= [A]; the guard is VAL-S15, not this algorithm.",
+      "required_by": ["CALC-012"]
+    },
+    "apportionment_amount": {
+      "params": { "monthly_amount": "money path", "whole_months": "integer path", "first_partial_numerator": "integer path", "first_partial_denominator": "integer path", "final_partial_numerator": "integer path", "final_partial_denominator": "integer path" },
+      "results": ["value"],
+      "description": "monthly_amount * (X + Y + Z), where Y and Z are exact fractions. Computed at full precision and rounded once to 2 dp half-up.",
+      "required_by": ["CALC-013", "CALC-014", "CALC-015"]
+    },
+    "collection_count": {
+      "params": { "collection": "array path" },
+      "results": ["value"],
+      "description": "Number of entries. An absent array counts as zero.",
+      "required_by": ["CALC-023"]
+    },
+    "collection_count_at_least": {
+      "params": { "collection": "array path", "min": "integer literal" },
+      "results": ["value"],
+      "description": "Boolean: does the array hold at least min entries.",
+      "required_by": ["CALC-023"]
+    },
+    "join_names": {
+      "params": { "projection": "repeat projection path", "separator": "literal", "final_separator": "literal" },
+      "results": ["value"],
+      "description": "Join in list order: one alone; two joined by final_separator; three or more separated by separator with final_separator before the last. Order is list order and is never sorted.",
+      "required_by": ["CALC-024"]
+    },
+    "flatten_lines": {
+      "params": { "path": "text path", "replacement": "literal" },
+      "results": ["value"],
+      "description": "Replace every line break with the replacement string. Line structure is data, so this is the only place it is collapsed.",
+      "required_by": ["CALC-025"]
+    },
+    "no_derivation": {
+      "params": {},
+      "results": [],
+      "description": "An explicit statement that nothing is computed. The rule exists to record that a derivation which the legacy dialog performed is deliberately NOT migrated. A step using it writes no output and must declare none.",
+      "required_by": ["CALC-018"]
+    }
+  },
+
+  "validation_gates": {
+    "description": "The calculation scheduler cooperates with validation.rules.json; it does not restate any validation condition. A CALC_DEPENDENT validation rule declares depends_on_calculations and blocks_calculations there, and this registry mirrors only the graph boundary so the scheduler can honour it.",
+    "source": "knowledge/shared/validation/validation.rules.json",
+    "gates": [
+      {
+        "validation_id": "VAL-S08",
+        "eligible_after": ["CALC-006"],
+        "blocks_calculations": [],
+        "on_failure": "stop_generation",
+        "note": "The deposit invariant becomes evaluable once CALC-006 has produced deposit.amount_payable_on_exercise. A failure blocks generation outright rather than a specific calculation."
+      },
+      {
+        "validation_id": "VAL-S15",
+        "eligible_after": ["CALC-009", "CALC-010"],
+        "blocks_calculations": ["CALC-012"],
+        "on_failure": "block_downstream",
+        "note": "[B] >= [A] must hold before CALC-012 decomposes the period. An unevaluated gate blocks CALC-012 exactly as a failed one does; the graph must not run past it."
+      }
+    ]
+  },
+
+  "document_calculations": {
+    "description": "Per-document calculation sets, taken verbatim from each accepted specification's calculation-IDs section. 'upstream' means the specification lists the calculation as supplying a value from another workflow rather than producing a figure in this document.",
+    "F010": { "source_section": "F010 §7", "uses": ["CALC-001","CALC-002","CALC-003","CALC-004","CALC-005","CALC-006","CALC-007","CALC-018","CALC-023","CALC-024","CALC-025"], "upstream": [], "not_used": ["CALC-008","CALC-009","CALC-010","CALC-011","CALC-012","CALC-013","CALC-014","CALC-015","CALC-016","CALC-017","CALC-019","CALC-020","CALC-021","CALC-022"] },
+    "F011": { "source_section": "F011 §7", "uses": ["CALC-001","CALC-002","CALC-003","CALC-004","CALC-005","CALC-006","CALC-007","CALC-018","CALC-023","CALC-024"], "upstream": [], "not_used": ["CALC-008","CALC-009","CALC-010","CALC-011","CALC-012","CALC-013","CALC-014","CALC-015","CALC-016","CALC-017","CALC-019","CALC-020","CALC-021","CALC-022","CALC-025"] },
+    "F050": { "source_section": "F050 §6", "uses": ["CALC-007","CALC-008","CALC-009","CALC-010","CALC-011","CALC-012","CALC-013","CALC-014","CALC-015","CALC-022"], "upstream": ["CALC-003","CALC-004"], "not_used": ["CALC-001","CALC-002","CALC-006","CALC-016","CALC-017","CALC-018","CALC-019","CALC-020","CALC-021","CALC-023","CALC-024","CALC-025"] },
+    "F055": { "source_section": "F055 §7", "uses": ["CALC-007","CALC-008","CALC-009","CALC-010","CALC-011","CALC-012","CALC-013","CALC-014","CALC-015","CALC-016","CALC-017","CALC-018","CALC-019","CALC-020","CALC-021"], "upstream": ["CALC-003","CALC-004"], "not_used": ["CALC-001","CALC-002","CALC-006","CALC-022","CALC-023","CALC-024","CALC-025"] },
+    "F060": { "source_section": "F060 §6", "uses": ["CALC-024"], "upstream": ["CALC-003","CALC-004"], "not_used": ["CALC-016","CALC-017","CALC-018","CALC-019","CALC-020","CALC-021","CALC-022"], "note": "F060 states no amount. No completion-account calculation is referenced and none is created for it." }
+  },
+
+  "rules": [
+    {
+      "id": "CALC-001",
+      "name": "Option expiry date from period",
+      "category": "option_period",
+      "applies_to": ["F010", "F011", "info"],
+      "inputs": ["option.date", "option.period_days"],
+      "outputs": ["option.expiry_date"],
+      "depends_on": [],
+      "validation_dependencies": [],
+      "missing_input_behaviour": "block",
+      "rounding": "none",
+      "override": "No - derived and read-only whenever the period is the entered side",
+      "steps": [
+        {
+          "id": "CALC-001.s1",
+          "algorithm": "date_add_days",
+          "params": { "base": "option.date", "days": "option.period_days", "multiplier": 1 },
+          "outputs": { "value": "option.expiry_date" },
+          "when": { "path": "option.period_input_side", "equals": "period" },
+          "else_value": null,
+          "rounding": "none",
+          "overwrite_policy": "preserve_entered"
+        }
+      ],
+      "source_refs": ["calculation-rules.md CALC-001", "F010 §7", "F011 §7"],
+      "approved_rule_refs": ["AMR-004"],
+      "notes": "Exclusive day count: the option date itself is not counted as a day of the period. F010's legacy +1 on the reverse branch is not migrated (CALC-002). CALC-001 and CALC-002 are exact inverses and round-trip losslessly."
+    },
+    {
+      "id": "CALC-002",
+      "name": "Option period from expiry date",
+      "category": "option_period",
+      "applies_to": ["F010", "F011", "info"],
+      "inputs": ["option.date", "option.expiry_date"],
+      "outputs": ["option.period_days"],
+      "depends_on": [],
+      "validation_dependencies": ["VAL-S07"],
+      "missing_input_behaviour": "block",
+      "rounding": "none",
+      "override": "No",
+      "steps": [
+        {
+          "id": "CALC-002.s1",
+          "algorithm": "date_diff_days",
+          "params": { "from": "option.date", "to": "option.expiry_date" },
+          "outputs": { "value": "option.period_days" },
+          "when": { "path": "option.period_input_side", "equals": "expiry_date" },
+          "else_value": null,
+          "rounding": "none",
+          "overwrite_policy": "preserve_entered"
+        }
+      ],
+      "source_refs": ["calculation-rules.md CALC-002", "F010 §7", "F011 §7"],
+      "approved_rule_refs": ["AMR-004"],
+      "notes": "F010's legacy +1 on this branch is NOT migrated: under it the round trip returned 15 for a 14-day option. The precondition option.expiry_date >= option.date is VAL-S07's guard, not restated here."
+    },
+    {
+      "id": "CALC-003",
+      "name": "Scheduled completion date from period",
+      "category": "completion_period",
+      "applies_to": ["F010", "F011", "info"],
+      "inputs": ["option.exercise_date", "completion.period_weeks"],
+      "outputs": ["completion.scheduled_date"],
+      "depends_on": [],
+      "validation_dependencies": [],
+      "missing_input_behaviour": "block",
+      "rounding": "none",
+      "override": "No when the period is the entered side; the date is directly entered on the other path (CALC-004)",
+      "steps": [
+        {
+          "id": "CALC-003.s1",
+          "algorithm": "date_add_days",
+          "params": { "base": "option.exercise_date", "days": "completion.period_weeks", "multiplier": 7 },
+          "outputs": { "value": "completion.scheduled_date" },
+          "when": { "path": "completion.period_input_side", "equals": "period" },
+          "else_value": null,
+          "rounding": "none",
+          "overwrite_policy": "preserve_entered"
+        }
+      ],
+      "source_refs": ["calculation-rules.md CALC-003", "F050 §6", "F055 §7", "F060 §6"],
+      "approved_rule_refs": ["AMR-005"],
+      "notes": "The anchor is the EXERCISE date, never option.expiry_date. F010's dialog anchoring on OptionExpiryDateTemp is not migrated. The completion date cannot be derived before the option has been exercised. Consumed as upstream by F050, F055 and F060."
+    },
+    {
+      "id": "CALC-004",
+      "name": "Elapsed completion duration",
+      "category": "completion_period",
+      "applies_to": ["F010", "F011", "info"],
+      "inputs": ["option.exercise_date", "completion.scheduled_date"],
+      "outputs": ["completion.elapsed_days"],
+      "depends_on": [],
+      "validation_dependencies": ["VAL-S07"],
+      "missing_input_behaviour": "block",
+      "rounding": "none",
+      "override": "No",
+      "steps": [
+        {
+          "id": "CALC-004.s1",
+          "algorithm": "date_diff_days",
+          "params": { "from": "option.exercise_date", "to": "completion.scheduled_date" },
+          "outputs": { "value": "completion.elapsed_days" },
+          "when": { "path": "completion.period_input_side", "equals": "date" },
+          "else_value": null,
+          "rounding": "none",
+          "overwrite_policy": "preserve_entered"
+        }
+      ],
+      "source_refs": ["calculation-rules.md CALC-004"],
+      "approved_rule_refs": ["AMR-005", "TA-4"],
+      "notes": "Internal only. Two legacy defects are NOT migrated: the reversed DAYS FROM arguments yielding a negative, and writing the result into a weeks-denominated field. The result is never divided by 7 and never written to completion.period_weeks, which stays unset on this path. The entered completion date is preserved, not replaced."
+    },
+    {
+      "id": "CALC-005",
+      "name": "Deposit total from percentage",
+      "category": "deposit",
+      "applies_to": ["F010", "F011", "info"],
+      "inputs": ["sale.price_amount", "deposit.percentage"],
+      "outputs": ["deposit.total_amount"],
+      "depends_on": [],
+      "validation_dependencies": [],
+      "missing_input_behaviour": "block",
+      "rounding": "money_2dp_half_up",
+      "override": "No when the percentage is the entered side",
+      "output_selector": { "path": "deposit.input_side", "value": "percentage" },
+      "steps": [
+        {
+          "id": "CALC-005.s1",
+          "algorithm": "percent_of",
+          "params": { "base": "sale.price_amount", "percent": "deposit.percentage", "divide_by": 1 },
+          "outputs": { "value": "deposit.total_amount" },
+          "when": { "path": "deposit.input_side", "equals": "percentage" },
+          "else_value": null,
+          "rounding": "money_2dp_half_up",
+          "overwrite_policy": "preserve_entered"
+        }
+      ],
+      "source_refs": ["calculation-rules.md CALC-005", "F010 §7", "F011 §7"],
+      "approved_rule_refs": ["AMR-006"],
+      "notes": "Consumed by F050 and F055 as an upstream path to the deposit. This is the gross deposit before the option fee is deducted; the legacy stores no gross-deposit field. Alternative producer of deposit.total_amount, selected by deposit.input_side = percentage; on the amount path the entered value stands."
+    },
+    {
+      "id": "CALC-006",
+      "name": "Amount payable on exercise",
+      "category": "deposit",
+      "applies_to": ["F010", "F011", "info"],
+      "inputs": ["deposit.total_amount", "option.fee_amount"],
+      "outputs": ["deposit.amount_payable_on_exercise"],
+      "depends_on": ["CALC-005"],
+      "validation_dependencies": ["VAL-S08"],
+      "missing_input_behaviour": "block",
+      "rounding": "money_2dp_half_up",
+      "override": "No",
+      "steps": [
+        {
+          "id": "CALC-006.s1",
+          "algorithm": "signed_sum",
+          "params": {
+            "terms": [
+              { "path": "deposit.total_amount", "sign": 1 },
+              { "path": "option.fee_amount", "sign": -1 }
+            ],
+            "zero_semantics": false
+          },
+          "outputs": { "value": "deposit.amount_payable_on_exercise" },
+          "when": null,
+          "else_value": null,
+          "rounding": "money_2dp_half_up",
+          "overwrite_policy": "preserve_entered"
+        }
+      ],
+      "source_refs": ["calculation-rules.md CALC-006", "F010 §7", "F011 §7"],
+      "approved_rule_refs": ["AMR-006"],
+      "notes": "Applies identically on both input paths. option.fee_amount is required, not defaulted to zero - a nil option fee must be entered as 0, so zero_semantics is false. The Sale Price Details dialog's omission of the - OptionAmt subtraction is not migrated. VAL-S08 becomes eligible once this completes."
+    },
+    {
+      "id": "CALC-007",
+      "name": "Total deposit representation",
+      "category": "deposit",
+      "applies_to": ["F050", "F055", "F010", "F011"],
+      "inputs": ["option.fee_amount", "deposit.amount_payable_on_exercise", "sale.price_amount"],
+      "outputs": ["deposit.total_amount", "deposit.percentage"],
+      "depends_on": ["CALC-006"],
+      "validation_dependencies": ["VAL-S08"],
+      "missing_input_behaviour": "zero",
+      "rounding": "money_2dp_half_up",
+      "override": "No",
+      "output_selector": { "path": "deposit.input_side", "value": "amount" },
+      "steps": [
+        {
+          "id": "CALC-007.s1",
+          "algorithm": "signed_sum",
+          "params": {
+            "terms": [
+              { "path": "option.fee_amount", "sign": 1 },
+              { "path": "deposit.amount_payable_on_exercise", "sign": 1 }
+            ],
+            "zero_semantics": true
+          },
+          "outputs": { "value": "deposit.total_amount" },
+          "when": null,
+          "else_value": null,
+          "rounding": "money_2dp_half_up",
+          "overwrite_policy": "preserve_entered"
+        },
+        {
+          "id": "CALC-007.s2",
+          "algorithm": "ratio_percent",
+          "params": { "numerator": "deposit.total_amount", "denominator": "sale.price_amount" },
+          "outputs": { "value": "deposit.percentage" },
+          "when": { "path": "deposit.input_side", "equals": "amount" },
+          "else_value": null,
+          "rounding": "percent_2dp_half_up",
+          "overwrite_policy": "preserve_entered"
+        }
+      ],
+      "source_refs": ["calculation-rules.md CALC-007", "F050 §6", "F055 §7", "F010 §7", "F011 §7"],
+      "approved_rule_refs": ["AMR-006", "AMR-007", "TA-7"],
+      "notes": "deposit.total_amount is the CONTRACTUAL deposit (TA-7), whether entered directly or derived from price x percentage. There is no 'amount actually received' concept. Step s1 is the account statement line and the contract-side representation; its overwrite_policy is preserve_entered, so on the amount path the entered total stands and on the percentage path CALC-005's value stands - this is why the CALC-006/CALC-007 pair is not circular. The invariant total = fee + payable is asserted by VAL-S08, not restated here. Step s2 is the reverse percentage, produced only on the amount path."
+    },
+    {
+      "id": "CALC-008",
+      "name": "GST on the purchase price",
+      "category": "gst",
+      "applies_to": ["F050", "F055"],
+      "inputs": ["property.use_type", "sale.price_amount", "gst.rate_percent"],
+      "outputs": ["gst.applicable", "gst.base_amount", "gst.amount"],
+      "depends_on": [],
+      "validation_dependencies": ["VAL-S11"],
+      "missing_input_behaviour": "block",
+      "rounding": "money_2dp_half_up",
+      "override": "No for gst.applicable and gst.amount; the rate is an input",
+      "steps": [
+        {
+          "id": "CALC-008.s1",
+          "algorithm": "predicate_equals",
+          "params": { "path": "property.use_type", "equals": "commercial" },
+          "outputs": { "value": "gst.applicable" },
+          "when": null,
+          "else_value": null,
+          "rounding": "none",
+          "overwrite_policy": "preserve_entered"
+        },
+        {
+          "id": "CALC-008.s2",
+          "algorithm": "copy",
+          "params": { "from": "sale.price_amount" },
+          "outputs": { "value": "gst.base_amount" },
+          "when": { "path": "gst.applicable", "equals": true },
+          "else_value": null,
+          "rounding": "money_2dp_half_up",
+          "overwrite_policy": "preserve_entered"
+        },
+        {
+          "id": "CALC-008.s3",
+          "algorithm": "percent_of",
+          "params": { "base": "gst.base_amount", "percent": "gst.rate_percent", "divide_by": 1 },
+          "outputs": { "value": "gst.amount" },
+          "when": { "path": "gst.applicable", "equals": true },
+          "else_value": 0,
+          "rounding": "money_2dp_half_up",
+          "overwrite_policy": "preserve_entered"
+        }
+      ],
+      "source_refs": ["calculation-rules.md CALC-008", "F050 §6", "F055 §7"],
+      "approved_rule_refs": ["AMR-013", "TA-2"],
+      "notes": "Commercial attracts GST on the purchase price, residential attracts none. No default rate: F050's DEFAULT GSTRate TO 7 is not migrated, and F055's 3/4/5 ELSE IF ladder is not migrated. If applicable and the rate is unanswered the calculation blocks - VAL-S11 owns that requirement. No vendor-registration or time-of-supply test is performed. F010's staged GST wording drives no arithmetic."
+    },
+    {
+      "id": "CALC-009",
+      "name": "Apportionment start date",
+      "category": "apportionment_foundation",
+      "applies_to": ["F050", "F055"],
+      "inputs": ["completion.scheduled_date"],
+      "outputs": ["apportionments.start_date"],
+      "depends_on": ["CALC-003"],
+      "validation_dependencies": ["VAL-S05", "VAL-S16"],
+      "missing_input_behaviour": "block",
+      "rounding": "none",
+      "override": "No",
+      "steps": [
+        {
+          "id": "CALC-009.s1",
+          "algorithm": "date_add_days",
+          "params": { "base": "completion.scheduled_date", "days": null, "days_literal": 1, "multiplier": 1 },
+          "outputs": { "value": "apportionments.start_date" },
+          "when": null,
+          "else_value": null,
+          "rounding": "none",
+          "overwrite_policy": "preserve_entered"
+        }
+      ],
+      "source_refs": ["calculation-rules.md CALC-009", "F050 §6", "F055 §7"],
+      "approved_rule_refs": ["AMR-009"],
+      "notes": "[A] = completion.scheduled_date + 1 day. The vendor bears the completion date itself; the purchaser's share starts the following day. ONE value feeds rent, property tax and maintenance in BOTH accounts, which is why the two accounts reconcile by construction (VAL-S16). F055's legacy omission of the + 1 DAYS is corrected to match F050. Depends on CALC-003 where the period is the entered side; on the date path completion.scheduled_date is entered and no dependency runs."
+    },
+    {
+      "id": "CALC-010",
+      "name": "Billing period end date",
+      "category": "apportionment_foundation",
+      "applies_to": ["F050", "F055"],
+      "inputs": ["property.tax_period_start_date", "property.tax_billing_period", "tenancy.rent_period_start_date", "tenancy.rent_billing_period", "mcst.maintenance_period_start_date", "mcst.maintenance_billing_period"],
+      "outputs": ["apportionments.property_tax.end_date", "apportionments.rent.end_date", "apportionments.maintenance.end_date"],
+      "depends_on": [],
+      "validation_dependencies": ["VAL-S13", "VAL-S14", "VAL-S12"],
+      "missing_input_behaviour": "block_line",
+      "rounding": "none",
+      "override": "No - read-only, matching the legacy GRAY",
+      "steps": [
+        {
+          "id": "CALC-010.property_tax",
+          "algorithm": "date_add_months_minus_day",
+          "params": { "base": "property.tax_period_start_date", "months_from_billing_period": "property.tax_billing_period" },
+          "outputs": { "value": "apportionments.property_tax.end_date" },
+          "when": null,
+          "else_value": null,
+          "rounding": "none",
+          "overwrite_policy": "preserve_entered"
+        },
+        {
+          "id": "CALC-010.rent",
+          "algorithm": "date_add_months_minus_day",
+          "params": { "base": "tenancy.rent_period_start_date", "months_from_billing_period": "tenancy.rent_billing_period" },
+          "outputs": { "value": "apportionments.rent.end_date" },
+          "when": { "path": "property.occupancy", "equals": "tenanted" },
+          "else_value": null,
+          "rounding": "none",
+          "overwrite_policy": "preserve_entered"
+        },
+        {
+          "id": "CALC-010.maintenance",
+          "algorithm": "date_add_months_minus_day",
+          "params": { "base": "mcst.maintenance_period_start_date", "months_from_billing_period": "mcst.maintenance_billing_period" },
+          "outputs": { "value": "apportionments.maintenance.end_date" },
+          "when": { "path": "mcst.subject_to_mcst", "equals": true },
+          "else_value": null,
+          "rounding": "none",
+          "overwrite_policy": "preserve_entered"
+        }
+      ],
+      "source_refs": ["calculation-rules.md CALC-010", "F050 §6", "F055 §7"],
+      "approved_rule_refs": ["AMR-011"],
+      "notes": "[B] = period_start_date + months_in_period months - 1 day, with months_in_period 1/3/6/12 for monthly/quarterly/half_yearly/annual. Legacy period codes ONE/TWO/THREE/FOUR. A missing input blocks that line only; the other lines still compute. The property-tax line is ungated and always produced."
+    },
+    {
+      "id": "CALC-011",
+      "name": "Monthly amount per apportioned line",
+      "category": "apportionment_foundation",
+      "applies_to": ["F050", "F055"],
+      "inputs": ["tenancy.rent_amount", "tenancy.rent_billing_period", "mcst.maintenance_fee_amount", "mcst.maintenance_billing_period", "property.annual_value", "property.tax_rate_percent"],
+      "outputs": ["tenancy.monthly_rent_amount", "mcst.monthly_maintenance_amount", "apportionments.property_tax.monthly_amount"],
+      "depends_on": [],
+      "validation_dependencies": ["VAL-S13", "VAL-S14", "VAL-S12"],
+      "missing_input_behaviour": "block_line",
+      "rounding": "full_precision",
+      "override": "No",
+      "steps": [
+        {
+          "id": "CALC-011.rent",
+          "algorithm": "divide_by_billing_period",
+          "params": { "amount": "tenancy.rent_amount", "billing_period": "tenancy.rent_billing_period" },
+          "outputs": { "value": "tenancy.monthly_rent_amount" },
+          "when": { "path": "property.occupancy", "equals": "tenanted" },
+          "else_value": null,
+          "rounding": "full_precision",
+          "overwrite_policy": "preserve_entered"
+        },
+        {
+          "id": "CALC-011.maintenance",
+          "algorithm": "divide_by_billing_period",
+          "params": { "amount": "mcst.maintenance_fee_amount", "billing_period": "mcst.maintenance_billing_period" },
+          "outputs": { "value": "mcst.monthly_maintenance_amount" },
+          "when": { "path": "mcst.subject_to_mcst", "equals": true },
+          "else_value": null,
+          "rounding": "full_precision",
+          "overwrite_policy": "preserve_entered"
+        },
+        {
+          "id": "CALC-011.property_tax",
+          "algorithm": "percent_of",
+          "params": { "base": "property.annual_value", "percent": "property.tax_rate_percent", "divide_by": 12 },
+          "outputs": { "value": "apportionments.property_tax.monthly_amount" },
+          "when": null,
+          "else_value": null,
+          "rounding": "full_precision",
+          "overwrite_policy": "preserve_entered"
+        }
+      ],
+      "source_refs": ["calculation-rules.md CALC-011", "F050 §6", "F055 §7"],
+      "approved_rule_refs": ["AMR-011"],
+      "notes": "The entered charge is the charge for ONE BILLING PERIOD, not a monthly figure - the legacy prompts read 'Rent Per Period' and 'Maintenance Fee Per Period'. Property tax: annual = AV x rate / 100, monthly = annual / 12. The legacy two-step scales the annual charge to the billing period then divides by the same number of months, so it reduces to annual / 12 for every period code; the single-step form is identical to legacy, not a simplification. property.tax_billing_period affects only CALC-010. Held at full precision for CALC-012 to CALC-015; rounded only where printed."
+    },
+    {
+      "id": "CALC-012",
+      "name": "Month and fraction decomposition",
+      "category": "apportionment_foundation",
+      "applies_to": ["F050", "F055"],
+      "inputs": ["apportionments.start_date", "apportionments.property_tax.end_date", "apportionments.rent.end_date", "apportionments.maintenance.end_date"],
+      "outputs": [
+        "apportionments.property_tax.whole_months", "apportionments.property_tax.first_partial_numerator", "apportionments.property_tax.first_partial_denominator", "apportionments.property_tax.final_partial_numerator", "apportionments.property_tax.final_partial_denominator",
+        "apportionments.rent.whole_months", "apportionments.rent.first_partial_numerator", "apportionments.rent.first_partial_denominator", "apportionments.rent.final_partial_numerator", "apportionments.rent.final_partial_denominator",
+        "apportionments.maintenance.whole_months", "apportionments.maintenance.first_partial_numerator", "apportionments.maintenance.first_partial_denominator", "apportionments.maintenance.final_partial_numerator", "apportionments.maintenance.final_partial_denominator"
+      ],
+      "depends_on": ["CALC-009", "CALC-010"],
+      "validation_dependencies": ["VAL-S15"],
+      "gated_by_validation": ["VAL-S15"],
+      "missing_input_behaviour": "block_line",
+      "rounding": "none",
+      "override": "No",
+      "steps": [
+        {
+          "id": "CALC-012.property_tax",
+          "algorithm": "apportionment_decomposition",
+          "params": { "start_date": "apportionments.start_date", "end_date": "apportionments.property_tax.end_date" },
+          "outputs": {
+            "whole_months": "apportionments.property_tax.whole_months",
+            "first_partial_numerator": "apportionments.property_tax.first_partial_numerator",
+            "first_partial_denominator": "apportionments.property_tax.first_partial_denominator",
+            "final_partial_numerator": "apportionments.property_tax.final_partial_numerator",
+            "final_partial_denominator": "apportionments.property_tax.final_partial_denominator"
+          },
+          "when": null,
+          "else_value": null,
+          "rounding": "none",
+          "overwrite_policy": "preserve_entered"
+        },
+        {
+          "id": "CALC-012.rent",
+          "algorithm": "apportionment_decomposition",
+          "params": { "start_date": "apportionments.start_date", "end_date": "apportionments.rent.end_date" },
+          "outputs": {
+            "whole_months": "apportionments.rent.whole_months",
+            "first_partial_numerator": "apportionments.rent.first_partial_numerator",
+            "first_partial_denominator": "apportionments.rent.first_partial_denominator",
+            "final_partial_numerator": "apportionments.rent.final_partial_numerator",
+            "final_partial_denominator": "apportionments.rent.final_partial_denominator"
+          },
+          "when": { "path": "property.occupancy", "equals": "tenanted" },
+          "else_value": null,
+          "rounding": "none",
+          "overwrite_policy": "preserve_entered"
+        },
+        {
+          "id": "CALC-012.maintenance",
+          "algorithm": "apportionment_decomposition",
+          "params": { "start_date": "apportionments.start_date", "end_date": "apportionments.maintenance.end_date" },
+          "outputs": {
+            "whole_months": "apportionments.maintenance.whole_months",
+            "first_partial_numerator": "apportionments.maintenance.first_partial_numerator",
+            "first_partial_denominator": "apportionments.maintenance.first_partial_denominator",
+            "final_partial_numerator": "apportionments.maintenance.final_partial_numerator",
+            "final_partial_denominator": "apportionments.maintenance.final_partial_denominator"
+          },
+          "when": { "path": "mcst.subject_to_mcst", "equals": true },
+          "else_value": null,
+          "rounding": "none",
+          "overwrite_policy": "preserve_entered"
+        }
+      ],
+      "source_refs": ["calculation-rules.md CALC-012", "F050 §6", "F055 §7"],
+      "approved_rule_refs": ["AMR-010", "TA-3", "TA-5", "TA-9"],
+      "notes": "Five-case table. Let A2 = days in the month of [A], B2 = days in the month of [B], A1 = A2 - dd[A] + 1, B1 = dd[B], M = 12 x (yyyy[B] - yyyy[A]) + MM[B] - MM[A]. firstA is dd[A] = 1; lastB is dd[B] = last day of its month. Same month and year and not (firstA and lastB): X=0, Y=(dd[B]-dd[A]+1)/A2, Z=0 - evaluate this row FIRST. firstA and lastB: X=M+1, Y=0, Z=0. not firstA and lastB: X=M, Y=A1/A2, Z=0. firstA and not lastB: X=M, Y=0, Z=B1/B2. neither: X=M-1, Y=A1/A2, Z=B1/B2. No rounding at all: X is an integer and Y and Z are exact integer numerator/denominator pairs, never reduced to a decimal. The [B] >= [A] precondition is enforced by VAL-S15 BEFORE this runs; the calculation itself never emits a negative apportionment, substitutes zero or rolls the billing period forward. The legacy elapsed-share formula is a different quantity and is not migrated."
+    },
+    {
+      "id": "CALC-013",
+      "name": "Rent apportionment",
+      "category": "apportionment_line",
+      "applies_to": ["F050", "F055"],
+      "inputs": ["tenancy.monthly_rent_amount", "apportionments.rent.whole_months", "apportionments.rent.first_partial_numerator", "apportionments.rent.first_partial_denominator", "apportionments.rent.final_partial_numerator", "apportionments.rent.final_partial_denominator"],
+      "outputs": ["apportionments.rent.amount"],
+      "depends_on": ["CALC-011", "CALC-012"],
+      "validation_dependencies": ["VAL-S13", "VAL-S15"],
+      "missing_input_behaviour": "block_line",
+      "rounding": "money_2dp_half_up",
+      "override": "No",
+      "statement_sign": { "F050": -1, "F055": -1 },
+      "steps": [
+        {
+          "id": "CALC-013.s1",
+          "algorithm": "apportionment_amount",
+          "params": {
+            "monthly_amount": "tenancy.monthly_rent_amount",
+            "whole_months": "apportionments.rent.whole_months",
+            "first_partial_numerator": "apportionments.rent.first_partial_numerator",
+            "first_partial_denominator": "apportionments.rent.first_partial_denominator",
+            "final_partial_numerator": "apportionments.rent.final_partial_numerator",
+            "final_partial_denominator": "apportionments.rent.final_partial_denominator"
+          },
+          "outputs": { "value": "apportionments.rent.amount" },
+          "when": { "path": "property.occupancy", "equals": "tenanted" },
+          "else_value": 0,
+          "rounding": "money_2dp_half_up",
+          "overwrite_policy": "preserve_entered"
+        }
+      ],
+      "source_refs": ["calculation-rules.md CALC-013", "F050 §6", "F055 §7"],
+      "approved_rule_refs": ["AMR-010", "AMR-012"],
+      "notes": "SIGN: rent apportionment is a CREDIT TO THE PURCHASER - deducted in BOTH accounts (LESS in F050 and in F055's CalculateCompTemp1). It is the one apportioned line that is not an addition, and that must not be unified with the other two. Gate false gives 0.00 and the line is not produced; gate true with a missing input blocks."
+    },
+    {
+      "id": "CALC-014",
+      "name": "Property tax apportionment",
+      "category": "apportionment_line",
+      "applies_to": ["F050", "F055"],
+      "inputs": ["apportionments.property_tax.monthly_amount", "apportionments.property_tax.whole_months", "apportionments.property_tax.first_partial_numerator", "apportionments.property_tax.first_partial_denominator", "apportionments.property_tax.final_partial_numerator", "apportionments.property_tax.final_partial_denominator"],
+      "outputs": ["apportionments.property_tax.amount"],
+      "depends_on": ["CALC-011", "CALC-012"],
+      "validation_dependencies": ["VAL-S14", "VAL-S15"],
+      "missing_input_behaviour": "block",
+      "rounding": "money_2dp_half_up",
+      "override": "No",
+      "statement_sign": { "F050": 1, "F055": 1 },
+      "steps": [
+        {
+          "id": "CALC-014.s1",
+          "algorithm": "apportionment_amount",
+          "params": {
+            "monthly_amount": "apportionments.property_tax.monthly_amount",
+            "whole_months": "apportionments.property_tax.whole_months",
+            "first_partial_numerator": "apportionments.property_tax.first_partial_numerator",
+            "first_partial_denominator": "apportionments.property_tax.first_partial_denominator",
+            "final_partial_numerator": "apportionments.property_tax.final_partial_numerator",
+            "final_partial_denominator": "apportionments.property_tax.final_partial_denominator"
+          },
+          "outputs": { "value": "apportionments.property_tax.amount" },
+          "when": null,
+          "else_value": null,
+          "rounding": "money_2dp_half_up",
+          "overwrite_policy": "preserve_entered"
+        }
+      ],
+      "source_refs": ["calculation-rules.md CALC-014", "F050 §6", "F055 §7"],
+      "approved_rule_refs": ["AMR-010", "AMR-011"],
+      "notes": "SIGN: addition (ADD) in both accounts. Not a gated line: property.annual_value, property.tax_rate_percent, property.tax_billing_period and property.tax_period_start_date are all required, and a missing one blocks rather than yielding zero."
+    },
+    {
+      "id": "CALC-015",
+      "name": "Maintenance and sinking-fund apportionment",
+      "category": "apportionment_line",
+      "applies_to": ["F050", "F055"],
+      "inputs": ["mcst.monthly_maintenance_amount", "apportionments.maintenance.whole_months", "apportionments.maintenance.first_partial_numerator", "apportionments.maintenance.first_partial_denominator", "apportionments.maintenance.final_partial_numerator", "apportionments.maintenance.final_partial_denominator"],
+      "outputs": ["apportionments.maintenance.amount"],
+      "depends_on": ["CALC-011", "CALC-012"],
+      "validation_dependencies": ["VAL-S12", "VAL-S15"],
+      "missing_input_behaviour": "block_line",
+      "rounding": "money_2dp_half_up",
+      "override": "No",
+      "statement_sign": { "F050": 1, "F055": 1 },
+      "steps": [
+        {
+          "id": "CALC-015.s1",
+          "algorithm": "apportionment_amount",
+          "params": {
+            "monthly_amount": "mcst.monthly_maintenance_amount",
+            "whole_months": "apportionments.maintenance.whole_months",
+            "first_partial_numerator": "apportionments.maintenance.first_partial_numerator",
+            "first_partial_denominator": "apportionments.maintenance.first_partial_denominator",
+            "final_partial_numerator": "apportionments.maintenance.final_partial_numerator",
+            "final_partial_denominator": "apportionments.maintenance.final_partial_denominator"
+          },
+          "outputs": { "value": "apportionments.maintenance.amount" },
+          "when": { "path": "mcst.subject_to_mcst", "equals": true },
+          "else_value": 0,
+          "rounding": "money_2dp_half_up",
+          "overwrite_policy": "preserve_entered"
+        }
+      ],
+      "source_refs": ["calculation-rules.md CALC-015", "F050 §6", "F055 §7"],
+      "approved_rule_refs": ["AMR-010", "AMR-011", "AMR-020"],
+      "notes": "SIGN: addition (ADD) in both accounts. Gate false gives 0.00 and the line is not produced. The legacy gate was PropFlatType = 'Flat'; it is now the explicit mcst.subject_to_mcst answer (AMR-020)."
+    },
+    {
+      "id": "CALC-016",
+      "name": "Total CPF refund",
+      "category": "external_total",
+      "applies_to": ["F055", "info"],
+      "inputs": ["cpf_refunds.entries[].amount"],
+      "outputs": ["cpf_refunds.total_amount"],
+      "depends_on": [],
+      "validation_dependencies": ["VAL-D04", "VAL-D06"],
+      "missing_input_behaviour": "zero",
+      "rounding": "none",
+      "override": "No on the total. The per-vendor amounts are INPUTS",
+      "steps": [
+        {
+          "id": "CALC-016.s1",
+          "algorithm": "collection_sum",
+          "params": { "projection": "cpf_refunds.entries[].amount", "zero_semantics": true },
+          "outputs": { "value": "cpf_refunds.total_amount" },
+          "when": null,
+          "else_value": null,
+          "rounding": "none",
+          "overwrite_policy": "preserve_entered"
+        }
+      ],
+      "source_refs": ["calculation-rules.md CALC-016", "F055 §7"],
+      "approved_rule_refs": ["AMR-014", "AMR-015"],
+      "notes": "Sums SUPPLIED amounts only. Nothing derives a CPF figure: accrued interest is never computed and each amount is entered from the CPF Board's statement. An empty or absent list sums to 0.00; an unanswered entry amount counts as zero, matching the legacy accumulator. CPF and loan are not alternatives - both totals may be non-zero in the same matter and both are deducted by CALC-019. Mortgagee identity is VAL-D03's concern, not this calculation's."
+    },
+    {
+      "id": "CALC-017",
+      "name": "Total loan redemption",
+      "category": "external_total",
+      "applies_to": ["F055", "info"],
+      "inputs": ["loan_redemptions.entries[].amount"],
+      "outputs": ["loan_redemptions.total_amount"],
+      "depends_on": [],
+      "validation_dependencies": ["VAL-D04", "VAL-D06"],
+      "missing_input_behaviour": "zero",
+      "rounding": "none",
+      "override": "No on the total. The per-facility amounts are INPUTS",
+      "steps": [
+        {
+          "id": "CALC-017.s1",
+          "algorithm": "collection_sum",
+          "params": { "projection": "loan_redemptions.entries[].amount", "zero_semantics": true },
+          "outputs": { "value": "loan_redemptions.total_amount" },
+          "when": null,
+          "else_value": null,
+          "rounding": "none",
+          "overwrite_policy": "preserve_entered"
+        }
+      ],
+      "source_refs": ["calculation-rules.md CALC-017", "F055 §7"],
+      "approved_rule_refs": ["AMR-014", "AMR-015"],
+      "notes": "Sums SUPPLIED amounts only. No estimation: redemption figures come from the lender's redemption statement. Summing every facility amount is why the facility type is effectively multi-valued. An unanswered entry amount counts as zero, matching the legacy explicit defaulting before the sum."
+    },
+    {
+      "id": "CALC-018",
+      "name": "Housing agent's commission - no derivation",
+      "category": "no_derivation",
+      "applies_to": ["F010", "F011", "F055"],
+      "inputs": [],
+      "outputs": [],
+      "depends_on": [],
+      "validation_dependencies": ["VAL-S19"],
+      "missing_input_behaviour": "none",
+      "rounding": "none",
+      "override": "n/a - both fields are inputs. For F055 the entered agent.commission_amount is AUTHORITATIVE and is never recomputed or replaced",
+      "forbidden_derivations": [
+        { "output": "agent.commission_amount", "from": ["agent.commission_rate_percent", "sale.price_amount"], "reason": "TA-8. The legacy Property Agent Details dialog contains SET AgentCommission TO (AgentCommissionRate)/100 * (PropPrice), but it is a dialog script, not a computation, and neither option document body prints AgentCommission - both print AgentCommissionRate only. f055.cmp defines AgentCommission as a plain input and carries no rate field at all, so there is nothing in the document that uses it to derive from." },
+        { "output": "agent.commission_rate_percent", "from": ["agent.commission_amount", "sale.price_amount"], "reason": "TA-8. The rate is never derived from the amount either. Neither field overwrites the other when both are present." }
+      ],
+      "steps": [
+        {
+          "id": "CALC-018.s1",
+          "algorithm": "no_derivation",
+          "params": {},
+          "outputs": {},
+          "when": null,
+          "else_value": null,
+          "rounding": "none",
+          "overwrite_policy": "preserve_entered"
+        }
+      ],
+      "source_refs": ["calculation-rules.md CALC-018", "F010 §7", "F011 §7", "F055 §7"],
+      "approved_rule_refs": ["AMR-016", "TA-8"],
+      "notes": "NO CALCULATION IS PERFORMED. This rule exists to record a derivation that is deliberately NOT migrated. agent.name gates the F010/F011 clause; the PRESENCE of agent.commission_amount gates the F055 deduction line, independently of the rate and of the name. An absent amount means the F055 line is not produced and contributes 0.00 - absent and zero are not equivalent. A rate without an amount yields a clause but no deduction, which is the legacy behaviour. If both are present both stand as entered and no reconciliation is attempted."
+    },
+    {
+      "id": "CALC-019",
+      "name": "Vendor proceeds before apportionments",
+      "category": "account_total",
+      "applies_to": ["F055"],
+      "inputs": ["sale.price_amount", "gst.amount", "deposit.total_amount", "cpf_refunds.total_amount", "loan_redemptions.total_amount", "tenancy.security_deposit_amount", "agent.commission_amount", "apportionments.rent.amount", "completion.vendor_solicitor_bills_amount"],
+      "outputs": ["completion_account.vendor.proceeds_before_apportionments"],
+      "depends_on": ["CALC-007", "CALC-008", "CALC-013", "CALC-016", "CALC-017", "CALC-018"],
+      "validation_dependencies": ["VAL-S17"],
+      "missing_input_behaviour": "zero",
+      "rounding": "money_2dp_half_up",
+      "override": "No",
+      "steps": [
+        {
+          "id": "CALC-019.s1",
+          "algorithm": "signed_sum",
+          "params": {
+            "terms": [
+              { "path": "sale.price_amount", "sign": 1 },
+              { "path": "gst.amount", "sign": 1 },
+              { "path": "deposit.total_amount", "sign": -1 },
+              { "path": "cpf_refunds.total_amount", "sign": -1 },
+              { "path": "loan_redemptions.total_amount", "sign": -1 },
+              { "path": "tenancy.security_deposit_amount", "sign": -1 },
+              { "path": "agent.commission_amount", "sign": -1 },
+              { "path": "apportionments.rent.amount", "sign": -1 },
+              { "path": "completion.vendor_solicitor_bills_amount", "sign": -1 }
+            ],
+            "zero_semantics": true
+          },
+          "outputs": { "value": "completion_account.vendor.proceeds_before_apportionments" },
+          "when": null,
+          "else_value": null,
+          "rounding": "money_2dp_half_up",
+          "overwrite_policy": "preserve_entered"
+        }
+      ],
+      "source_refs": ["calculation-rules.md CALC-019", "F055 §7"],
+      "approved_rule_refs": ["AMR-017"],
+      "notes": "GST is ADDED to what the vendor receives, matching the live legacy total; the dead SalesLessRentEtc, which omits GST, is not migrated. Every deducted term may legitimately be zero, so ZERO() semantics apply throughout. Terms are already-rounded line items and the subtotal is their exact sum. These signs are F055's and must never be copied to F050."
+    },
+    {
+      "id": "CALC-020",
+      "name": "Release of option monies held in stakeholding",
+      "category": "account_total",
+      "applies_to": ["F055"],
+      "inputs": ["stakeholder_monies.held_by_vendor_solicitors", "deposit.amount_payable_on_exercise"],
+      "outputs": ["stakeholder_monies.release_amount"],
+      "depends_on": ["CALC-006"],
+      "validation_dependencies": ["VAL-D07"],
+      "missing_input_behaviour": "block",
+      "rounding": "money_2dp_half_up",
+      "override": "No",
+      "steps": [
+        {
+          "id": "CALC-020.s1",
+          "algorithm": "copy",
+          "params": { "from": "deposit.amount_payable_on_exercise" },
+          "outputs": { "value": "stakeholder_monies.release_amount" },
+          "when": { "path": "stakeholder_monies.held_by_vendor_solicitors", "equals": true },
+          "else_value": 0,
+          "rounding": "money_2dp_half_up",
+          "overwrite_policy": "preserve_entered"
+        }
+      ],
+      "source_refs": ["calculation-rules.md CALC-020", "F055 §7"],
+      "approved_rule_refs": ["AMR-008"],
+      "notes": "The stakeheld sum is the vendor's money and part of the deposit, so it is added back to what the vendor receives; this is not double counting. ORDER DEPENDENCY REMOVED: because the release has its own field, deposit.total_amount is never mutated. Under legacy, zeroing OptionExerciseAmt for a non-stakeholding matter also corrupted PROPDEPOSIT = OptionAmt + OptionExerciseAmt, making the deposit line depend on evaluation order; that defect is not migrated. An unanswered flag blocks - it is a required election."
+    },
+    {
+      "id": "CALC-021",
+      "name": "Total payable to the vendor on completion",
+      "category": "account_total",
+      "applies_to": ["F055"],
+      "inputs": ["completion_account.vendor.proceeds_before_apportionments", "apportionments.property_tax.amount", "apportionments.maintenance.amount", "stakeholder_monies.release_amount"],
+      "outputs": ["completion_account.vendor.net_proceeds"],
+      "depends_on": ["CALC-019", "CALC-014", "CALC-015", "CALC-020"],
+      "validation_dependencies": ["VAL-S17", "VAL-D08"],
+      "missing_input_behaviour": "zero",
+      "rounding": "money_2dp_half_up",
+      "override": "No",
+      "steps": [
+        {
+          "id": "CALC-021.s1",
+          "algorithm": "signed_sum",
+          "params": {
+            "terms": [
+              { "path": "completion_account.vendor.proceeds_before_apportionments", "sign": 1 },
+              { "path": "apportionments.property_tax.amount", "sign": 1 },
+              { "path": "apportionments.maintenance.amount", "sign": 1 },
+              { "path": "stakeholder_monies.release_amount", "sign": 1 }
+            ],
+            "zero_semantics": true
+          },
+          "outputs": { "value": "completion_account.vendor.net_proceeds" },
+          "when": null,
+          "else_value": null,
+          "rounding": "money_2dp_half_up",
+          "overwrite_policy": "preserve_entered"
+        }
+      ],
+      "source_refs": ["calculation-rules.md CALC-021", "F055 §7"],
+      "approved_rule_refs": ["AMR-008", "AMR-017"],
+      "notes": "Sum of ROUNDED line items - it must equal the printed lines (TA-3). F055 prints this figure twice, at the table total and in the closing sentence; both resolve from this one path (VAL-D08)."
+    },
+    {
+      "id": "CALC-022",
+      "name": "Balance payable by the purchaser on completion",
+      "category": "account_total",
+      "applies_to": ["F050"],
+      "inputs": ["sale.price_amount", "gst.amount", "deposit.total_amount", "tenancy.security_deposit_amount", "apportionments.rent.amount", "apportionments.property_tax.amount", "apportionments.maintenance.amount"],
+      "outputs": ["completion_account.purchaser.price_less_credits", "completion_account.purchaser.balance_payable"],
+      "depends_on": ["CALC-007", "CALC-008", "CALC-013", "CALC-014", "CALC-015"],
+      "validation_dependencies": ["VAL-S17"],
+      "missing_input_behaviour": "zero",
+      "rounding": "money_2dp_half_up",
+      "override": "No",
+      "steps": [
+        {
+          "id": "CALC-022.s1",
+          "algorithm": "signed_sum",
+          "params": {
+            "terms": [
+              { "path": "sale.price_amount", "sign": 1 },
+              { "path": "gst.amount", "sign": 1 },
+              { "path": "deposit.total_amount", "sign": -1 },
+              { "path": "tenancy.security_deposit_amount", "sign": -1 },
+              { "path": "apportionments.rent.amount", "sign": -1 }
+            ],
+            "zero_semantics": true
+          },
+          "outputs": { "value": "completion_account.purchaser.price_less_credits" },
+          "when": null,
+          "else_value": null,
+          "rounding": "money_2dp_half_up",
+          "overwrite_policy": "preserve_entered"
+        },
+        {
+          "id": "CALC-022.s2",
+          "algorithm": "signed_sum",
+          "params": {
+            "terms": [
+              { "path": "completion_account.purchaser.price_less_credits", "sign": 1 },
+              { "path": "apportionments.property_tax.amount", "sign": 1 },
+              { "path": "apportionments.maintenance.amount", "sign": 1 }
+            ],
+            "zero_semantics": true
+          },
+          "outputs": { "value": "completion_account.purchaser.balance_payable" },
+          "when": null,
+          "else_value": null,
+          "rounding": "money_2dp_half_up",
+          "overwrite_policy": "preserve_entered"
+        }
+      ],
+      "source_refs": ["calculation-rules.md CALC-022", "F050 §6"],
+      "approved_rule_refs": ["AMR-017"],
+      "notes": "The purchaser's account carries NO vendor deductions - no CPF, redemption, agent commission, solicitor's bills or stakeholding release. These signs are F050's and must never be copied to F055. Sum of rounded line items so the printed account adds up as displayed (TA-3)."
+    },
+    {
+      "id": "CALC-023",
+      "name": "Party count and plural flag",
+      "category": "presentation",
+      "applies_to": ["F010", "F011", "F060", "info"],
+      "inputs": ["vendors.entries", "purchasers.entries"],
+      "outputs": ["vendors.count", "purchasers.count", "vendors.is_plural", "purchasers.is_plural"],
+      "depends_on": [],
+      "validation_dependencies": ["VAL-S09"],
+      "missing_input_behaviour": "block",
+      "rounding": "none",
+      "override": "No - counts are list lengths, never inputs",
+      "steps": [
+        { "id": "CALC-023.vendors_count",    "algorithm": "collection_count",          "params": { "collection": "vendors.entries" },              "outputs": { "value": "vendors.count" },        "when": null, "else_value": null, "rounding": "none", "overwrite_policy": "preserve_entered" },
+        { "id": "CALC-023.purchasers_count", "algorithm": "collection_count",          "params": { "collection": "purchasers.entries" },           "outputs": { "value": "purchasers.count" },     "when": null, "else_value": null, "rounding": "none", "overwrite_policy": "preserve_entered" },
+        { "id": "CALC-023.vendors_plural",   "algorithm": "collection_count_at_least", "params": { "collection": "vendors.entries", "min": 2 },    "outputs": { "value": "vendors.is_plural" },    "when": null, "else_value": null, "rounding": "none", "overwrite_policy": "preserve_entered" },
+        { "id": "CALC-023.purchasers_plural","algorithm": "collection_count_at_least", "params": { "collection": "purchasers.entries", "min": 2 }, "outputs": { "value": "purchasers.is_plural" }, "when": null, "else_value": null, "rounding": "none", "overwrite_policy": "preserve_entered" }
+      ],
+      "source_refs": ["calculation-rules.md CALC-023", "F010 §7", "F011 §7"],
+      "approved_rule_refs": ["AMR-021"],
+      "notes": "One derived flag replaces roughly nineteen repeated conditionals in F010. An empty list blocks - a matter cannot have no vendor or no purchaser. The legacy VenNumber/PurNumber were answered inputs bounding a repeat; here the count is the list length and is never an input. F055 has no party wording at all and F060 has no number agreement; both are preserved as they are."
+    },
+    {
+      "id": "CALC-024",
+      "name": "Joined party names",
+      "category": "presentation",
+      "applies_to": ["F010", "F011", "F060"],
+      "inputs": ["vendors.entries[].name", "purchasers.entries[].name"],
+      "outputs": ["vendors.names_joined", "purchasers.names_joined"],
+      "depends_on": [],
+      "validation_dependencies": ["VAL-S09"],
+      "missing_input_behaviour": "block",
+      "rounding": "none",
+      "override": "No",
+      "steps": [
+        { "id": "CALC-024.vendors",    "algorithm": "join_names", "params": { "projection": "vendors.entries[].name",    "separator": ", ", "final_separator": " and " }, "outputs": { "value": "vendors.names_joined" },    "when": null, "else_value": null, "rounding": "none", "overwrite_policy": "preserve_entered" },
+        { "id": "CALC-024.purchasers", "algorithm": "join_names", "params": { "projection": "purchasers.entries[].name", "separator": ", ", "final_separator": " and " }, "outputs": { "value": "purchasers.names_joined" }, "when": null, "else_value": null, "rounding": "none", "overwrite_policy": "preserve_entered" }
+      ],
+      "source_refs": ["calculation-rules.md CALC-024", "F010 §7", "F011 §7", "F060 §6"],
+      "approved_rule_refs": ["AMR-021", "TA-5"],
+      "notes": "Join in LIST ORDER, never sorted: one name alone; two joined by ' and '; three or more separated by ', ' with ' and ' before the last. A blank name blocks - a party recital cannot omit a party. Legacy VENNAMECOMP / PURNAMECOMP (F010, F011) and VENAMECOMP (F060, missing an N - same concept)."
+    },
+    {
+      "id": "CALC-025",
+      "name": "Flattened vendor address",
+      "category": "presentation",
+      "applies_to": ["F010"],
+      "inputs": ["vendors.entries[].address"],
+      "outputs": ["vendors.addresses_joined"],
+      "depends_on": [],
+      "validation_dependencies": [],
+      "missing_input_behaviour": "block",
+      "rounding": "none",
+      "override": "No",
+      "steps": [
+        {
+          "id": "CALC-025.s1",
+          "algorithm": "flatten_lines",
+          "params": { "path": "vendors.entries[].address", "replacement": ", " },
+          "outputs": { "value": "vendors.addresses_joined" },
+          "when": null,
+          "else_value": null,
+          "rounding": "none",
+          "overwrite_policy": "preserve_entered"
+        }
+      ],
+      "source_refs": ["calculation-rules.md CALC-025", "F010 §7"],
+      "approved_rule_refs": ["AMR-021", "TA-5"],
+      "notes": "F010 only. Replace each line break in the address with ', '. Legacy VENADDCOMP = REPLACE(VenAdd, '\\l', ', '). Blocks when absent because F010's recital prints it inline. F011 prints the address inside its party repeat instead and needs no equivalent; that difference is not reconciled (AMR-018)."
+    }
+  ]
+}

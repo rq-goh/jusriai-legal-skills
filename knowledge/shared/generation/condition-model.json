@@ -1,0 +1,1478 @@
+{
+  "registry_version": "1.0.0",
+  "title": "Document Condition Model",
+  "description": "Machine-readable form of the content conditions stated in the five accepted document specifications. Controls whether document content is included and which inline variant is used. It does NOT decide requiredness, validity, calculation, ordering, repeats or formatting. Contains no expression strings and no executable code: every condition is a typed tree over the closed operator catalogue below.",
+  "x-source": "the five accepted document-spec.md files",
+  "x-matter-schema": "https://jusriai.local/schemas/matter.schema.json",
+  "boundary": {
+    "in_scope": [
+      "whether a document block is included",
+      "which branch of an ELSE IF chain is selected",
+      "which inline wording variant is used"
+    ],
+    "out_of_scope": [
+      "whether required data is missing (validation.rules.json)",
+      "whether a matter is valid (validation.rules.json)",
+      "calculation formulas (calculation.rules.json)",
+      "document block ordering (the document specifications)",
+      "repeat expansion (the engine)",
+      "formatting (rendering primitives)",
+      "F010 versus F011 selection (document selection and VAL-S01)"
+    ],
+    "resolution": "By the time a document builder consumes a global condition, every non-ANSWERED operand must be available and every condition must resolve TRUE or FALSE. An unavailable operand is ERROR, never FALSE. Repeat-item conditions are resolved once per expanded item with an explicit item index."
+  },
+  "operators": {
+    "equals": {
+      "params": [
+        "path",
+        "value"
+      ],
+      "description": "The resolved canonical value equals the typed literal. Both the matter value and the literal must match the canonical schema type, and enum literals must be valid canonical values. An absent/null/empty-string operand is CONDITION_UNRESOLVED (ERROR), not FALSE. ANSWERED is the only operator that intentionally tests absence.",
+      "required_by": [
+        "COND-F010-001",
+        "COND-F010-002",
+        "COND-F010-003",
+        "COND-F011-001",
+        "COND-F011-004",
+        "COND-F050-001",
+        "COND-F050-002",
+        "COND-F050-003",
+        "COND-F050-004",
+        "COND-F055-001",
+        "COND-F055-004",
+        "COND-F055-005",
+        "COND-F055-008",
+        "COND-F055-009",
+        "all inline variants",
+        "CHAIN-F010-C-12",
+        "CHAIN-F010-C-04",
+        "CHAIN-F011-C-05",
+        "CHAIN-F011-C-10"
+      ]
+    },
+    "not_equals": {
+      "params": [
+        "path",
+        "value"
+      ],
+      "description": "The resolved canonical value differs from the typed literal. Both operands must match the canonical schema type. An absent/null/empty-string operand is CONDITION_UNRESOLVED (ERROR), never TRUE.",
+      "required_by": [
+        "COND-F011-005"
+      ]
+    },
+    "answered": {
+      "params": [
+        "path"
+      ],
+      "description": "The canonical value is present. See answered_semantics.",
+      "required_by": [
+        "COND-F010-004",
+        "COND-F011-002",
+        "COND-F011-003",
+        "COND-F055-006",
+        "COND-F055-007"
+      ]
+    },
+    "contains": {
+      "params": [
+        "path",
+        "value"
+      ],
+      "description": "The resolved canonical array contains the typed canonical literal. Used only for redemption.types, where cpf and loan can coexist. An absent/null operand is CONDITION_UNRESOLVED (ERROR); an empty present array resolves FALSE.",
+      "required_by": [
+        "COND-F055-002",
+        "COND-F055-003"
+      ]
+    },
+    "and": {
+      "params": [
+        "conditions"
+      ],
+      "description": "Every sub-condition must resolve cleanly and TRUE. All children are structurally validated before runtime, and runtime evaluates every child so an unresolved operand cannot be hidden by short-circuiting. Any ERROR aborts.",
+      "required_by": [
+        "COND-F010-003",
+        "COND-F011-004"
+      ]
+    },
+    "greater_than": {
+      "params": [
+        "path",
+        "value"
+      ],
+      "description": "The resolved canonical numeric/integer value is strictly greater than the typed numeric literal. An unavailable operand is CONDITION_UNRESOLVED (ERROR).",
+      "required_by": [
+        "INL-F050-001",
+        "INL-F050-002"
+      ]
+    },
+    "less_than": {
+      "params": [
+        "path",
+        "value"
+      ],
+      "description": "Strict numeric less-than. No current document condition consumes it, but accepted engine invariant VAL-S20 explicitly requires '<' capability. It is retained as a tested capability-only operator.",
+      "required_by": [
+        "VAL-S20"
+      ],
+      "capability_only": true
+    },
+    "or": {
+      "params": [
+        "conditions"
+      ],
+      "description": "Logical OR over two or more typed sub-conditions. No current document condition consumes it, but accepted engine invariant VAL-S20 explicitly requires OR capability. Every child is evaluated so unresolved data cannot be hidden by short-circuiting.",
+      "required_by": [
+        "VAL-S20"
+      ],
+      "capability_only": true
+    }
+  },
+  "answered_semantics": {
+    "definition": "ANSWERED means a canonical value is PRESENT and structurally type-compatible with matter.schema.json. Presence is not truthiness. Only ANSWERED intentionally maps absence/null/empty-string to FALSE.",
+    "answered_true": [
+      "0 and 0.00 - a real amount of nothing",
+      "false - a real negative answer",
+      "an empty array, when the path is a collection and the declared collection_semantics is exists"
+    ],
+    "answered_false": [
+      "the property is absent",
+      "the value is JSON null",
+      "an empty string - the canonical contract treats it as a mistake rather than an answer"
+    ],
+    "never": "A zero or a false value is NEVER treated as unanswered. That truthiness bug is the specific failure mode this definition exists to prevent.",
+    "collection_semantics": {
+      "note": "No accepted Phase-4 condition applies ANSWERED to a collection path. Version 1.0 therefore defines no collection ANSWERED semantics; adding one requires an explicit contract/model change rather than guessing.",
+      "permitted": [],
+      "default": "unsupported in registry version 1.0"
+    }
+  },
+  "branch_chain_semantics": {
+    "rule": "FIRST TRUE BRANCH WINS. Branches are evaluated in declared order. The first whose condition is TRUE is selected and no later branch is evaluated for selection. An ELSE branch is selected only when every prior condition evaluated FALSE.",
+    "abort": "An ERROR in any evaluated branch ABORTS the whole chain. An absent operand to equals/not_equals is an ERROR, so an unknown value can never fall through into an ELSE branch. The evaluator must NOT skip a broken branch.",
+    "no_else": "A chain with has_else = false may select no branch only when every branch condition evaluated cleanly to FALSE. An absent/unresolved operand is ERROR, not a clean no-match.",
+    "well_formed": [
+      "at most one ELSE branch",
+      "an ELSE branch must be last",
+      "an ELSE branch carries no condition",
+      "a non-ELSE branch must carry a condition",
+      "branch IDs unique within the chain",
+      "at least one branch"
+    ]
+  },
+  "result_model": {
+    "condition": {
+      "condition_id": "COND-...",
+      "status": "TRUE | FALSE | ERROR",
+      "paths_consumed": [
+        "..."
+      ],
+      "trace": [
+        "..."
+      ],
+      "error": "null unless status is ERROR"
+    },
+    "chain": {
+      "chain_id": "CHAIN-...",
+      "status": "RESOLVED | ERROR",
+      "selected_branch": "branch id, or null only when RESOLVED and no branch matched in a chain without an ELSE",
+      "evaluated_conditions": [
+        "..."
+      ],
+      "error": "null unless status is ERROR"
+    },
+    "note": "A null selected_branch never hides an evaluation error: an error yields status ERROR."
+  },
+  "documents": {
+    "F010": {
+      "block_conditions": 4,
+      "inline_variants": 16,
+      "branch_chains": 2,
+      "repeat_item_variants": 2
+    },
+    "F011": {
+      "block_conditions": 5,
+      "inline_variants": 12,
+      "branch_chains": 2,
+      "repeat_item_variants": 2
+    },
+    "F050": {
+      "block_conditions": 4,
+      "inline_variants": 2,
+      "branch_chains": 0,
+      "repeat_item_variants": 0
+    },
+    "F055": {
+      "block_conditions": 9,
+      "inline_variants": 0,
+      "branch_chains": 0,
+      "repeat_item_variants": 0
+    },
+    "F060": {
+      "block_conditions": 0,
+      "inline_variants": 0,
+      "branch_chains": 0,
+      "note": "F060 contains no IF directive anywhere. Every block prints on every copy, including both payment routes. Its payment and banking blanks are intentional manual output, never conditions.",
+      "repeat_item_variants": 0
+    }
+  },
+  "conditions": [
+    {
+      "condition_id": "COND-F010-001",
+      "document": "F010",
+      "document_spec_block_id": "F010-C-01",
+      "kind": "block_inclusion",
+      "purpose": "Include the GST sentence and the (a)-(c) schedule. The sale price sentence sits OUTSIDE this condition (approved control-flow fix).",
+      "expression": {
+        "op": "equals",
+        "path": "property.use_type",
+        "value": "commercial"
+      },
+      "paths_consumed": [
+        "property.use_type"
+      ],
+      "source_refs": [
+        "F010 §10.2 F010-C-01"
+      ],
+      "legacy_condition": "IF PropType = \"Commercial\"",
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "COND-F010-002",
+      "document": "F010",
+      "document_spec_block_id": "F010-C-08",
+      "kind": "block_inclusion",
+      "purpose": "Include the management-corporation clause.",
+      "expression": {
+        "op": "equals",
+        "path": "mcst.subject_to_mcst",
+        "value": true
+      },
+      "paths_consumed": [
+        "mcst.subject_to_mcst"
+      ],
+      "source_refs": [
+        "F010 §10.2 F010-C-08"
+      ],
+      "legacy_condition": "IF PropFlatType = \"Flat\"",
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "COND-F010-003",
+      "document": "F010",
+      "document_spec_block_id": "F010-C-09",
+      "kind": "block_inclusion",
+      "purpose": "Include the Residential Property Act warranty.",
+      "expression": {
+        "op": "and",
+        "conditions": [
+          {
+            "op": "equals",
+            "path": "property.building_type",
+            "value": "landed"
+          },
+          {
+            "op": "equals",
+            "path": "property.use_type",
+            "value": "residential"
+          }
+        ]
+      },
+      "paths_consumed": [
+        "property.building_type",
+        "property.use_type"
+      ],
+      "source_refs": [
+        "F010 §10.2 F010-C-09"
+      ],
+      "legacy_condition": "IF PropFlatType = \"Landed\" AND PropType = \"Residential\"",
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "COND-F010-004",
+      "document": "F010",
+      "document_spec_block_id": "F010-C-16",
+      "kind": "block_inclusion",
+      "purpose": "Include the housing-agent commission clause. The PRESENCE of the name is the gate; the rate is not consulted.",
+      "expression": {
+        "op": "answered",
+        "path": "agent.name"
+      },
+      "paths_consumed": [
+        "agent.name"
+      ],
+      "source_refs": [
+        "F010 §10.2 F010-C-16"
+      ],
+      "legacy_condition": "IF ANSWERED(AgentName)",
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "COND-F011-001",
+      "document": "F011",
+      "document_spec_block_id": "F011-C-01",
+      "kind": "block_inclusion",
+      "purpose": "Include the GST sentence and the (a)-(c) schedule. The sale price sentence is unconditional.",
+      "expression": {
+        "op": "equals",
+        "path": "property.use_type",
+        "value": "commercial"
+      },
+      "paths_consumed": [
+        "property.use_type"
+      ],
+      "source_refs": [
+        "F011 §10 F011-C-01"
+      ],
+      "legacy_condition": "IF PropType = \"Commercial\"",
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "COND-F011-002",
+      "document": "F011",
+      "document_spec_block_id": "F011-C-14",
+      "kind": "block_inclusion",
+      "purpose": "Include the housing-agent commission clause.",
+      "expression": {
+        "op": "answered",
+        "path": "agent.name"
+      },
+      "paths_consumed": [
+        "agent.name"
+      ],
+      "source_refs": [
+        "F011 §10 F011-C-14"
+      ],
+      "legacy_condition": "IF ANSWERED(AgentName)",
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "COND-F011-003",
+      "document": "F011",
+      "document_spec_block_id": "F011-C-19",
+      "kind": "block_inclusion",
+      "purpose": "Include the property-tax stakeholding clause. The PRESENCE of the amount is the gate.",
+      "expression": {
+        "op": "answered",
+        "path": "document_specific.f011.property_tax_stakeholding_amount"
+      },
+      "paths_consumed": [
+        "document_specific.f011.property_tax_stakeholding_amount"
+      ],
+      "source_refs": [
+        "F011 §10 F011-C-19"
+      ],
+      "legacy_condition": "IF ANSWERED(PropTaxDeduction)",
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "COND-F011-004",
+      "document": "F011",
+      "document_spec_block_id": "F011-C-20",
+      "kind": "block_inclusion",
+      "purpose": "Include the Residential Property Act warranty.",
+      "expression": {
+        "op": "and",
+        "conditions": [
+          {
+            "op": "equals",
+            "path": "property.building_type",
+            "value": "landed"
+          },
+          {
+            "op": "equals",
+            "path": "property.use_type",
+            "value": "residential"
+          }
+        ]
+      },
+      "paths_consumed": [
+        "property.building_type",
+        "property.use_type"
+      ],
+      "source_refs": [
+        "F011 §10 F011-C-20"
+      ],
+      "legacy_condition": "IF PropFlatType = \"Landed\" AND PropType = \"Residential\"",
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "COND-F011-005",
+      "document": "F011",
+      "document_spec_block_id": "F011-C-25",
+      "kind": "block_inclusion",
+      "purpose": "Include the pre-completion access clause. Suppressed for a pre-TOP property. The ONLY negation in the accepted set.",
+      "expression": {
+        "op": "not_equals",
+        "path": "property.occupancy",
+        "value": "no_top"
+      },
+      "paths_consumed": [
+        "property.occupancy"
+      ],
+      "source_refs": [
+        "F011 §10 F011-C-25, §12"
+      ],
+      "legacy_condition": "IF PropVacancy != \"No TOP\"",
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "COND-F050-001",
+      "document": "F050",
+      "document_spec_block_id": "F050-R-03",
+      "kind": "block_inclusion",
+      "purpose": "Print the GST row.",
+      "expression": {
+        "op": "equals",
+        "path": "property.use_type",
+        "value": "commercial"
+      },
+      "paths_consumed": [
+        "property.use_type"
+      ],
+      "source_refs": [
+        "F050 §8 F050-R-03"
+      ],
+      "legacy_condition": "IF PropType = \"Commercial\"",
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "COND-F050-002",
+      "document": "F050",
+      "document_spec_block_id": "F050-R-07a",
+      "kind": "block_inclusion",
+      "purpose": "Print the tenant security-deposit row.",
+      "expression": {
+        "op": "equals",
+        "path": "property.occupancy",
+        "value": "tenanted"
+      },
+      "paths_consumed": [
+        "property.occupancy"
+      ],
+      "source_refs": [
+        "F050 §8 F050-R-07a"
+      ],
+      "legacy_condition": "IF PropVacancy = \"Tenanted\"",
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "COND-F050-003",
+      "document": "F050",
+      "document_spec_block_id": "F050-R-07b",
+      "kind": "block_inclusion",
+      "purpose": "Print the rent apportionment row.",
+      "expression": {
+        "op": "equals",
+        "path": "property.occupancy",
+        "value": "tenanted"
+      },
+      "paths_consumed": [
+        "property.occupancy"
+      ],
+      "source_refs": [
+        "F050 §8 F050-R-07b"
+      ],
+      "legacy_condition": "IF PropVacancy = \"Tenanted\"",
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "COND-F050-004",
+      "document": "F050",
+      "document_spec_block_id": "F050-R-11",
+      "kind": "block_inclusion",
+      "purpose": "Print the maintenance apportionment row.",
+      "expression": {
+        "op": "equals",
+        "path": "mcst.subject_to_mcst",
+        "value": true
+      },
+      "paths_consumed": [
+        "mcst.subject_to_mcst"
+      ],
+      "source_refs": [
+        "F050 §8 F050-R-11, §14"
+      ],
+      "legacy_condition": "IF PropFlatType = \"Flat\"",
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "COND-F055-001",
+      "document": "F055",
+      "document_spec_block_id": "F055-R-03",
+      "kind": "block_inclusion",
+      "purpose": "Print the GST row.",
+      "expression": {
+        "op": "equals",
+        "path": "property.use_type",
+        "value": "commercial"
+      },
+      "paths_consumed": [
+        "property.use_type"
+      ],
+      "source_refs": [
+        "F055 §9 F055-R-03"
+      ],
+      "legacy_condition": "IF PropType = \"Commercial\"",
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "COND-F055-002",
+      "document": "F055",
+      "document_spec_block_id": "F055-R-06",
+      "kind": "block_inclusion",
+      "purpose": "Print the CPF refund row. CPF and loan are not alternatives; both rows may print.",
+      "expression": {
+        "op": "contains",
+        "path": "redemption.types",
+        "value": "cpf"
+      },
+      "paths_consumed": [
+        "redemption.types"
+      ],
+      "source_refs": [
+        "F055 §9 F055-R-06, §12"
+      ],
+      "legacy_condition": "IF RdemptionType = \"CPF\"",
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "COND-F055-003",
+      "document": "F055",
+      "document_spec_block_id": "F055-R-07",
+      "kind": "block_inclusion",
+      "purpose": "Print the loan redemption row.",
+      "expression": {
+        "op": "contains",
+        "path": "redemption.types",
+        "value": "loan"
+      },
+      "paths_consumed": [
+        "redemption.types"
+      ],
+      "source_refs": [
+        "F055 §9 F055-R-07, §13"
+      ],
+      "legacy_condition": "IF RdemptionType = \"Loan\"",
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "COND-F055-004",
+      "document": "F055",
+      "document_spec_block_id": "F055-R-08",
+      "kind": "block_inclusion",
+      "purpose": "Print the tenant security-deposit row.",
+      "expression": {
+        "op": "equals",
+        "path": "property.occupancy",
+        "value": "tenanted"
+      },
+      "paths_consumed": [
+        "property.occupancy"
+      ],
+      "source_refs": [
+        "F055 §9 F055-R-08"
+      ],
+      "legacy_condition": "IF PropVacancy = \"Tenanted\"",
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "COND-F055-005",
+      "document": "F055",
+      "document_spec_block_id": "F055-R-09",
+      "kind": "block_inclusion",
+      "purpose": "Print the rent apportionment row.",
+      "expression": {
+        "op": "equals",
+        "path": "property.occupancy",
+        "value": "tenanted"
+      },
+      "paths_consumed": [
+        "property.occupancy"
+      ],
+      "source_refs": [
+        "F055 §9 F055-R-09"
+      ],
+      "legacy_condition": "IF PropVacancy = \"Tenanted\"",
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "COND-F055-006",
+      "document": "F055",
+      "document_spec_block_id": "F055-R-10",
+      "kind": "block_inclusion",
+      "purpose": "Print the agent commission deduction row. The PRESENCE of the amount is the gate; absent and zero are not equivalent.",
+      "expression": {
+        "op": "answered",
+        "path": "agent.commission_amount"
+      },
+      "paths_consumed": [
+        "agent.commission_amount"
+      ],
+      "source_refs": [
+        "F055 §9 F055-R-10, §14"
+      ],
+      "legacy_condition": "IF ANSWERED(AgentCommission)",
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "COND-F055-007",
+      "document": "F055",
+      "document_spec_block_id": "F055-R-11",
+      "kind": "block_inclusion",
+      "purpose": "Print the vendor solicitor bills deduction row.",
+      "expression": {
+        "op": "answered",
+        "path": "completion.vendor_solicitor_bills_amount"
+      },
+      "paths_consumed": [
+        "completion.vendor_solicitor_bills_amount"
+      ],
+      "source_refs": [
+        "F055 §9 F055-R-11"
+      ],
+      "legacy_condition": "IF ANSWERED(VenSolBills)",
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "COND-F055-008",
+      "document": "F055",
+      "document_spec_block_id": "F055-R-16",
+      "kind": "block_inclusion",
+      "purpose": "Print the maintenance apportionment row.",
+      "expression": {
+        "op": "equals",
+        "path": "mcst.subject_to_mcst",
+        "value": true
+      },
+      "paths_consumed": [
+        "mcst.subject_to_mcst"
+      ],
+      "source_refs": [
+        "F055 §9 F055-R-16, §18"
+      ],
+      "legacy_condition": "IF PropFlatType = \"Flat\"",
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "COND-F055-009",
+      "document": "F055",
+      "document_spec_block_id": "F055-R-18",
+      "kind": "block_inclusion",
+      "purpose": "Print the stakeholding release row.",
+      "expression": {
+        "op": "equals",
+        "path": "stakeholder_monies.held_by_vendor_solicitors",
+        "value": true
+      },
+      "paths_consumed": [
+        "stakeholder_monies.held_by_vendor_solicitors"
+      ],
+      "source_refs": [
+        "F055 §9 F055-R-18, §15"
+      ],
+      "legacy_condition": "IF OptionStakeholdingType = \"Yes\"",
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "INL-F010-001",
+      "document": "F010",
+      "document_spec_block_id": "F010-S-06",
+      "kind": "inline_variant",
+      "purpose": "Nominee phrase \"AND / OR NOMINEE\".",
+      "expression": {
+        "op": "equals",
+        "path": "option.nominee_permitted",
+        "value": true
+      },
+      "paths_consumed": [
+        "option.nominee_permitted"
+      ],
+      "source_refs": [
+        "F010 §10.1 F010-S-06"
+      ],
+      "legacy_condition": "IF NomineeType = \"Yes\"",
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "INL-F010-002",
+      "document": "F010",
+      "document_spec_block_id": "F010-S-06",
+      "kind": "inline_variant",
+      "purpose": "Purchaser number agreement for the \"together\" phrase.",
+      "expression": {
+        "op": "equals",
+        "path": "purchasers.is_plural",
+        "value": true
+      },
+      "paths_consumed": [
+        "purchasers.is_plural"
+      ],
+      "source_refs": [
+        "F010 §10.1 F010-S-06"
+      ],
+      "legacy_condition": "IF PurNumber = 1 ... ELSE",
+      "derived_dependencies": [
+        "CALC-023"
+      ],
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "INL-F010-003",
+      "document": "F010",
+      "document_spec_block_id": "F010-S-12",
+      "kind": "inline_variant",
+      "purpose": "Vendor number agreement in the consideration recital.",
+      "expression": {
+        "op": "equals",
+        "path": "vendors.is_plural",
+        "value": true
+      },
+      "paths_consumed": [
+        "vendors.is_plural"
+      ],
+      "source_refs": [
+        "F010 §10.1 F010-S-12"
+      ],
+      "legacy_condition": "IF VenNumber = 1 ... ELSE",
+      "derived_dependencies": [
+        "CALC-023"
+      ],
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "INL-F010-004",
+      "document": "F010",
+      "document_spec_block_id": "F010-S-14",
+      "kind": "inline_variant",
+      "purpose": "Stakeholding phrase in the offer paragraph.",
+      "expression": {
+        "op": "equals",
+        "path": "stakeholder_monies.held_by_vendor_solicitors",
+        "value": true
+      },
+      "paths_consumed": [
+        "stakeholder_monies.held_by_vendor_solicitors"
+      ],
+      "source_refs": [
+        "F010 §10.1 F010-S-14"
+      ],
+      "legacy_condition": "IF OptionStakeholdingType = \"Yes\"",
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "INL-F010-005",
+      "document": "F010",
+      "document_spec_block_id": "F010-S-14",
+      "kind": "inline_variant",
+      "purpose": "Vendor number agreement in the offer paragraph.",
+      "expression": {
+        "op": "equals",
+        "path": "vendors.is_plural",
+        "value": true
+      },
+      "paths_consumed": [
+        "vendors.is_plural"
+      ],
+      "source_refs": [
+        "F010 §10.1 F010-S-14"
+      ],
+      "legacy_condition": "IF VenNumber = 1 ... ELSE",
+      "derived_dependencies": [
+        "CALC-023"
+      ],
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "INL-F010-006",
+      "document": "F010",
+      "document_spec_block_id": "F010-C-01",
+      "kind": "inline_variant",
+      "purpose": "Inventory phrase when furniture is included.",
+      "expression": {
+        "op": "equals",
+        "path": "option.furniture_included",
+        "value": true
+      },
+      "paths_consumed": [
+        "option.furniture_included"
+      ],
+      "source_refs": [
+        "F010 §10.2 F010-C-01"
+      ],
+      "legacy_condition": "IF FurnitureIncluded = \"Yes\"",
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "INL-F010-007",
+      "document": "F010",
+      "document_spec_block_id": "F010-C-06",
+      "kind": "inline_variant",
+      "purpose": "Management-corporation reply phrase and common-property wording.",
+      "expression": {
+        "op": "equals",
+        "path": "property.building_type",
+        "value": "flat"
+      },
+      "paths_consumed": [
+        "property.building_type"
+      ],
+      "source_refs": [
+        "F010 §10.2 F010-C-06"
+      ],
+      "legacy_condition": "IF PropFlatType = \"Flat\"",
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "INL-F010-008",
+      "document": "F010",
+      "document_spec_block_id": "F010-C-07",
+      "kind": "inline_variant",
+      "purpose": "Common-property and building wording.",
+      "expression": {
+        "op": "equals",
+        "path": "property.building_type",
+        "value": "flat"
+      },
+      "paths_consumed": [
+        "property.building_type"
+      ],
+      "source_refs": [
+        "F010 §10.2 F010-C-07"
+      ],
+      "legacy_condition": "IF PropFlatType = \"Flat\"",
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "INL-F010-009",
+      "document": "F010",
+      "document_spec_block_id": "F010-C-15",
+      "kind": "inline_variant",
+      "purpose": "Vendor number agreement, seven inline variants in one clause.",
+      "expression": {
+        "op": "equals",
+        "path": "vendors.is_plural",
+        "value": true
+      },
+      "paths_consumed": [
+        "vendors.is_plural"
+      ],
+      "source_refs": [
+        "F010 §10.2 F010-C-15"
+      ],
+      "legacy_condition": "IF VenNumber = 1 ... ELSE",
+      "derived_dependencies": [
+        "CALC-023"
+      ],
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "INL-F010-010",
+      "document": "F010",
+      "document_spec_block_id": "F010-C-16",
+      "kind": "inline_variant",
+      "purpose": "Vendor number agreement in the commission clause.",
+      "expression": {
+        "op": "equals",
+        "path": "vendors.is_plural",
+        "value": true
+      },
+      "paths_consumed": [
+        "vendors.is_plural"
+      ],
+      "source_refs": [
+        "F010 §10.2 F010-C-16"
+      ],
+      "legacy_condition": "IF VenNumber = 1 ... ELSE",
+      "derived_dependencies": [
+        "CALC-023"
+      ],
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "INL-F010-011",
+      "document": "F010",
+      "document_spec_block_id": "F010-X-01",
+      "kind": "inline_variant",
+      "purpose": "Vendor number agreement in the execution block.",
+      "expression": {
+        "op": "equals",
+        "path": "vendors.is_plural",
+        "value": true
+      },
+      "paths_consumed": [
+        "vendors.is_plural"
+      ],
+      "source_refs": [
+        "F010 §11 F010-X-01"
+      ],
+      "legacy_condition": "IF VenNumber = 1 ... ELSE",
+      "derived_dependencies": [
+        "CALC-023"
+      ],
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "INL-F010-012",
+      "document": "F010",
+      "document_spec_block_id": "F010-A-03",
+      "kind": "inline_variant",
+      "purpose": "Purchaser number agreement in the acceptance copy.",
+      "expression": {
+        "op": "equals",
+        "path": "purchasers.is_plural",
+        "value": true
+      },
+      "paths_consumed": [
+        "purchasers.is_plural"
+      ],
+      "source_refs": [
+        "F010 §12 F010-A-03"
+      ],
+      "legacy_condition": "IF PurNumber = 1 ... ELSE",
+      "derived_dependencies": [
+        "CALC-023"
+      ],
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "INL-F010-013",
+      "document": "F010",
+      "document_spec_block_id": "F010-A-05",
+      "kind": "inline_variant",
+      "purpose": "Purchaser number agreement in the acceptance copy.",
+      "expression": {
+        "op": "equals",
+        "path": "purchasers.is_plural",
+        "value": true
+      },
+      "paths_consumed": [
+        "purchasers.is_plural"
+      ],
+      "source_refs": [
+        "F010 §12 F010-A-05"
+      ],
+      "legacy_condition": "IF PurNumber = 1 ... ELSE",
+      "derived_dependencies": [
+        "CALC-023"
+      ],
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "INL-F011-001",
+      "document": "F011",
+      "document_spec_block_id": "F011-S-05",
+      "kind": "inline_variant",
+      "purpose": "Nominee phrase \"AND / OR NOMINEE\".",
+      "expression": {
+        "op": "equals",
+        "path": "option.nominee_permitted",
+        "value": true
+      },
+      "paths_consumed": [
+        "option.nominee_permitted"
+      ],
+      "source_refs": [
+        "F011 §10 F011-S-05"
+      ],
+      "legacy_condition": "IF NomineeType = \"Yes\"",
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "INL-F011-002",
+      "document": "F011",
+      "document_spec_block_id": "F011-S-05",
+      "kind": "inline_variant",
+      "purpose": "Purchaser number agreement for the \"together\" phrase.",
+      "expression": {
+        "op": "equals",
+        "path": "purchasers.is_plural",
+        "value": true
+      },
+      "paths_consumed": [
+        "purchasers.is_plural"
+      ],
+      "source_refs": [
+        "F011 §10 F011-S-05"
+      ],
+      "legacy_condition": "IF PurNumber = 1 ... ELSE",
+      "derived_dependencies": [
+        "CALC-023"
+      ],
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "INL-F011-003",
+      "document": "F011",
+      "document_spec_block_id": "F011-S-09",
+      "kind": "inline_variant",
+      "purpose": "Vendor number agreement in the consideration recital.",
+      "expression": {
+        "op": "equals",
+        "path": "vendors.is_plural",
+        "value": true
+      },
+      "paths_consumed": [
+        "vendors.is_plural"
+      ],
+      "source_refs": [
+        "F011 §10 F011-S-09"
+      ],
+      "legacy_condition": "IF VenNumber = 1 ... ELSE",
+      "derived_dependencies": [
+        "CALC-023"
+      ],
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "INL-F011-004",
+      "document": "F011",
+      "document_spec_block_id": "F011-S-11",
+      "kind": "inline_variant",
+      "purpose": "Stakeholding phrase in the offer paragraph.",
+      "expression": {
+        "op": "equals",
+        "path": "stakeholder_monies.held_by_vendor_solicitors",
+        "value": true
+      },
+      "paths_consumed": [
+        "stakeholder_monies.held_by_vendor_solicitors"
+      ],
+      "source_refs": [
+        "F011 §10 F011-S-11"
+      ],
+      "legacy_condition": "IF OptionStakeholdingType = \"Yes\"",
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "INL-F011-005",
+      "document": "F011",
+      "document_spec_block_id": "F011-S-11",
+      "kind": "inline_variant",
+      "purpose": "Vendor number agreement in the offer paragraph.",
+      "expression": {
+        "op": "equals",
+        "path": "vendors.is_plural",
+        "value": true
+      },
+      "paths_consumed": [
+        "vendors.is_plural"
+      ],
+      "source_refs": [
+        "F011 §10 F011-S-11"
+      ],
+      "legacy_condition": "IF VenNumber = 1 ... ELSE",
+      "derived_dependencies": [
+        "CALC-023"
+      ],
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "INL-F011-006",
+      "document": "F011",
+      "document_spec_block_id": "F011-C-01",
+      "kind": "inline_variant",
+      "purpose": "Inventory phrase when furniture is included. F011 places it INSIDE the commercial condition; that structure is not reconciled with F010.",
+      "expression": {
+        "op": "equals",
+        "path": "option.furniture_included",
+        "value": true
+      },
+      "paths_consumed": [
+        "option.furniture_included"
+      ],
+      "source_refs": [
+        "F011 §10 F011-C-01"
+      ],
+      "legacy_condition": "IF FurnitureIncluded = \"Yes\"",
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "INL-F011-007",
+      "document": "F011",
+      "document_spec_block_id": "F011-C-07",
+      "kind": "inline_variant",
+      "purpose": "Common-property wording in sub-items 7.2 and 7.5.",
+      "expression": {
+        "op": "equals",
+        "path": "property.building_type",
+        "value": "flat"
+      },
+      "paths_consumed": [
+        "property.building_type"
+      ],
+      "source_refs": [
+        "F011 §10 F011-C-07"
+      ],
+      "legacy_condition": "IF PropFlatType = \"Flat\"",
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "INL-F011-008",
+      "document": "F011",
+      "document_spec_block_id": "F011-X-01",
+      "kind": "inline_variant",
+      "purpose": "Vendor number agreement in the execution block.",
+      "expression": {
+        "op": "equals",
+        "path": "vendors.is_plural",
+        "value": true
+      },
+      "paths_consumed": [
+        "vendors.is_plural"
+      ],
+      "source_refs": [
+        "F011 §18 F011-X-01"
+      ],
+      "legacy_condition": "IF VenNumber = 1 ... ELSE",
+      "derived_dependencies": [
+        "CALC-023"
+      ],
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "INL-F011-009",
+      "document": "F011",
+      "document_spec_block_id": "F011-A-03",
+      "kind": "inline_variant",
+      "purpose": "Purchaser number agreement in the acceptance copy.",
+      "expression": {
+        "op": "equals",
+        "path": "purchasers.is_plural",
+        "value": true
+      },
+      "paths_consumed": [
+        "purchasers.is_plural"
+      ],
+      "source_refs": [
+        "F011 §19 F011-A-03"
+      ],
+      "legacy_condition": "IF PurNumber = 1 ... ELSE",
+      "derived_dependencies": [
+        "CALC-023"
+      ],
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "INL-F011-010",
+      "document": "F011",
+      "document_spec_block_id": "F011-A-05",
+      "kind": "inline_variant",
+      "purpose": "Purchaser number agreement in the acceptance copy.",
+      "expression": {
+        "op": "equals",
+        "path": "purchasers.is_plural",
+        "value": true
+      },
+      "paths_consumed": [
+        "purchasers.is_plural"
+      ],
+      "source_refs": [
+        "F011 §19 F011-A-05"
+      ],
+      "legacy_condition": "IF PurNumber = 1 ... ELSE",
+      "derived_dependencies": [
+        "CALC-023"
+      ],
+      "evaluation_scope": "global"
+    },
+    {
+      "condition_id": "INL-F010-014",
+      "document": "F010",
+      "document_spec_block_id": "F010-C-04",
+      "kind": "inline_variant",
+      "evaluation_scope": "global",
+      "purpose": "Number agreement inside the completion clause. TRUE selects the plural vendor wording; FALSE selects singular.",
+      "expression": {
+        "op": "equals",
+        "path": "vendors.is_plural",
+        "value": true
+      },
+      "paths_consumed": [
+        "vendors.is_plural"
+      ],
+      "derived_dependencies": [
+        "CALC-023"
+      ],
+      "source_refs": [
+        "F010 §10.2 F010-C-04"
+      ],
+      "legacy_condition": "IF VenNumber = 1 ... ELSE ... END IF"
+    },
+    {
+      "condition_id": "INL-F010-015",
+      "document": "F010",
+      "document_spec_block_id": "F010-X-02",
+      "kind": "inline_variant",
+      "evaluation_scope": "repeat_item",
+      "repeat_collection": "vendors.entries",
+      "purpose": "Within each repeated vendor signature block, TRUE selects the corporate authorised-signatory wording; FALSE selects the individual wording.",
+      "expression": {
+        "op": "equals",
+        "path": "vendors.entries[].party_type",
+        "value": "company"
+      },
+      "paths_consumed": [
+        "vendors.entries[].party_type"
+      ],
+      "source_refs": [
+        "F010 §10.3 F010-X-02"
+      ],
+      "legacy_condition": "IF VenType = \"Company\" ... ELSE ... END IF"
+    },
+    {
+      "condition_id": "INL-F010-016",
+      "document": "F010",
+      "document_spec_block_id": "F010-A-07",
+      "kind": "inline_variant",
+      "evaluation_scope": "repeat_item",
+      "repeat_collection": "purchasers.entries",
+      "purpose": "Within each repeated purchaser signature block, TRUE selects the corporate authorised-signatory wording; FALSE selects the individual wording.",
+      "expression": {
+        "op": "equals",
+        "path": "purchasers.entries[].party_type",
+        "value": "company"
+      },
+      "paths_consumed": [
+        "purchasers.entries[].party_type"
+      ],
+      "source_refs": [
+        "F010 §10.4 F010-A-07"
+      ],
+      "legacy_condition": "IF PurType = \"Company\" ... ELSE ... END IF"
+    },
+    {
+      "condition_id": "INL-F011-011",
+      "document": "F011",
+      "document_spec_block_id": "F011-X-02",
+      "kind": "inline_variant",
+      "evaluation_scope": "repeat_item",
+      "repeat_collection": "vendors.entries",
+      "purpose": "Within each repeated vendor signature block, TRUE selects the corporate authorised-signatory wording; FALSE selects the individual wording.",
+      "expression": {
+        "op": "equals",
+        "path": "vendors.entries[].party_type",
+        "value": "company"
+      },
+      "paths_consumed": [
+        "vendors.entries[].party_type"
+      ],
+      "source_refs": [
+        "F011 §10.3 F011-X-02"
+      ],
+      "legacy_condition": "IF VenType = \"Company\" ... ELSE ... END IF"
+    },
+    {
+      "condition_id": "INL-F011-012",
+      "document": "F011",
+      "document_spec_block_id": "F011-A-07",
+      "kind": "inline_variant",
+      "evaluation_scope": "repeat_item",
+      "repeat_collection": "purchasers.entries",
+      "purpose": "Within each repeated purchaser signature block, TRUE selects the corporate authorised-signatory wording; FALSE selects the individual wording.",
+      "expression": {
+        "op": "equals",
+        "path": "purchasers.entries[].party_type",
+        "value": "company"
+      },
+      "paths_consumed": [
+        "purchasers.entries[].party_type"
+      ],
+      "source_refs": [
+        "F011 §10.4 F011-A-07"
+      ],
+      "legacy_condition": "IF PurType = \"Company\" ... ELSE ... END IF"
+    },
+    {
+      "condition_id": "INL-F050-001",
+      "document": "F050",
+      "document_spec_block_id": "F050-R-10",
+      "kind": "inline_variant",
+      "evaluation_scope": "global",
+      "purpose": "Include the '<N> months' fragment in F050 property-tax period text only when whole_months > 0.",
+      "expression": {
+        "op": "greater_than",
+        "path": "apportionments.property_tax.whole_months",
+        "value": 0
+      },
+      "paths_consumed": [
+        "apportionments.property_tax.whole_months"
+      ],
+      "derived_dependencies": [
+        "CALC-012"
+      ],
+      "source_refs": [
+        "F050 §12 F050-R-10"
+      ],
+      "legacy_condition": "IF PropTaxApportionPeriodMonth > 0"
+    },
+    {
+      "condition_id": "INL-F050-002",
+      "document": "F050",
+      "document_spec_block_id": "F050-R-11",
+      "kind": "inline_variant",
+      "evaluation_scope": "global",
+      "parent_condition_id": "COND-F050-004",
+      "purpose": "Within the MCST maintenance row, include the '<N> months' fragment only when whole_months > 0. This inline condition is evaluated only after the parent row is included.",
+      "expression": {
+        "op": "greater_than",
+        "path": "apportionments.maintenance.whole_months",
+        "value": 0
+      },
+      "paths_consumed": [
+        "apportionments.maintenance.whole_months"
+      ],
+      "derived_dependencies": [
+        "CALC-012"
+      ],
+      "source_refs": [
+        "F050 §12 F050-R-11"
+      ],
+      "legacy_condition": "IF MaintenanceApportionPeriodMonth > 0"
+    }
+  ],
+  "branch_chains": [
+    {
+      "chain_id": "CHAIN-F010-C-12",
+      "document": "F010",
+      "document_spec_block_id": "F010-C-12",
+      "purpose": "Vacant possession, or sale subject to an existing tenancy. Legacy is IF PropVacancy = \"Vacant\" ... ELSE ... END IF, so anything not vacant takes the tenancy branch.",
+      "has_else": true,
+      "branches": [
+        {
+          "branch_id": "F010-C-12.vacant",
+          "when": {
+            "op": "equals",
+            "path": "property.occupancy",
+            "value": "vacant"
+          },
+          "purpose": "Vacant-possession sentence."
+        },
+        {
+          "branch_id": "F010-C-12.tenanted",
+          "when": null,
+          "is_else": true,
+          "purpose": "Tenancy sentence naming the tenant and the agreement date, and transfer of the Security Deposit."
+        }
+      ],
+      "paths_consumed": [
+        "property.occupancy"
+      ],
+      "source_refs": [
+        "F010 §10.2 F010-C-12"
+      ],
+      "legacy_condition": "IF PropVacancy = \"Vacant\" ... ELSE ... END IF",
+      "evaluation_scope": "global"
+    },
+    {
+      "chain_id": "CHAIN-F010-C-04",
+      "document": "F010",
+      "document_spec_block_id": "F010-C-04",
+      "purpose": "Inline completion-date branch: a fixed date, else \"N weeks from the date of the exercise of the Option\".",
+      "has_else": true,
+      "kind": "inline_variant",
+      "branches": [
+        {
+          "branch_id": "F010-C-04.fixed_date",
+          "when": {
+            "op": "equals",
+            "path": "completion.period_input_side",
+            "value": "date"
+          },
+          "purpose": "Print the fixed completion date."
+        },
+        {
+          "branch_id": "F010-C-04.n_weeks",
+          "when": null,
+          "is_else": true,
+          "purpose": "Print \"N weeks from the date of the exercise of the Option\"."
+        }
+      ],
+      "paths_consumed": [
+        "completion.period_input_side"
+      ],
+      "source_refs": [
+        "F010 §10.2 F010-C-04"
+      ],
+      "legacy_condition": "IF ANSWERED(CompletionDateScheduled)",
+      "evaluation_scope": "global"
+    },
+    {
+      "chain_id": "CHAIN-F011-C-05",
+      "document": "F011",
+      "document_spec_block_id": "F011-C-05",
+      "purpose": "Inline completion-date branch, F011 form.",
+      "has_else": true,
+      "kind": "inline_variant",
+      "branches": [
+        {
+          "branch_id": "F011-C-05.fixed_date",
+          "when": {
+            "op": "equals",
+            "path": "completion.period_input_side",
+            "value": "date"
+          },
+          "purpose": "Print the fixed completion date."
+        },
+        {
+          "branch_id": "F011-C-05.n_weeks",
+          "when": null,
+          "is_else": true,
+          "purpose": "Print \"N weeks from the date of the exercise of the Option\"."
+        }
+      ],
+      "paths_consumed": [
+        "completion.period_input_side"
+      ],
+      "source_refs": [
+        "F011 §10 F011-C-05"
+      ],
+      "legacy_condition": "IF ANSWERED(CompletionDateScheduled)",
+      "evaluation_scope": "global"
+    },
+    {
+      "chain_id": "CHAIN-F011-C-10",
+      "document": "F011",
+      "document_spec_block_id": "F011-C-10",
+      "purpose": "How the Property is delivered, three-way on occupancy. The ONLY chained ELSE IF in the accepted set (DL-028). There is NO default branch: an unrecognised value must abort, which is what VAL-S10 guards.",
+      "has_else": false,
+      "branches": [
+        {
+          "branch_id": "F011-C-10.no_top",
+          "when": {
+            "op": "equals",
+            "path": "property.occupancy",
+            "value": "no_top"
+          },
+          "purpose": "Delivered in accordance with, and sold subject to, the Original Agreement. No vacant-possession and no tenancy wording."
+        },
+        {
+          "branch_id": "F011-C-10.vacant",
+          "when": {
+            "op": "equals",
+            "path": "property.occupancy",
+            "value": "vacant"
+          },
+          "purpose": "Vacant possession on completion."
+        },
+        {
+          "branch_id": "F011-C-10.tenanted",
+          "when": {
+            "op": "equals",
+            "path": "property.occupancy",
+            "value": "tenanted"
+          },
+          "purpose": "Subject to the existing tenancy, Security Deposit transferred."
+        }
+      ],
+      "paths_consumed": [
+        "property.occupancy"
+      ],
+      "source_refs": [
+        "F011 §10 F011-C-10",
+        "F011 §23 D-10"
+      ],
+      "legacy_condition": "IF PropVacancy = \"No TOP\" ... ELSE IF PropVacancy = \"Vacant\" ... ELSE IF PropVacancy = \"Tenanted\" ... END IF",
+      "evaluation_scope": "global"
+    }
+  ]
+}

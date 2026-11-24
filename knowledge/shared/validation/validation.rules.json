@@ -1,0 +1,1524 @@
+{
+  "registry_version": "1.0.0",
+  "title": "Canonical Validation Rule Registry",
+  "description": "Machine-readable form of knowledge/shared/validation/validation-rules.md. Authoritative for future runtime implementation. Contains no executable code and no expression language: every condition is a typed operator node drawn from the closed operator set below.",
+  "x-source": "knowledge/shared/validation/validation-rules.md",
+  "x-matter-schema": "https://jusriai.local/schemas/matter.schema.json",
+  "x-matter-schema-version": "1.0.0",
+  "x-execution-order-source": "validation-rules.md §4",
+
+  "phases": {
+    "PRE_CALC": {
+      "description": "Engine pipeline steps 4-6. Runs on canonical matter input before any calculation executes. A PRE_CALC rule may not assert on an x-role: derived path.",
+      "engine_steps": [4, 5, 6],
+      "stage": 1
+    },
+    "CALC_DEPENDENT": {
+      "description": "Engine pipeline step 7b, interleaved with the calculation graph. A rule here declares depends_on_calculations and becomes eligible the moment those calculations have produced their outputs; it is evaluated before any calculation it lists in blocks_calculations proceeds. Scheduled by dependency, not by position in a fixed list.",
+      "engine_steps": [7],
+      "stage": 2
+    },
+    "POST_CALC": {
+      "description": "Engine pipeline step 8. Runs only after the whole calculation graph has completed. Never moved earlier.",
+      "engine_steps": [8],
+      "stage": 3
+    },
+    "ASSEMBLY_PRECHECK": {
+      "description": "Engine pipeline step 17, assembly validation (engine §12). Operates on the assembly model, not on canonical matter.",
+      "engine_steps": [17]
+    },
+    "ALL_PHASES": {
+      "description": "validation-rules.md §4 step 7, 'Throughout'. Not tied to one pipeline step.",
+      "engine_steps": []
+    }
+  },
+
+  "source_order_steps": {
+    "1": "Selection and applicability",
+    "2": "Condition resolution",
+    "3": "Completeness",
+    "4": "Consistency",
+    "5": "Post-calculation",
+    "6": "Pre-output",
+    "7": "Throughout"
+  },
+
+  "document_scopes": ["F010", "F011", "F050", "F055", "F060"],
+
+  "context_namespaces": {
+    "request": {
+      "description": "Generation-request context. Not part of the canonical matter and never stored on it.",
+      "paths": {
+        "request.document": {
+          "type": "string",
+          "enum": ["F010", "F011", "F050", "F055", "F060"],
+          "description": "The document being validated."
+        }
+      }
+    }
+  },
+
+  "calculated_output_namespace": {
+    "description": "Calculated values live on the canonical matter itself, in properties annotated x-role: derived in matter.schema.json. There is no separate namespace. POST_CALC rules reference these paths; PRE_CALC rules must not.",
+    "identified_by": "matter.schema.json x-role == 'derived'"
+  },
+
+  "operators": {
+    "exists": {
+      "arity": "path",
+      "description": "The path resolves to a present, non-null value.",
+      "fields": ["path"],
+      "required_by": ["VAL-S05", "VAL-S06", "VAL-S07", "VAL-S08", "VAL-S11", "VAL-S12", "VAL-S13", "VAL-S14", "VAL-S15", "VAL-S17", "VAL-S19", "VAL-D01", "VAL-D04", "VAL-D07", "VAL-D08"]
+    },
+    "equals": {
+      "arity": "path + value|other_path",
+      "description": "Scalar equality against a literal (value) or another resolved path (other_path). Exactly one of the two must be given.",
+      "fields": ["path", "value", "other_path"],
+      "required_by": ["VAL-S01", "VAL-S06", "VAL-S11", "VAL-S12", "VAL-S13", "VAL-S17", "VAL-D07"]
+    },
+    "in": {
+      "arity": "path + values",
+      "description": "The resolved scalar is a member of the given literal list.",
+      "fields": ["path", "values"],
+      "required_by": ["VAL-S09", "VAL-S10", "VAL-S12", "VAL-S13", "VAL-S19"]
+    },
+    "contains": {
+      "arity": "path + value",
+      "description": "The resolved array contains the given literal. Used only for the redemption.types enum_set.",
+      "fields": ["path", "value"],
+      "required_by": ["VAL-D03", "VAL-D04"]
+    },
+    "count_at_least": {
+      "arity": "path + value",
+      "description": "The resolved array has at least value entries. Absent array counts as zero.",
+      "fields": ["path", "value"],
+      "required_by": ["VAL-S09", "VAL-D04"]
+    },
+    "all_exist": {
+      "arity": "repeat-projection path",
+      "description": "Every entry of the projected repeat has the named field present. Vacuously true on an empty or absent array; pair with count_at_least where a minimum is also required.",
+      "fields": ["path"],
+      "required_by": ["VAL-S09", "VAL-D03", "VAL-D04"]
+    },
+    "all_same": {
+      "arity": "repeat-projection path",
+      "description": "Every present value of the projected repeat is equal. Vacuously true for fewer than two present values.",
+      "fields": ["path"],
+      "required_by": ["VAL-D03"]
+    },
+    "greater_than_or_equal": {
+      "arity": "path + other_path|value",
+      "description": "Ordered comparison. Dates compare as ISO strings, which is lexicographically correct for YYYY-MM-DD; numbers compare numerically. Both operands must resolve to the same kind.",
+      "fields": ["path", "other_path", "value"],
+      "required_by": ["VAL-S07", "VAL-S15"]
+    },
+    "equals_sum": {
+      "arity": "path + of[]",
+      "description": "The resolved money value equals the sum of the resolved money values at of[]. Comparison uses decimal semantics at two places (TA-3). This is an assertion, never a calculation: it computes nothing that is stored.",
+      "fields": ["path", "of"],
+      "required_by": ["VAL-S08"]
+    },
+    "and": {
+      "arity": "conditions[]",
+      "description": "All sub-conditions hold. The only compound operator in the set.",
+      "fields": ["conditions"],
+      "required_by": ["VAL-S07", "VAL-S10", "VAL-S19"]
+    }
+  },
+
+  "failure_categories": {
+    "INPUT_MISSING": "A required canonical field is unanswered.",
+    "VALIDATION_FAILED": "A shared or document-specific validation rule fails.",
+    "CALCULATION_BLOCKED": "A calculation prerequisite is missing or invalid, including [B] < [A].",
+    "CONDITION_UNRESOLVED": "Unknown operator or field, malformed condition, or a gating field that is itself unanswered so requiredness cannot be determined.",
+    "DOCUMENT_CAPABILITY_EXCEEDED": "The data cannot be faithfully expressed by the document.",
+    "SPEC_MAPPING_ERROR": "A spec block references something unresolvable.",
+    "ASSEMBLY_INCOMPLETE": "Assembly validation (engine §12) fails."
+  },
+
+  "classification_kinds": {
+    "description": "Coarse classification. Every rule carries exactly one; the counts reconcile to the full rule total. The finer enforcement field below subdivides these.",
+    "FULL_DATA_ASSERTION": "Entirely expressible as typed assertions over canonical matter.",
+    "PARTIAL_DATA_ASSERTION": "Partly expressible; the remainder is named in declarative_gap.",
+    "ENGINE_INVARIANT": "A guarantee about the engine or the canonical model rather than about data. Includes structural invariants, evaluator capability requirements and provenance requirements.",
+    "OPERATING_DISCIPLINE": "A session or intake property outside the matter document.",
+    "ASSEMBLY_PRECHECK": "Evaluated against the assembly model at engine step 17, not against canonical matter.",
+    "STANDING_EXCLUSION": "Inverted: removes fields from consideration and can never fail.",
+    "EVALUATION_ORDER": "A property of the order in which rules run.",
+    "AGGREGATE_REPORTING": "A property of how failures are collected and reported."
+  },
+
+  "enforcement_kinds": {
+    "data_assertion": "Fully expressible as typed assertions over canonical matter. The reference runner evaluates it.",
+    "data_assertion_partial": "Partly expressible; the declarative part is asserted and the remainder is named in declarative_gap.",
+    "evaluation_order": "A property of the order in which rules run, not a data assertion.",
+    "aggregate_reporting": "A property of how failures are collected and reported.",
+    "operating_discipline": "A session/provenance property outside the canonical matter document.",
+    "structural_invariant": "Guaranteed by the canonical schema's shape; no runtime assertion is possible or needed.",
+    "engine_capability": "A required capability of the engine's condition evaluator.",
+    "engine_invariant": "A guard on engine behaviour; no matter document can violate it.",
+    "provenance_check": "Requires value-provenance metadata (TA-1) that the canonical JSON does not carry.",
+    "assembly_precheck": "Evaluated against the assembly model at engine step 17, not against canonical matter.",
+    "standing_exclusion": "An inverted rule: it removes fields from consideration and never produces a failure."
+  },
+
+  "document_requirements": {
+    "description": "Per-document baseline factual inputs, derived mechanically from the accepted document specifications. Answers 'which canonical inputs does Fxxx require before any conditional rule is applied?' without parsing Markdown at runtime. Conditional requirements are NOT here: they remain governed by VAL rule assertions. baseline + active conditional failures = the complete missing-input set.",
+    "roles": {
+      "input": "Collected from the user or an upstream system.",
+      "input-or-derived": "One side of a bidirectional pair. Must be available; whether it is entered or computed is governed by its input-side marker (TA-4).",
+      "derived": "Produced by a calculation. Must be available before output, but is never asked for.",
+      "manual_blank": "Intentionally blank on the generated document. Never collected, never required, never an error."
+    },
+
+    "F010": {
+      "source_section": "F010 §4, §5",
+      "unconditional": [
+        { "path": "matter.workflow", "role": "input", "used_by": "applicability gate" },
+        { "path": "property.address", "role": "input", "used_by": "F010-S-07, F010-S-10, F010-A-02" },
+        { "path": "property.use_type", "role": "input", "used_by": "F010-C-01 gate, F010-C-09 gate" },
+        { "path": "property.building_type", "role": "input", "used_by": "F010-C-06, C-07, C-08, C-09 gates" },
+        { "path": "property.occupancy", "role": "input", "used_by": "F010-C-12 gate" },
+        { "path": "sale.price_amount", "role": "input", "used_by": "F010-C-01" },
+        { "path": "option.date", "role": "input", "used_by": "F010-C-13, CALC-001/002" },
+        { "path": "option.fee_amount", "role": "input", "used_by": "F010-S-12, F010-C-10" },
+        { "path": "option.nominee_permitted", "role": "input", "used_by": "F010-S-06" },
+        { "path": "option.furniture_included", "role": "input", "used_by": "F010-C-01" },
+        { "path": "stakeholder_monies.held_by_vendor_solicitors", "role": "input", "used_by": "F010-S-14" },
+        { "path": "deposit.percentage", "role": "input-or-derived", "used_by": "F010-S-14, F010-C-10" },
+        { "path": "deposit.amount_payable_on_exercise", "role": "derived", "used_by": "F010-A-04", "produced_by": "CALC-006" },
+        { "path": "vendors.entries[].name", "role": "input", "used_by": "F010-S-12, F010-X-02" },
+        { "path": "vendors.entries[].party_type", "role": "input", "used_by": "F010-S-12, F010-X-02" },
+        { "path": "vendors.entries[].address", "role": "input", "used_by": "F010-S-12, F010-X-02" },
+        { "path": "purchasers.entries[].name", "role": "input", "used_by": "F010-S-03/04/05, F010-A-03, F010-A-07" },
+        { "path": "purchasers.entries[].id_type", "role": "input", "used_by": "F010-S-03/04/05, F010-A-03, F010-A-07" },
+        { "path": "purchasers.entries[].id_number", "role": "input", "used_by": "F010-S-03/04/05, F010-A-03, F010-A-07" },
+        { "path": "purchasers.entries[].address", "role": "input", "used_by": "F010-S-03/04/05, F010-A-03, F010-A-07" },
+        { "path": "solicitors.vendor.firm", "role": "input", "used_by": "F010-S-14, F010-C-15" },
+        { "path": "solicitors.vendor.address", "role": "input", "used_by": "F010-S-14" }
+      ],
+      "either_of": [
+        { "id": "F010.option-period", "paths": ["option.period_days", "option.expiry_date"], "selected_by": "option.period_input_side", "used_by": "F010-S-14, F010-C-13", "source": "F010 §4, §6" }
+      ],
+      "derived": [],
+      "manual_blanks": [],
+      "not_required": [
+        { "path": "vendors.entries[].id_type", "reason": "F010 prints neither; its signature block prints a literal 'NRIC / Passport No:' label with a blank." },
+        { "path": "vendors.entries[].id_number", "reason": "F010 prints neither; its signature block prints a literal 'NRIC / Passport No:' label with a blank." },
+        { "path": "purchasers.entries[].nationality_status", "reason": "The Residential Property Act warranty is triggered by property attributes only (F010-C-09)." },
+        { "path": "gst.rate_percent", "reason": "F010 states 'the prevailing rate' as wording only; no rate is printed and no GST is computed." },
+        { "path": "tenancy.security_deposit_amount", "reason": "The tenanted clause refers to the Security Deposit in words without printing a figure. It is a completion-account field." }
+      ]
+    },
+
+    "F011": {
+      "source_section": "F011 §4, §5",
+      "unconditional": [
+        { "path": "matter.workflow", "role": "input", "used_by": "applicability gate" },
+        { "path": "property.address", "role": "input", "used_by": "F011-S-06, F011-A-02" },
+        { "path": "property.use_type", "role": "input", "used_by": "F011-C-01 gate, F011-C-20 gate" },
+        { "path": "property.building_type", "role": "input", "used_by": "F011-C-07 sub-item gates, F011-C-20 gate" },
+        { "path": "property.occupancy", "role": "input", "used_by": "F011-C-10 branch, F011-C-25 gate" },
+        { "path": "sale.price_amount", "role": "input", "used_by": "F011-C-01" },
+        { "path": "option.date", "role": "input", "used_by": "F011-C-11, CALC-001/002" },
+        { "path": "option.fee_amount", "role": "input", "used_by": "F011-S-09, F011-C-08" },
+        { "path": "option.nominee_permitted", "role": "input", "used_by": "F011-S-05" },
+        { "path": "option.furniture_included", "role": "input", "used_by": "F011-C-01" },
+        { "path": "stakeholder_monies.held_by_vendor_solicitors", "role": "input", "used_by": "F011-S-11" },
+        { "path": "deposit.percentage", "role": "input-or-derived", "used_by": "F011-S-11" },
+        { "path": "deposit.amount_payable_on_exercise", "role": "derived", "used_by": "F011-A-04", "produced_by": "CALC-006" },
+        { "path": "document_specific.f011.developer_name", "role": "input", "used_by": "F011-C-04" },
+        { "path": "document_specific.f011.developer_agreement_date", "role": "input", "used_by": "F011-C-04" },
+        { "path": "vendors.entries[].name", "role": "input", "used_by": "F011-S-09, F011-X-02" },
+        { "path": "vendors.entries[].party_type", "role": "input", "used_by": "F011-S-09, F011-X-02" },
+        { "path": "vendors.entries[].address", "role": "input", "used_by": "F011-S-09, F011-X-02" },
+        { "path": "purchasers.entries[].name", "role": "input", "used_by": "F011-S-03, F011-S-04, F011-A-03, F011-A-07" },
+        { "path": "purchasers.entries[].id_type", "role": "input", "used_by": "F011-S-03, F011-S-04, F011-A-03, F011-A-07" },
+        { "path": "purchasers.entries[].id_number", "role": "input", "used_by": "F011-S-03, F011-S-04, F011-A-03, F011-A-07" },
+        { "path": "purchasers.entries[].address", "role": "input", "used_by": "F011-S-03, F011-S-04, F011-A-03, F011-A-07" },
+        { "path": "solicitors.vendor.firm", "role": "input", "used_by": "F011-S-11, F011-C-13" },
+        { "path": "solicitors.vendor.address", "role": "input", "used_by": "F011-S-11" }
+      ],
+      "either_of": [
+        { "id": "F011.option-period", "paths": ["option.period_days", "option.expiry_date"], "selected_by": "option.period_input_side", "used_by": "F011-S-11, F011-C-11", "source": "F011 §4, §6" }
+      ],
+      "derived": [],
+      "manual_blanks": [],
+      "not_required": [
+        { "path": "vendors.entries[].id_type", "reason": "F011's component library does not define it; the signature block prints a literal 'NRIC / Passport No:' label with a blank." },
+        { "path": "vendors.entries[].id_number", "reason": "F011's component library does not define it; the signature block prints a literal 'NRIC / Passport No:' label with a blank." },
+        { "path": "purchasers.entries[].nationality_status", "reason": "Defined but printed nowhere in F011." },
+        { "path": "gst.rate_percent", "reason": "F011 states 'the prevailing rate' as wording only and prints no rate or GST figure." },
+        { "path": "tenancy.security_deposit_amount", "reason": "The tenanted branch refers to the Security Deposit in words without printing a figure." }
+      ]
+    },
+
+    "F050": {
+      "source_section": "F050 §3, §4",
+      "unconditional": [
+        { "path": "property.address", "role": "input", "used_by": "F050-H-03" },
+        { "path": "property.use_type", "role": "input", "used_by": "F050-R-03 gate" },
+        { "path": "property.occupancy", "role": "input", "used_by": "F050-R-07a / F050-R-07b gate" },
+        { "path": "sale.price_amount", "role": "input", "used_by": "F050-R-01, CALC-008, CALC-022" },
+        { "path": "option.fee_amount", "role": "input", "used_by": "F050-R-05, component of the deposit" },
+        { "path": "deposit.total_amount", "role": "input-or-derived", "used_by": "F050-R-05", "alternatives": ["deposit.percentage"] },
+        { "path": "completion.scheduled_date", "role": "input-or-derived", "used_by": "F050-R-07b, R-10, R-11 period text; CALC-009" },
+        { "path": "mcst.subject_to_mcst", "role": "input", "used_by": "F050-R-11 gate" },
+        { "path": "property.annual_value", "role": "input", "used_by": "F050-R-10" },
+        { "path": "property.tax_rate_percent", "role": "input", "used_by": "F050-R-10" },
+        { "path": "property.tax_billing_period", "role": "input", "used_by": "F050-R-10, via CALC-010" },
+        { "path": "property.tax_period_start_date", "role": "input", "used_by": "F050-R-10, via CALC-010" }
+      ],
+      "either_of": [],
+      "derived": [],
+      "manual_blanks": [],
+      "not_required": [
+        { "path": "property.building_type", "reason": "Not a gate in F050: the maintenance row is gated on the explicit MCST answer (§14)." },
+        { "path": "redemption.types", "reason": "Nothing in F050 uses it (§4)." },
+        { "path": "cpf_refunds.entries[].amount", "reason": "Vendor-side. Excluded from F050 by VAL-D02 even when populated for F055." },
+        { "path": "loan_redemptions.entries[].amount", "reason": "Vendor-side. Excluded from F050 by VAL-D02 even when populated for F055." },
+        { "path": "agent.commission_amount", "reason": "Vendor-side. Excluded from F050 by VAL-D02." },
+        { "path": "completion.vendor_solicitor_bills_amount", "reason": "Vendor-side. Excluded from F050 by VAL-D02." },
+        { "path": "stakeholder_monies.held_by_vendor_solicitors", "reason": "Nothing in F050 uses it (§4)." }
+      ]
+    },
+
+    "F055": {
+      "source_section": "F055 §3, §4",
+      "unconditional": [
+        { "path": "property.address", "role": "input", "used_by": "F055-H-03" },
+        { "path": "property.use_type", "role": "input", "used_by": "F055-R-03 gate" },
+        { "path": "property.occupancy", "role": "input", "used_by": "F055-R-08, F055-R-09 gate" },
+        { "path": "sale.price_amount", "role": "input", "used_by": "F055-R-01; CALC-008, CALC-019" },
+        { "path": "option.fee_amount", "role": "input", "used_by": "F055-R-05, component of the deposit" },
+        { "path": "deposit.total_amount", "role": "input-or-derived", "used_by": "F055-R-05", "alternatives": ["deposit.percentage"] },
+        { "path": "redemption.types", "role": "input", "used_by": "F055-R-06, F055-R-07 gates" },
+        { "path": "stakeholder_monies.held_by_vendor_solicitors", "role": "input", "used_by": "F055-R-18 gate" },
+        { "path": "completion.scheduled_date", "role": "input-or-derived", "used_by": "Period text of R-09, R-16, R-17; CALC-009" },
+        { "path": "mcst.subject_to_mcst", "role": "input", "used_by": "F055-R-16 gate" },
+        { "path": "property.annual_value", "role": "input", "used_by": "F055-R-17" },
+        { "path": "property.tax_rate_percent", "role": "input", "used_by": "F055-R-17" },
+        { "path": "property.tax_billing_period", "role": "input", "used_by": "F055-R-17, via CALC-010" },
+        { "path": "property.tax_period_start_date", "role": "input", "used_by": "F055-R-17, via CALC-010" }
+      ],
+      "either_of": [],
+      "derived": [],
+      "manual_blanks": [],
+      "not_required": [
+        { "path": "property.building_type", "reason": "Not a gate in F055: the maintenance row is gated on the explicit MCST answer (§18)." },
+        { "path": "agent.commission_rate_percent", "reason": "F055 prints and deducts the amount only, and never derives it from a rate (§14)." },
+        { "path": "agent.commission_amount", "reason": "Conditional, presence-gated (§4). Its absence suppresses the deduction row and is never a missing input." },
+        { "path": "completion.vendor_solicitor_bills_amount", "reason": "Conditional, presence-gated (§4). Its absence suppresses the deduction row." }
+      ]
+    },
+
+    "F060": {
+      "source_section": "F060 §3, §4, §5, §15",
+      "unconditional": [
+        { "path": "vendors.entries[].name", "role": "input", "used_by": "F060-H-01 (joined), F060-X-01 (per vendor)" },
+        { "path": "vendors.entries[].address", "role": "input", "used_by": "F060-H-02" },
+        { "path": "property.address", "role": "input", "used_by": "F060-S-02" },
+        { "path": "completion.scheduled_date", "role": "input-or-derived", "used_by": "F060-B-01" },
+        { "path": "solicitors.vendor.firm", "role": "input", "used_by": "F060-L-03" },
+        { "path": "solicitors.vendor.address", "role": "input", "used_by": "F060-L-04" },
+        { "path": "solicitors.vendor.contact_name", "role": "input", "used_by": "F060-L-06" }
+      ],
+      "either_of": [],
+      "derived": [
+        { "path": "vendors.names_joined", "role": "derived", "produced_by": "CALC-024", "used_by": "F060-H-01" }
+      ],
+      "manual_blanks": [
+        { "label": "letter_date", "role": "manual_blank", "block": "F060-L-01" },
+        { "label": "bank_name", "role": "manual_blank", "block": "F060-P-01" },
+        { "label": "account_holder", "role": "manual_blank", "block": "F060-P-02" },
+        { "label": "account_number", "role": "manual_blank", "block": "F060-P-03" },
+        { "label": "cheque_payee", "role": "manual_blank", "block": "F060-P-04" },
+        { "label": "collecting_person", "role": "manual_blank", "block": "F060-P-05" },
+        { "label": "route_selection", "role": "manual_blank", "block": "F060-B-03" },
+        { "label": "signatures", "role": "manual_blank", "block": "F060-X-01" }
+      ],
+      "not_required": [
+        { "path": "completion_account.vendor.net_proceeds", "reason": "F060 states no figure. Prohibited by VAL-D12; the F055 link is sequential, not data-level." }
+      ],
+      "notes": "F060 has no conditional content: it contains no IF directive anywhere, so every block prints on every copy and the baseline is the complete input set. Category C of §15 is intentional output behaviour, not missing input."
+    }
+  },
+
+  "rules": [
+    {
+      "id": "VAL-S01",
+      "name": "Option workflow is exclusive",
+      "scope": "SHARED",
+      "applies_to": ["F010", "F011"],
+      "phase": "PRE_CALC",
+      "source_order": 1,
+      "severity": "blocking",
+      "classification": "FULL_DATA_ASSERTION",
+      "enforcement": "data_assertion",
+      "trigger": {
+        "description": "Any request to generate an Option document.",
+        "gating_fields": [],
+        "condition": null
+      },
+      "assertions": [
+        {
+          "id": "VAL-S01.a1",
+          "when": { "op": "equals", "path": "request.document", "value": "F010" },
+          "condition": { "op": "equals", "path": "matter.workflow", "value": "option_completed" },
+          "paths": ["matter.workflow"],
+          "message": "F010 applies to a completed property. This matter's workflow indicates the other Option document; the two are mutually exclusive."
+        },
+        {
+          "id": "VAL-S01.a2",
+          "when": { "op": "equals", "path": "request.document", "value": "F011" },
+          "condition": { "op": "equals", "path": "matter.workflow", "value": "option_under_development" },
+          "paths": ["matter.workflow"],
+          "message": "F011 applies to a property under development. This matter's workflow indicates the other Option document; the two are mutually exclusive."
+        }
+      ],
+      "field_dependencies": ["matter.workflow"],
+      "failure_category": "VALIDATION_FAILED",
+      "user_message_purpose": "Tell the user the two Option documents are mutually exclusive and which one their matter indicates.",
+      "source_refs": ["F010 §2-§3", "F011 §2-§3"],
+      "approved_rule_refs": ["AMR-018"],
+      "notes": "If matter.workflow is unanswered, generation stops before any other field is collected: the workflow determines the field set, the option lists and the clause set."
+    },
+    {
+      "id": "VAL-S02",
+      "name": "Condition-first evaluation",
+      "scope": "SHARED",
+      "applies_to": ["F010", "F011", "F050", "F055", "F060"],
+      "phase": "PRE_CALC",
+      "source_order": 2,
+      "severity": "blocking",
+      "classification": "EVALUATION_ORDER",
+      "enforcement": "evaluation_order",
+      "trigger": {
+        "description": "Start of every validation pass.",
+        "gating_fields": [],
+        "condition": null
+      },
+      "assertions": [],
+      "field_dependencies": [],
+      "failure_category": "CONDITION_UNRESOLVED",
+      "user_message_purpose": "Distinguish 'we cannot yet tell what you need' from 'you are missing X'.",
+      "source_refs": ["All five specs, Validation §", "legacy skill discipline"],
+      "approved_rule_refs": ["AMR-002"],
+      "declarative_gap": "VAL-S02 is not a data assertion. It is realised by the runner: every rule declares trigger.gating_fields, and a gating field that is itself unanswered produces one CONDITION_UNRESOLVED failure attributed to VAL-S02 naming the unresolved gate and the rule it gates. A rule whose gate resolves false is inactive and its field dependencies are not reported. This is registry-driven, not hard-coded per rule.",
+      "notes": "F060 is a degenerate case: it has no conditions at all, so every required field is required unconditionally."
+    },
+    {
+      "id": "VAL-S03",
+      "name": "Completeness with single-response reporting",
+      "scope": "SHARED",
+      "applies_to": ["F010", "F011", "F050", "F055", "F060"],
+      "phase": "PRE_CALC",
+      "source_order": 3,
+      "severity": "blocking",
+      "classification": "AGGREGATE_REPORTING",
+      "enforcement": "aggregate_reporting",
+      "trigger": {
+        "description": "After VAL-S02.",
+        "gating_fields": [],
+        "condition": null
+      },
+      "assertions": [],
+      "field_dependencies": [],
+      "failure_category": "INPUT_MISSING",
+      "user_message_purpose": "Let the user gather everything in a single pass.",
+      "source_refs": ["F010 §17.3", "F011 §24.3", "F050 §21.1", "F055 §25.1", "F060 §20.1"],
+      "approved_rule_refs": ["AMR-002"],
+      "declarative_gap": "VAL-S03 is the aggregation behaviour itself, not a data assertion: collect every missing input and report them in one response, never one at a time. It has no assertions of its own because the content comes from two other places, both machine-readable. The per-document baseline is document_requirements, derived mechanically from each accepted specification's required-fields table. The conditional part is the paths named by assertions that actually failed on the active rules (VAL-S05, S06, S08, S09, S11, S12, S13, S14, D01, D04, D07).",
+      "notes": "baseline + active conditional failures = the complete missing-input set. No rule's field_dependencies contributes: that property is documentation metadata and must not be used to determine requiredness."
+    },
+    {
+      "id": "VAL-S04",
+      "name": "No stale or carried-over answers",
+      "scope": "SHARED",
+      "applies_to": ["F010", "F011", "F050", "F055", "F060"],
+      "phase": "ALL_PHASES",
+      "source_order": 7,
+      "severity": "blocking",
+      "classification": "OPERATING_DISCIPLINE",
+      "enforcement": "operating_discipline",
+      "trigger": {
+        "description": "Every generation request.",
+        "gating_fields": [],
+        "condition": null
+      },
+      "assertions": [],
+      "field_dependencies": [],
+      "failure_category": "VALIDATION_FAILED",
+      "user_message_purpose": "Prevent a document being produced from another matter's data.",
+      "source_refs": ["All five specs, Validation §", "legacy/implementation/old-skill/SKILL.md"],
+      "approved_rule_refs": [],
+      "declarative_gap": "Answer freshness is a property of the session and of value provenance, not of the matter document. A canonical matter JSON carries no evidence of when or from where its values arrived, so no assertion over it can distinguish fresh from stale. Enforced by the Skill's intake discipline.",
+      "notes": "Operating discipline carried forward from the legacy skill; no approved rule ID."
+    },
+    {
+      "id": "VAL-S05",
+      "name": "Scheduled completion date available",
+      "scope": "SHARED",
+      "applies_to": ["F010", "F011", "F050", "F055", "F060"],
+      "phase": "PRE_CALC",
+      "source_order": 3,
+      "severity": "blocking",
+      "classification": "FULL_DATA_ASSERTION",
+      "enforcement": "data_assertion",
+      "trigger": {
+        "description": "Any document printing or deriving from the completion date.",
+        "gating_fields": [],
+        "condition": null
+      },
+      "assertions": [
+        {
+          "id": "VAL-S05.a1",
+          "when": { "op": "in", "path": "request.document", "values": ["F050", "F055", "F060"] },
+          "condition": { "op": "exists", "path": "completion.scheduled_date" },
+          "paths": ["completion.scheduled_date"],
+          "message": "The scheduled completion date is required. For the completion accounts it also blocks every apportionment, because all three start dates derive from it."
+        }
+      ],
+      "field_dependencies": ["completion.scheduled_date", "option.exercise_date", "completion.period_weeks"],
+      "failure_category": "INPUT_MISSING",
+      "user_message_purpose": "Identify the completion date as the blocking dependency, not the apportionment inputs.",
+      "source_refs": ["F050 §21.2", "F055 §25.2", "F060 §20.3"],
+      "approved_rule_refs": ["AMR-005"],
+      "notes": "F050, F055 and F060 are consumers and are asserted here. F010 and F011 are producers: the date is derived there via CALC-003/CALC-004, and the requirement on their entered side is asserted by VAL-S06, not duplicated here."
+    },
+    {
+      "id": "VAL-S06",
+      "name": "Entered side declared for every either/or pair",
+      "scope": "SHARED",
+      "applies_to": ["F010", "F011"],
+      "phase": "PRE_CALC",
+      "source_order": 4,
+      "severity": "blocking",
+      "classification": "FULL_DATA_ASSERTION",
+      "enforcement": "data_assertion",
+      "trigger": {
+        "description": "Option, deposit or completion figures are needed.",
+        "gating_fields": [],
+        "condition": null
+      },
+      "assertions": [
+        {
+          "id": "VAL-S06.a1",
+          "when": null,
+          "condition": { "op": "exists", "path": "option.period_input_side" },
+          "paths": ["option.period_input_side"],
+          "message": "Declare which side of the option period was entered: the period in days, or the expiry date."
+        },
+        {
+          "id": "VAL-S06.a2",
+          "when": { "op": "equals", "path": "option.period_input_side", "value": "period" },
+          "condition": { "op": "exists", "path": "option.period_days" },
+          "paths": ["option.period_days"],
+          "message": "The option period in days was declared as the entered side but is not answered."
+        },
+        {
+          "id": "VAL-S06.a3",
+          "when": { "op": "equals", "path": "option.period_input_side", "value": "expiry_date" },
+          "condition": { "op": "exists", "path": "option.expiry_date" },
+          "paths": ["option.expiry_date"],
+          "message": "The option expiry date was declared as the entered side but is not answered."
+        },
+        {
+          "id": "VAL-S06.a4",
+          "when": null,
+          "condition": { "op": "exists", "path": "deposit.input_side" },
+          "paths": ["deposit.input_side"],
+          "message": "Declare which side of the deposit was entered: the percentage, or the amount."
+        },
+        {
+          "id": "VAL-S06.a5",
+          "when": { "op": "equals", "path": "deposit.input_side", "value": "percentage" },
+          "condition": { "op": "exists", "path": "deposit.percentage" },
+          "paths": ["deposit.percentage"],
+          "message": "The deposit percentage was declared as the entered side but is not answered."
+        },
+        {
+          "id": "VAL-S06.a6",
+          "when": { "op": "equals", "path": "deposit.input_side", "value": "amount" },
+          "condition": { "op": "exists", "path": "deposit.total_amount" },
+          "paths": ["deposit.total_amount"],
+          "message": "The deposit amount was declared as the entered side but is not answered."
+        },
+        {
+          "id": "VAL-S06.a7",
+          "when": null,
+          "condition": { "op": "exists", "path": "completion.period_input_side" },
+          "paths": ["completion.period_input_side"],
+          "message": "Declare which side of the completion period was entered: the period in weeks, or the completion date."
+        },
+        {
+          "id": "VAL-S06.a8",
+          "when": { "op": "equals", "path": "completion.period_input_side", "value": "period" },
+          "condition": { "op": "exists", "path": "completion.period_weeks" },
+          "paths": ["completion.period_weeks"],
+          "message": "The completion period in weeks was declared as the entered side but is not answered."
+        },
+        {
+          "id": "VAL-S06.a9",
+          "when": { "op": "equals", "path": "completion.period_input_side", "value": "date" },
+          "condition": { "op": "exists", "path": "completion.scheduled_date" },
+          "paths": ["completion.scheduled_date"],
+          "message": "The completion date was declared as the entered side but is not answered."
+        }
+      ],
+      "field_dependencies": ["option.period_input_side", "deposit.input_side", "completion.period_input_side"],
+      "failure_category": "INPUT_MISSING",
+      "user_message_purpose": "Prevent the engine guessing which side the user supplied.",
+      "source_refs": ["F010 §17.8", "F011 §24.9"],
+      "approved_rule_refs": ["AMR-004", "AMR-005", "AMR-006", "TA-4"],
+      "notes": "The markers are asserted directly rather than declared as gating_fields: the rule's own failure text names the pair whose input side is undeclared, so an absent marker is a reportable missing input, not an unresolved gate."
+    },
+    {
+      "id": "VAL-S07",
+      "name": "Chronology of option and completion dates",
+      "scope": "SHARED",
+      "applies_to": ["F010", "F011"],
+      "phase": "PRE_CALC",
+      "source_order": 4,
+      "severity": "blocking",
+      "classification": "FULL_DATA_ASSERTION",
+      "enforcement": "data_assertion",
+      "trigger": {
+        "description": "Option or completion dates present.",
+        "gating_fields": [],
+        "condition": null
+      },
+      "assertions": [
+        {
+          "id": "VAL-S07.a1",
+          "when": { "op": "and", "conditions": [
+            { "op": "exists", "path": "option.date" },
+            { "op": "exists", "path": "option.expiry_date" }
+          ]},
+          "condition": { "op": "greater_than_or_equal", "path": "option.expiry_date", "other_path": "option.date" },
+          "paths": ["option.expiry_date", "option.date"],
+          "message": "The option expiry date is earlier than the option date. Check for transposed or mistyped dates."
+        },
+        {
+          "id": "VAL-S07.a2",
+          "when": { "op": "and", "conditions": [
+            { "op": "exists", "path": "option.exercise_date" },
+            { "op": "exists", "path": "completion.scheduled_date" }
+          ]},
+          "condition": { "op": "greater_than_or_equal", "path": "completion.scheduled_date", "other_path": "option.exercise_date" },
+          "paths": ["completion.scheduled_date", "option.exercise_date"],
+          "message": "The scheduled completion date is earlier than the option exercise date. Check for transposed or mistyped dates."
+        }
+      ],
+      "field_dependencies": ["option.date", "option.expiry_date", "option.exercise_date", "completion.scheduled_date"],
+      "failure_category": "VALIDATION_FAILED",
+      "user_message_purpose": "Catch transposed or mistyped dates before they propagate into every downstream figure.",
+      "source_refs": ["F010 §17.9", "F011 §24.10"],
+      "approved_rule_refs": ["AMR-004", "AMR-005"],
+      "notes": "Each comparison is guarded by the presence of both operands, so an absent date is reported once by VAL-S05 or VAL-S06 rather than producing a spurious ordering failure here."
+    },
+    {
+      "id": "VAL-S08",
+      "name": "Deposit components reconcile",
+      "scope": "SHARED",
+      "applies_to": ["F010", "F011", "F050", "F055"],
+      "phase": "CALC_DEPENDENT",
+      "source_order": 4,
+      "severity": "blocking",
+      "classification": "FULL_DATA_ASSERTION",
+      "enforcement": "data_assertion",
+      "depends_on_calculations": ["CALC-006"],
+      "blocks_calculations": [],
+      "trigger": {
+        "description": "Any deposit figure is printed.",
+        "gating_fields": [],
+        "condition": null
+      },
+      "assertions": [
+        {
+          "id": "VAL-S08.a1",
+          "when": { "op": "and", "conditions": [
+            { "op": "exists", "path": "deposit.total_amount" },
+            { "op": "exists", "path": "option.fee_amount" },
+            { "op": "exists", "path": "deposit.amount_payable_on_exercise" }
+          ]},
+          "condition": { "op": "equals_sum", "path": "deposit.total_amount", "of": ["option.fee_amount", "deposit.amount_payable_on_exercise"] },
+          "paths": ["deposit.total_amount", "option.fee_amount", "deposit.amount_payable_on_exercise"],
+          "message": "The deposit does not reconcile: the total deposit must equal the option fee plus the amount payable on exercise. Report the three figures and the difference."
+        }
+      ],
+      "field_dependencies": ["deposit.total_amount", "option.fee_amount", "deposit.amount_payable_on_exercise"],
+      "failure_category": "VALIDATION_FAILED",
+      "user_message_purpose": "Surface an inconsistent deposit before it reaches a completion account.",
+      "source_refs": ["F010 §17.10", "F011 §24.11", "CALC-007"],
+      "approved_rule_refs": ["AMR-006", "AMR-007", "TA-7"],
+      "notes": "The deposit is the contractual amount throughout; there is no 'amount actually received' concept (TA-7). The invariant holds on both input paths. Scheduling: deposit.amount_payable_on_exercise is x-role: derived and is produced by CALC-006, so the reconciliation is meaningful only once CALC-006 has run. The rule is therefore CALC_DEPENDENT, eligible as soon as CALC-006 completes. It blocks no specific downstream calculation — a failure blocks generation outright. source_order preserves its position at validation-rules.md §4 step 4 (Consistency); see validation-contract.md §4."
+    },
+    {
+      "id": "VAL-S09",
+      "name": "Parties present with an execution type",
+      "scope": "SHARED",
+      "applies_to": ["F010", "F011", "F060"],
+      "phase": "PRE_CALC",
+      "source_order": 3,
+      "severity": "blocking",
+      "classification": "FULL_DATA_ASSERTION",
+      "enforcement": "data_assertion",
+      "trigger": {
+        "description": "Any party recital, joined name or signature block.",
+        "gating_fields": [],
+        "condition": null
+      },
+      "assertions": [
+        {
+          "id": "VAL-S09.a1",
+          "when": null,
+          "condition": { "op": "count_at_least", "path": "vendors.entries", "value": 1 },
+          "paths": ["vendors.entries"],
+          "message": "At least one vendor is required."
+        },
+        {
+          "id": "VAL-S09.a2",
+          "when": null,
+          "condition": { "op": "all_exist", "path": "vendors.entries[].name" },
+          "paths": ["vendors.entries[].name"],
+          "message": "Every vendor entry needs a name. Name the list and the entry index."
+        },
+        {
+          "id": "VAL-S09.a3",
+          "when": { "op": "in", "path": "request.document", "values": ["F010", "F011"] },
+          "condition": { "op": "count_at_least", "path": "purchasers.entries", "value": 1 },
+          "paths": ["purchasers.entries"],
+          "message": "At least one purchaser is required."
+        },
+        {
+          "id": "VAL-S09.a4",
+          "when": { "op": "in", "path": "request.document", "values": ["F010", "F011"] },
+          "condition": { "op": "all_exist", "path": "purchasers.entries[].name" },
+          "paths": ["purchasers.entries[].name"],
+          "message": "Every purchaser entry needs a name. Name the list and the entry index."
+        },
+        {
+          "id": "VAL-S09.a5",
+          "when": { "op": "in", "path": "request.document", "values": ["F010", "F011"] },
+          "condition": { "op": "all_exist", "path": "vendors.entries[].party_type" },
+          "paths": ["vendors.entries[].party_type"],
+          "message": "Every vendor needs a party type. The execution block cannot be rendered without knowing individual or company."
+        },
+        {
+          "id": "VAL-S09.a6",
+          "when": { "op": "in", "path": "request.document", "values": ["F010", "F011"] },
+          "condition": { "op": "all_exist", "path": "purchasers.entries[].party_type" },
+          "paths": ["purchasers.entries[].party_type"],
+          "message": "Every purchaser needs a party type. The execution block cannot be rendered without knowing individual or company."
+        }
+      ],
+      "field_dependencies": ["vendors.entries[].name", "vendors.entries[].party_type", "purchasers.entries[].name", "purchasers.entries[].party_type"],
+      "failure_category": "INPUT_MISSING",
+      "user_message_purpose": "The execution block cannot be rendered without knowing individual vs company.",
+      "source_refs": ["F010 §17.4-17.5", "F011 §24.5-24.6", "F060 §20.2"],
+      "approved_rule_refs": ["AMR-021", "AMR-002"],
+      "notes": "F060 uses vendors only. F055 uses no party fields and is out of scope for this rule."
+    },
+    {
+      "id": "VAL-S10",
+      "name": "Occupancy within the document's option list",
+      "scope": "SHARED",
+      "applies_to": ["F010", "F011", "F050", "F055"],
+      "phase": "PRE_CALC",
+      "source_order": 1,
+      "severity": "blocking",
+      "classification": "FULL_DATA_ASSERTION",
+      "enforcement": "data_assertion",
+      "trigger": {
+        "description": "Any occupancy-gated block.",
+        "gating_fields": [],
+        "condition": null
+      },
+      "assertions": [
+        {
+          "id": "VAL-S10.a1",
+          "when": { "op": "and", "conditions": [
+            { "op": "exists", "path": "property.occupancy" },
+            { "op": "equals", "path": "request.document", "value": "F011" }
+          ]},
+          "condition": { "op": "in", "path": "property.occupancy", "values": ["vacant", "tenanted", "no_top"] },
+          "paths": ["property.occupancy"],
+          "message": "F011 accepts vacant, tenanted or no_top only. An unrecognised value must block: the three-way condition chain has no default branch."
+        },
+        {
+          "id": "VAL-S10.a2",
+          "when": { "op": "and", "conditions": [
+            { "op": "exists", "path": "property.occupancy" },
+            { "op": "in", "path": "request.document", "values": ["F010", "F050", "F055"] }
+          ]},
+          "condition": { "op": "in", "path": "property.occupancy", "values": ["vacant", "tenanted"] },
+          "paths": ["property.occupancy"],
+          "message": "This document accepts vacant or tenanted only. For F010, no_top additionally indicates the wrong document — see VAL-S01."
+        }
+      ],
+      "field_dependencies": ["property.occupancy"],
+      "failure_category": "VALIDATION_FAILED",
+      "user_message_purpose": "Prevent a document rendering an empty or wrong possession clause.",
+      "source_refs": ["F010 §17.2", "F011 §24.2 and §23 D-1", "F050 §4", "F055 §4"],
+      "approved_rule_refs": ["AMR-019"],
+      "notes": "Both assertions are guarded by the presence of property.occupancy. An absent occupancy is reported once, as VAL-S13's unresolved gate ('we cannot yet tell what you need'), rather than as a value error here and a gate error there."
+    },
+    {
+      "id": "VAL-S11",
+      "name": "GST prerequisites",
+      "scope": "SHARED",
+      "applies_to": ["F050", "F055"],
+      "phase": "PRE_CALC",
+      "source_order": 3,
+      "severity": "blocking",
+      "classification": "FULL_DATA_ASSERTION",
+      "enforcement": "data_assertion",
+      "trigger": {
+        "description": "property.use_type = commercial.",
+        "gating_fields": ["property.use_type"],
+        "condition": { "op": "equals", "path": "property.use_type", "value": "commercial" }
+      },
+      "assertions": [
+        {
+          "id": "VAL-S11.a1",
+          "when": null,
+          "condition": { "op": "exists", "path": "gst.rate_percent" },
+          "paths": ["gst.rate_percent"],
+          "message": "The property is commercial, so the prevailing GST rate must be supplied. There is no default: 7%, 9% and any legacy value are never substituted."
+        },
+        {
+          "id": "VAL-S11.a2",
+          "when": null,
+          "condition": { "op": "exists", "path": "sale.price_amount" },
+          "paths": ["sale.price_amount"],
+          "message": "The sale price is required as the GST base."
+        }
+      ],
+      "field_dependencies": ["property.use_type", "sale.price_amount", "gst.rate_percent"],
+      "failure_category": "INPUT_MISSING",
+      "user_message_purpose": "An unattended interview must not silently produce a rate.",
+      "source_refs": ["F050 §10, §21.4", "F055 §25.4"],
+      "approved_rule_refs": ["AMR-013", "TA-2"],
+      "notes": "When and only when the property is commercial. F010 and F011 are out of scope: they state 'the prevailing rate' as wording only and print no rate or figure."
+    },
+    {
+      "id": "VAL-S12",
+      "name": "Maintenance apportionment inputs",
+      "scope": "SHARED",
+      "applies_to": ["F010", "F011", "F050", "F055"],
+      "phase": "PRE_CALC",
+      "source_order": 3,
+      "severity": "blocking",
+      "classification": "FULL_DATA_ASSERTION",
+      "enforcement": "data_assertion",
+      "trigger": {
+        "description": "mcst.subject_to_mcst is true.",
+        "gating_fields": ["mcst.subject_to_mcst"],
+        "condition": { "op": "equals", "path": "mcst.subject_to_mcst", "value": true }
+      },
+      "assertions": [
+        {
+          "id": "VAL-S12.a1",
+          "when": { "op": "in", "path": "request.document", "values": ["F050", "F055"] },
+          "condition": { "op": "exists", "path": "mcst.maintenance_fee_amount" },
+          "paths": ["mcst.maintenance_fee_amount"],
+          "message": "The maintenance fee amount is required for the completion account."
+        },
+        {
+          "id": "VAL-S12.a2",
+          "when": { "op": "in", "path": "request.document", "values": ["F050", "F055"] },
+          "condition": { "op": "exists", "path": "mcst.maintenance_billing_period" },
+          "paths": ["mcst.maintenance_billing_period"],
+          "message": "The maintenance billing period is required for the completion account."
+        },
+        {
+          "id": "VAL-S12.a3",
+          "when": { "op": "in", "path": "request.document", "values": ["F050", "F055"] },
+          "condition": { "op": "exists", "path": "mcst.maintenance_period_start_date" },
+          "paths": ["mcst.maintenance_period_start_date"],
+          "message": "The maintenance period start date is required for the completion account."
+        }
+      ],
+      "field_dependencies": ["mcst.subject_to_mcst", "mcst.maintenance_fee_amount", "mcst.maintenance_billing_period", "mcst.maintenance_period_start_date"],
+      "failure_category": "INPUT_MISSING",
+      "user_message_purpose": "Distinguish 'is there an MCST?' from 'we need the maintenance figures'.",
+      "source_refs": ["F050 §14, §21.6", "F055 §18, §25.8", "F010 §5", "F011 §5"],
+      "approved_rule_refs": ["AMR-020"],
+      "notes": "mcst.subject_to_mcst is asked explicitly; the legacy PropFlatType = 'Flat' inference is not the gate. property.building_type may pre-fill the question but never substitutes for it. For F010 and F011 the answer gates a clause only and no further fields are required."
+    },
+    {
+      "id": "VAL-S13",
+      "name": "Tenanted-property inputs",
+      "scope": "SHARED",
+      "applies_to": ["F010", "F011", "F050", "F055"],
+      "phase": "PRE_CALC",
+      "source_order": 3,
+      "severity": "blocking",
+      "classification": "FULL_DATA_ASSERTION",
+      "enforcement": "data_assertion",
+      "trigger": {
+        "description": "property.occupancy = tenanted.",
+        "gating_fields": ["property.occupancy"],
+        "condition": { "op": "equals", "path": "property.occupancy", "value": "tenanted" }
+      },
+      "assertions": [
+        {
+          "id": "VAL-S13.a1",
+          "when": { "op": "in", "path": "request.document", "values": ["F010", "F011"] },
+          "condition": { "op": "exists", "path": "tenancy.tenant_name" },
+          "paths": ["tenancy.tenant_name"],
+          "message": "The property is tenanted, so the Option document needs the tenant's name."
+        },
+        {
+          "id": "VAL-S13.a2",
+          "when": { "op": "in", "path": "request.document", "values": ["F010", "F011"] },
+          "condition": { "op": "exists", "path": "tenancy.agreement_date" },
+          "paths": ["tenancy.agreement_date"],
+          "message": "The property is tenanted, so the Option document needs the tenancy agreement date."
+        },
+        {
+          "id": "VAL-S13.a3",
+          "when": { "op": "in", "path": "request.document", "values": ["F050", "F055"] },
+          "condition": { "op": "exists", "path": "tenancy.security_deposit_amount" },
+          "paths": ["tenancy.security_deposit_amount"],
+          "message": "The property is tenanted, so the completion account needs the tenant's security deposit."
+        },
+        {
+          "id": "VAL-S13.a4",
+          "when": { "op": "in", "path": "request.document", "values": ["F050", "F055"] },
+          "condition": { "op": "exists", "path": "tenancy.rent_amount" },
+          "paths": ["tenancy.rent_amount"],
+          "message": "The property is tenanted, so the completion account needs the rent for one billing period."
+        },
+        {
+          "id": "VAL-S13.a5",
+          "when": { "op": "in", "path": "request.document", "values": ["F050", "F055"] },
+          "condition": { "op": "exists", "path": "tenancy.rent_billing_period" },
+          "paths": ["tenancy.rent_billing_period"],
+          "message": "The property is tenanted, so the completion account needs the rent billing period."
+        },
+        {
+          "id": "VAL-S13.a6",
+          "when": { "op": "in", "path": "request.document", "values": ["F050", "F055"] },
+          "condition": { "op": "exists", "path": "tenancy.rent_period_start_date" },
+          "paths": ["tenancy.rent_period_start_date"],
+          "message": "The property is tenanted, so the completion account needs the rent period start date."
+        }
+      ],
+      "field_dependencies": ["tenancy.tenant_name", "tenancy.agreement_date", "tenancy.security_deposit_amount", "tenancy.rent_amount", "tenancy.rent_billing_period", "tenancy.rent_period_start_date"],
+      "failure_category": "INPUT_MISSING",
+      "user_message_purpose": "Avoid demanding account figures for an Option document, or tenant identity for an account.",
+      "source_refs": ["F010 §5, §17.7", "F011 §5, §24.8", "F050 §21.5", "F055 §25.7"],
+      "approved_rule_refs": ["AMR-012"],
+      "notes": "One trigger, two document-scoped field sets. The Option documents name the tenant and the agreement date but print no figure; the accounts print figures but no tenant identity. Do not merge the field sets."
+    },
+    {
+      "id": "VAL-S14",
+      "name": "Property-tax apportionment inputs",
+      "scope": "SHARED",
+      "applies_to": ["F050", "F055"],
+      "phase": "PRE_CALC",
+      "source_order": 3,
+      "severity": "blocking",
+      "classification": "FULL_DATA_ASSERTION",
+      "enforcement": "data_assertion",
+      "trigger": {
+        "description": "Always. The property-tax row is ungated in both accounts.",
+        "gating_fields": [],
+        "condition": null
+      },
+      "assertions": [
+        {
+          "id": "VAL-S14.a1",
+          "when": null,
+          "condition": { "op": "exists", "path": "property.annual_value" },
+          "paths": ["property.annual_value"],
+          "message": "The property-tax line is unconditional in this document. The annual value is required."
+        },
+        {
+          "id": "VAL-S14.a2",
+          "when": null,
+          "condition": { "op": "exists", "path": "property.tax_rate_percent" },
+          "paths": ["property.tax_rate_percent"],
+          "message": "The property-tax line is unconditional in this document. The tax rate is required."
+        },
+        {
+          "id": "VAL-S14.a3",
+          "when": null,
+          "condition": { "op": "exists", "path": "property.tax_billing_period" },
+          "paths": ["property.tax_billing_period"],
+          "message": "The property-tax line is unconditional in this document. The tax billing period is required."
+        },
+        {
+          "id": "VAL-S14.a4",
+          "when": null,
+          "condition": { "op": "exists", "path": "property.tax_period_start_date" },
+          "paths": ["property.tax_period_start_date"],
+          "message": "The property-tax line is unconditional in this document. The tax period start date is required."
+        }
+      ],
+      "field_dependencies": ["property.annual_value", "property.tax_rate_percent", "property.tax_billing_period", "property.tax_period_start_date"],
+      "failure_category": "INPUT_MISSING",
+      "user_message_purpose": "State that the property-tax line is unconditional in this document and needs all four inputs.",
+      "source_refs": ["F050 §15, §21.3", "F055 §19, §25.3"],
+      "approved_rule_refs": ["TA-12"],
+      "notes": "Block with a missing-field report. Never print a zero, never print a blank row, never omit the row. property.tax_period_start_date does not exist in the legacy info library and is new intake (AMR-011)."
+    },
+    {
+      "id": "VAL-S15",
+      "name": "[B] >= [A] guard",
+      "scope": "SHARED",
+      "applies_to": ["F050", "F055"],
+      "phase": "CALC_DEPENDENT",
+      "source_order": 4,
+      "severity": "blocking",
+      "classification": "FULL_DATA_ASSERTION",
+      "enforcement": "data_assertion",
+      "depends_on_calculations": ["CALC-009", "CALC-010"],
+      "blocks_calculations": ["CALC-012"],
+      "trigger": {
+        "description": "Any apportionment is computed.",
+        "gating_fields": [],
+        "condition": null
+      },
+      "assertions": [
+        {
+          "id": "VAL-S15.a1",
+          "when": { "op": "and", "conditions": [
+            { "op": "exists", "path": "apportionments.start_date" },
+            { "op": "exists", "path": "apportionments.property_tax.end_date" }
+          ]},
+          "condition": { "op": "greater_than_or_equal", "path": "apportionments.property_tax.end_date", "other_path": "apportionments.start_date" },
+          "paths": ["apportionments.property_tax.end_date", "apportionments.start_date", "property.tax_period_start_date"],
+          "message": "The property-tax apportionment period ends before it begins. Correct the property-tax period start date. No negative apportionment is emitted, no zero substituted, and the billing period is never silently rolled forward."
+        },
+        {
+          "id": "VAL-S15.a2",
+          "when": { "op": "and", "conditions": [
+            { "op": "exists", "path": "apportionments.start_date" },
+            { "op": "exists", "path": "apportionments.rent.end_date" }
+          ]},
+          "condition": { "op": "greater_than_or_equal", "path": "apportionments.rent.end_date", "other_path": "apportionments.start_date" },
+          "paths": ["apportionments.rent.end_date", "apportionments.start_date", "tenancy.rent_period_start_date"],
+          "message": "The rent apportionment period ends before it begins. Correct the rent period start date."
+        },
+        {
+          "id": "VAL-S15.a3",
+          "when": { "op": "and", "conditions": [
+            { "op": "exists", "path": "apportionments.start_date" },
+            { "op": "exists", "path": "apportionments.maintenance.end_date" }
+          ]},
+          "condition": { "op": "greater_than_or_equal", "path": "apportionments.maintenance.end_date", "other_path": "apportionments.start_date" },
+          "paths": ["apportionments.maintenance.end_date", "apportionments.start_date", "mcst.maintenance_period_start_date"],
+          "message": "The maintenance apportionment period ends before it begins. Correct the maintenance period start date."
+        }
+      ],
+      "field_dependencies": ["apportionments.start_date", "apportionments.property_tax.end_date", "apportionments.rent.end_date", "apportionments.maintenance.end_date"],
+      "failure_category": "CALCULATION_BLOCKED",
+      "user_message_purpose": "Name the line and its period start date as the thing to fix.",
+      "source_refs": ["F050 §21.7", "F055 §25.16", "CALC-012"],
+      "approved_rule_refs": ["TA-9"],
+      "notes": "Reported as an input error, not a missing input: the data is present but inconsistent. Scheduling: both operands are x-role: derived, produced by CALC-009 ([A]) and CALC-010 ([B]), so the rule is CALC_DEPENDENT and becomes eligible once those two complete. It must then run BEFORE CALC-012, whose own Preconditions row states that [B] < [A] blocks the calculation — hence blocks_calculations: [CALC-012], and hence a generic after-all-calculations stage would be wrong. This is why the engine error model classifies it CALCULATION_BLOCKED rather than VALIDATION_FAILED. source_order preserves its position at validation-rules.md §4 step 4 (Consistency); see validation-contract.md §4."
+    },
+    {
+      "id": "VAL-S16",
+      "name": "Single boundary across lines and accounts",
+      "scope": "SHARED",
+      "applies_to": ["F050", "F055"],
+      "phase": "PRE_CALC",
+      "source_order": 4,
+      "severity": "blocking",
+      "classification": "ENGINE_INVARIANT",
+      "enforcement": "structural_invariant",
+      "trigger": {
+        "description": "Any apportionment.",
+        "gating_fields": [],
+        "condition": null
+      },
+      "assertions": [],
+      "field_dependencies": ["completion.scheduled_date"],
+      "failure_category": "VALIDATION_FAILED",
+      "user_message_purpose": "Guarantee the two accounts reconcile by construction.",
+      "source_refs": ["F050 §12, §21.8", "F055 §17, §25.15"],
+      "approved_rule_refs": ["AMR-009", "CALC-009"],
+      "declarative_gap": "The canonical model holds exactly one apportionments.start_date, shared by all three lines and by both accounts. No matter document can express a per-line start date, so 'every line resolves the same value' cannot fail and cannot be asserted. Its remaining content, that the value equals completion.scheduled_date + 1 day, is CALC-009 and is not restated here: asserting it would require date arithmetic, which is a calculation and out of scope for this phase.",
+      "notes": "The presence of completion.scheduled_date is asserted once, by VAL-S05."
+    },
+    {
+      "id": "VAL-S17",
+      "name": "Printed rows tie to printed totals",
+      "scope": "SHARED",
+      "applies_to": ["F050", "F055"],
+      "phase": "POST_CALC",
+      "source_order": 5,
+      "severity": "blocking",
+      "classification": "PARTIAL_DATA_ASSERTION",
+      "enforcement": "data_assertion_partial",
+      "trigger": {
+        "description": "Before output, after calculations.",
+        "gating_fields": [],
+        "condition": null
+      },
+      "assertions": [
+        {
+          "id": "VAL-S17.a1",
+          "when": { "op": "equals", "path": "request.document", "value": "F050" },
+          "condition": { "op": "exists", "path": "completion_account.purchaser.price_less_credits" },
+          "paths": ["completion_account.purchaser.price_less_credits"],
+          "message": "The purchaser account subtotal is not available, so the printed rows cannot be reconciled to it."
+        },
+        {
+          "id": "VAL-S17.a2",
+          "when": { "op": "equals", "path": "request.document", "value": "F050" },
+          "condition": { "op": "exists", "path": "completion_account.purchaser.balance_payable" },
+          "paths": ["completion_account.purchaser.balance_payable"],
+          "message": "The purchaser account final total is not available, so the printed rows cannot be reconciled to it."
+        },
+        {
+          "id": "VAL-S17.a3",
+          "when": { "op": "equals", "path": "request.document", "value": "F055" },
+          "condition": { "op": "exists", "path": "completion_account.vendor.proceeds_before_apportionments" },
+          "paths": ["completion_account.vendor.proceeds_before_apportionments"],
+          "message": "The vendor account subtotal is not available, so the printed rows cannot be reconciled to it."
+        },
+        {
+          "id": "VAL-S17.a4",
+          "when": { "op": "equals", "path": "request.document", "value": "F055" },
+          "condition": { "op": "exists", "path": "completion_account.vendor.net_proceeds" },
+          "paths": ["completion_account.vendor.net_proceeds"],
+          "message": "The vendor account final total is not available, so the printed rows cannot be reconciled to it."
+        }
+      ],
+      "field_dependencies": ["completion_account.purchaser.price_less_credits", "completion_account.purchaser.balance_payable", "completion_account.vendor.proceeds_before_apportionments", "completion_account.vendor.net_proceeds"],
+      "failure_category": "VALIDATION_FAILED",
+      "user_message_purpose": "A completion account that does not add up must never leave the system. Report the rows, the expected total and the difference.",
+      "source_refs": ["F050 §16, §21.9", "F055 §20, §25.17"],
+      "approved_rule_refs": ["TA-3", "AMR-017"],
+      "declarative_gap": "The tie-out itself — printed rows sum to the printed subtotal, and subtotal plus additions and the F055 add-back sum to the printed final total, computed from rounded line items — is a summation over the assembled document's rows. Those rows do not exist as canonical paths, and restating the sums here would re-implement CALC-019 to CALC-022 in a second language. The declarative part asserts that the totals the tie-out compares against are available; the arithmetic comparison is an engine check.",
+      "notes": "Runs after calculations and is never moved earlier: running it before calculation would be vacuous."
+    },
+    {
+      "id": "VAL-S18",
+      "name": "No untraceable figure",
+      "scope": "SHARED",
+      "applies_to": ["F010", "F011", "F050", "F055", "F060"],
+      "phase": "ASSEMBLY_PRECHECK",
+      "source_order": 6,
+      "severity": "blocking",
+      "classification": "ASSEMBLY_PRECHECK",
+      "enforcement": "assembly_precheck",
+      "trigger": {
+        "description": "Before output.",
+        "gating_fields": [],
+        "condition": null
+      },
+      "assertions": [],
+      "field_dependencies": [],
+      "failure_category": "ASSEMBLY_INCOMPLETE",
+      "user_message_purpose": "Prevent a model-improvised or inferred number reaching a legal document. Name the unattributed value.",
+      "source_refs": ["F050 §21.10", "F055 §25.19"],
+      "approved_rule_refs": ["AMR-017", "TA-1"],
+      "declarative_gap": "Provenance is a property of each printed value in the assembly model, not of the canonical matter. The check is engine §12 check 10: every printed amount traces to a named canonical input or a CALC-nnn in the document's row table. Nothing in a matter document can violate or satisfy it.",
+      "notes": "Applies to amounts in F050 and F055, and to fields in all five."
+    },
+    {
+      "id": "VAL-S19",
+      "name": "Agent fields gate independently",
+      "scope": "SHARED",
+      "applies_to": ["F010", "F011", "F055"],
+      "phase": "PRE_CALC",
+      "source_order": 3,
+      "severity": "blocking",
+      "classification": "FULL_DATA_ASSERTION",
+      "enforcement": "data_assertion",
+      "trigger": {
+        "description": "Agent data present.",
+        "gating_fields": [],
+        "condition": null
+      },
+      "assertions": [
+        {
+          "id": "VAL-S19.a1",
+          "when": { "op": "and", "conditions": [
+            { "op": "in", "path": "request.document", "values": ["F010", "F011"] },
+            { "op": "exists", "path": "agent.name" }
+          ]},
+          "condition": { "op": "exists", "path": "agent.commission_rate_percent" },
+          "paths": ["agent.commission_rate_percent", "agent.name"],
+          "message": "An agent is named, and the Option clause prints the commission rate, so the rate must be supplied."
+        }
+      ],
+      "field_dependencies": ["agent.name", "agent.commission_rate_percent", "agent.commission_amount"],
+      "failure_category": "INPUT_MISSING",
+      "user_message_purpose": "Distinguish a missing rate from a deliberate absence of commission.",
+      "source_refs": ["F010 §17.6", "F011 §24.7", "F055 §14, §9"],
+      "approved_rule_refs": ["AMR-016", "TA-8"],
+      "notes": "One concept, two document behaviours. In F055 the presence of agent.commission_amount gates the deduction row and there is no failure for an absent amount: the row simply does not print. Absent and zero are not equivalent. agent.commission_amount is never derived from agent.commission_rate_percent and neither field overwrites the other (TA-8)."
+    },
+    {
+      "id": "VAL-S20",
+      "name": "Unsupported condition aborts",
+      "scope": "SHARED",
+      "applies_to": ["F010", "F011", "F050", "F055", "F060"],
+      "phase": "ALL_PHASES",
+      "source_order": 7,
+      "severity": "blocking",
+      "classification": "ENGINE_INVARIANT",
+      "enforcement": "engine_capability",
+      "trigger": {
+        "description": "Any conditional block is evaluated.",
+        "gating_fields": [],
+        "condition": null
+      },
+      "assertions": [],
+      "field_dependencies": [],
+      "failure_category": "CONDITION_UNRESOLVED",
+      "user_message_purpose": "The legacy Python silently dropped unsupported branches; that failure mode must not survive.",
+      "source_refs": ["F011 §24.13, §23 D-10", "F010 §10.2", "F055 §24 D-13"],
+      "approved_rule_refs": ["DL-028", "AMR-002"],
+      "declarative_gap": "This constrains the engine's document-condition evaluator, which must support =, !=, <, >, ANSWERED(...) with or without a space before the parenthesis, AND, OR and chained ELSE IF, and must abort with a report on any unparsed condition. It is a capability requirement on code, not an assertion over data. It is binding on F011, the only document using ELSE IF and !=. The registry's own operator set is separate and closed; the reference runner enforces the same fail-closed discipline on it.",
+      "notes": "An unrecognised condition is never treated as false."
+    },
+    {
+      "id": "VAL-D01",
+      "name": "Original Agreement particulars",
+      "scope": "DOCUMENT_SPECIFIC",
+      "applies_to": ["F011"],
+      "phase": "PRE_CALC",
+      "source_order": 3,
+      "severity": "blocking",
+      "classification": "FULL_DATA_ASSERTION",
+      "enforcement": "data_assertion",
+      "trigger": { "description": "Always.", "gating_fields": [], "condition": null },
+      "assertions": [
+        {
+          "id": "VAL-D01.a1",
+          "when": null,
+          "condition": { "op": "exists", "path": "document_specific.f011.developer_name" },
+          "paths": ["document_specific.f011.developer_name"],
+          "message": "The developer's name is required. The assignment clause is F011's operative provision and names it."
+        },
+        {
+          "id": "VAL-D01.a2",
+          "when": null,
+          "condition": { "op": "exists", "path": "document_specific.f011.developer_agreement_date" },
+          "paths": ["document_specific.f011.developer_agreement_date"],
+          "message": "The date of the agreement with the developer is required. The assignment clause is F011's operative provision and names it."
+        }
+      ],
+      "field_dependencies": ["document_specific.f011.developer_name", "document_specific.f011.developer_agreement_date"],
+      "failure_category": "INPUT_MISSING",
+      "user_message_purpose": "Without them F011 has no subject matter.",
+      "source_refs": ["F011 §4, §13, §24.4"],
+      "approved_rule_refs": ["AMR-018"]
+    },
+    {
+      "id": "VAL-D02",
+      "name": "No vendor-side rows in F050",
+      "scope": "DOCUMENT_SPECIFIC",
+      "applies_to": ["F050"],
+      "phase": "ASSEMBLY_PRECHECK",
+      "source_order": 6,
+      "severity": "blocking",
+      "classification": "ASSEMBLY_PRECHECK",
+      "enforcement": "assembly_precheck",
+      "trigger": { "description": "Before output.", "gating_fields": [], "condition": null },
+      "assertions": [],
+      "field_dependencies": [],
+      "prohibited_source_paths": ["cpf_refunds.total_amount", "loan_redemptions.total_amount", "agent.commission_amount", "completion.vendor_solicitor_bills_amount", "stakeholder_monies.release_amount"],
+      "failure_category": "DOCUMENT_CAPABILITY_EXCEEDED",
+      "user_message_purpose": "The purchaser must never see the vendor's deductions. Name the leaked row.",
+      "source_refs": ["F050 §1, §21.11"],
+      "approved_rule_refs": ["AMR-017", "DL-003"],
+      "declarative_gap": "A scope exclusion on the output, not a condition on the input. The listed paths are legitimately populated on a matter that also produces F055; the rule forbids them reaching F050's assembly. Enforced as engine §12 check 12. prohibited_source_paths is deliberately not field_dependencies: these fields must never be demanded by F050."
+    },
+    {
+      "id": "VAL-D03",
+      "name": "One mortgagee per F055",
+      "scope": "DOCUMENT_SPECIFIC",
+      "applies_to": ["F055"],
+      "phase": "PRE_CALC",
+      "source_order": 4,
+      "severity": "blocking",
+      "classification": "FULL_DATA_ASSERTION",
+      "enforcement": "data_assertion",
+      "trigger": {
+        "description": "redemption.types contains loan.",
+        "gating_fields": ["redemption.types"],
+        "condition": { "op": "contains", "path": "redemption.types", "value": "loan" }
+      },
+      "assertions": [
+        {
+          "id": "VAL-D03.a1",
+          "when": null,
+          "condition": { "op": "all_exist", "path": "loan_redemptions.entries[].mortgagee_name" },
+          "paths": ["loan_redemptions.entries[].mortgagee_name"],
+          "message": "Every populated loan redemption entry must name its mortgagee."
+        },
+        {
+          "id": "VAL-D03.a2",
+          "when": null,
+          "condition": { "op": "all_same", "path": "loan_redemptions.entries[].mortgagee_name" },
+          "paths": ["loan_redemptions.entries[].mortgagee_name"],
+          "message": "The loan redemption entries name different mortgagees. F055's document structure supports only one mortgagee identity. The first is not chosen, names are not concatenated, none is omitted, and the row is not redesigned."
+        }
+      ],
+      "field_dependencies": ["loan_redemptions.entries[].mortgagee_name"],
+      "failure_category": "DOCUMENT_CAPABILITY_EXCEEDED",
+      "user_message_purpose": "Prevent misattributing a debt to the wrong lender.",
+      "source_refs": ["F055 §13, §25.12, §27"],
+      "approved_rule_refs": ["TA-13"],
+      "notes": "A document-capability limit, not a data rule. The canonical loan_redemptions collection stays repeatable, and multiple entries naming the same mortgagee are permitted."
+    },
+    {
+      "id": "VAL-D04",
+      "name": "Selected redemption types have data",
+      "scope": "DOCUMENT_SPECIFIC",
+      "applies_to": ["F055"],
+      "phase": "PRE_CALC",
+      "source_order": 3,
+      "severity": "blocking",
+      "classification": "FULL_DATA_ASSERTION",
+      "enforcement": "data_assertion",
+      "trigger": {
+        "description": "redemption.types is answered.",
+        "gating_fields": ["redemption.types"],
+        "condition": { "op": "exists", "path": "redemption.types" }
+      },
+      "assertions": [
+        {
+          "id": "VAL-D04.a1",
+          "when": { "op": "contains", "path": "redemption.types", "value": "cpf" },
+          "condition": { "op": "count_at_least", "path": "cpf_refunds.entries", "value": 1 },
+          "paths": ["cpf_refunds.entries"],
+          "message": "CPF refund is selected but no CPF entry exists. A selected type with no data would print an empty deduction row."
+        },
+        {
+          "id": "VAL-D04.a2",
+          "when": { "op": "contains", "path": "redemption.types", "value": "cpf" },
+          "condition": { "op": "all_exist", "path": "cpf_refunds.entries[].amount" },
+          "paths": ["cpf_refunds.entries[].amount"],
+          "message": "Every CPF refund entry needs an amount."
+        },
+        {
+          "id": "VAL-D04.a3",
+          "when": { "op": "contains", "path": "redemption.types", "value": "loan" },
+          "condition": { "op": "count_at_least", "path": "loan_redemptions.entries", "value": 1 },
+          "paths": ["loan_redemptions.entries"],
+          "message": "Loan redemption is selected but no loan entry exists. A selected type with no data would print an empty deduction row."
+        },
+        {
+          "id": "VAL-D04.a4",
+          "when": { "op": "contains", "path": "redemption.types", "value": "loan" },
+          "condition": { "op": "all_exist", "path": "loan_redemptions.entries[].amount" },
+          "paths": ["loan_redemptions.entries[].amount"],
+          "message": "Every loan redemption entry needs an amount."
+        },
+        {
+          "id": "VAL-D04.a5",
+          "when": { "op": "contains", "path": "redemption.types", "value": "loan" },
+          "condition": { "op": "all_exist", "path": "loan_redemptions.entries[].mortgagee_name" },
+          "paths": ["loan_redemptions.entries[].mortgagee_name"],
+          "message": "Every loan redemption entry needs a mortgagee name."
+        }
+      ],
+      "field_dependencies": ["cpf_refunds.entries[].amount", "loan_redemptions.entries[].amount", "loan_redemptions.entries[].mortgagee_name"],
+      "failure_category": "INPUT_MISSING",
+      "user_message_purpose": "Name the selected type with no entries.",
+      "source_refs": ["F055 §25.5-25.6"],
+      "approved_rule_refs": ["AMR-014"]
+    },
+    {
+      "id": "VAL-D05",
+      "name": "CPF and loan are not alternatives",
+      "scope": "DOCUMENT_SPECIFIC",
+      "applies_to": ["F055"],
+      "phase": "PRE_CALC",
+      "source_order": 4,
+      "severity": "blocking",
+      "classification": "ENGINE_INVARIANT",
+      "enforcement": "engine_invariant",
+      "trigger": { "description": "redemption.types resolved.", "gating_fields": ["redemption.types"], "condition": null },
+      "assertions": [],
+      "field_dependencies": ["redemption.types"],
+      "failure_category": "VALIDATION_FAILED",
+      "user_message_purpose": "Guard against the legacy equality test being reintroduced.",
+      "source_refs": ["F055 §12, §13, §25.10"],
+      "approved_rule_refs": ["AMR-014"],
+      "declarative_gap": "The rule constrains engine behaviour, not data: redemption.types may hold both values, both rows print, both totals are deducted, and neither may be suppressed because the other is present. No matter document can violate it — the canonical model already permits both, enforced structurally by the enum_set in matter.schema.json. The failure it guards against is an implementation reverting to the legacy equality test, which is caught by fixtures rather than by a runtime assertion."
+    },
+    {
+      "id": "VAL-D06",
+      "name": "CPF and lender figures are inputs",
+      "scope": "DOCUMENT_SPECIFIC",
+      "applies_to": ["F055"],
+      "phase": "PRE_CALC",
+      "source_order": 4,
+      "severity": "blocking",
+      "classification": "ENGINE_INVARIANT",
+      "enforcement": "provenance_check",
+      "trigger": { "description": "Any CPF or redemption amount.", "gating_fields": [], "condition": null },
+      "assertions": [],
+      "field_dependencies": ["cpf_refunds.entries[].amount", "loan_redemptions.entries[].amount"],
+      "failure_category": "VALIDATION_FAILED",
+      "user_message_purpose": "These come from the CPF Board and the lender, never from the system.",
+      "source_refs": ["F055 §5, §12, §13, §25.11"],
+      "approved_rule_refs": ["AMR-015"],
+      "declarative_gap": "The rule forbids an amount being computed, estimated or reconciled against a balance, and forbids calculating CPF accrued interest. Distinguishing a supplied figure from a derived one requires the TA-1 value-provenance metadata, which the canonical JSON does not carry — matter.schema.json records x-role as a static annotation, not per-value provenance. The presence of these amounts is asserted by VAL-D04; restating it here would double-report the same missing field."
+    },
+    {
+      "id": "VAL-D07",
+      "name": "Add-back exactly once, deposit unmutated",
+      "scope": "DOCUMENT_SPECIFIC",
+      "applies_to": ["F055"],
+      "phase": "POST_CALC",
+      "source_order": 5,
+      "severity": "blocking",
+      "classification": "PARTIAL_DATA_ASSERTION",
+      "enforcement": "data_assertion_partial",
+      "trigger": {
+        "description": "Always.",
+        "gating_fields": ["stakeholder_monies.held_by_vendor_solicitors"],
+        "condition": null
+      },
+      "assertions": [
+        {
+          "id": "VAL-D07.a1",
+          "when": { "op": "equals", "path": "stakeholder_monies.held_by_vendor_solicitors", "value": true },
+          "condition": { "op": "equals", "path": "stakeholder_monies.release_amount", "other_path": "deposit.amount_payable_on_exercise" },
+          "paths": ["stakeholder_monies.release_amount", "deposit.amount_payable_on_exercise"],
+          "message": "Stakeholding is held by the vendor's solicitors, so the release must equal the amount payable on exercise, and appear exactly once."
+        },
+        {
+          "id": "VAL-D07.a2",
+          "when": { "op": "equals", "path": "stakeholder_monies.held_by_vendor_solicitors", "value": false },
+          "condition": { "op": "equals", "path": "stakeholder_monies.release_amount", "value": 0 },
+          "paths": ["stakeholder_monies.release_amount"],
+          "message": "No stakeholding is held, so the release must be zero and the deposit row unaffected."
+        },
+        {
+          "id": "VAL-D07.a3",
+          "when": null,
+          "condition": { "op": "exists", "path": "deposit.total_amount" },
+          "paths": ["deposit.total_amount"],
+          "message": "The full contractual deposit must remain available: the deposit row shows it unchanged on both branches."
+        }
+      ],
+      "field_dependencies": ["stakeholder_monies.held_by_vendor_solicitors", "deposit.amount_payable_on_exercise", "deposit.total_amount"],
+      "failure_category": "VALIDATION_FAILED",
+      "user_message_purpose": "Report which branch failed and the two figures.",
+      "source_refs": ["F055 §15, §25.13-25.14"],
+      "approved_rule_refs": ["AMR-008", "CALC-020"],
+      "declarative_gap": "The two amount relationships are asserted. 'The release appears exactly once' is a count over the assembled document's rows, not over canonical matter, and is enforced as an assembly check.",
+      "notes": "The legacy field reuse could understate the deposit depending on evaluation order; separating stakeholder_monies.release_amount from deposit.total_amount makes that impossible. Runs after calculations because release_amount is derived by CALC-020."
+    },
+    {
+      "id": "VAL-D08",
+      "name": "Table total equals the restated total",
+      "scope": "DOCUMENT_SPECIFIC",
+      "applies_to": ["F055"],
+      "phase": "POST_CALC",
+      "source_order": 5,
+      "severity": "blocking",
+      "classification": "PARTIAL_DATA_ASSERTION",
+      "enforcement": "data_assertion_partial",
+      "trigger": { "description": "Before output, after calculations.", "gating_fields": [], "condition": null },
+      "assertions": [
+        {
+          "id": "VAL-D08.a1",
+          "when": null,
+          "condition": { "op": "exists", "path": "completion_account.vendor.net_proceeds" },
+          "paths": ["completion_account.vendor.net_proceeds"],
+          "message": "The net proceeds figure is not available, and F055 prints it twice: once at the table total and once in the closing sentence."
+        }
+      ],
+      "field_dependencies": ["completion_account.vendor.net_proceeds"],
+      "failure_category": "VALIDATION_FAILED",
+      "user_message_purpose": "F055 prints its total twice; the legacy template formatted only one of them.",
+      "source_refs": ["F055 §20, §24 D-4, §25.18"],
+      "approved_rule_refs": ["TA-5", "TA-3"],
+      "declarative_gap": "Both printed occurrences resolve from the single canonical path completion_account.vendor.net_proceeds, so they cannot diverge in value; what remains is that both are rendered in the standard money format. That is a property of two assembly runs, not of the matter, and is enforced as an assembly check."
+    },
+    {
+      "id": "VAL-D09",
+      "name": "No F050 presentation in F055",
+      "scope": "DOCUMENT_SPECIFIC",
+      "applies_to": ["F055"],
+      "phase": "ASSEMBLY_PRECHECK",
+      "source_order": 6,
+      "severity": "blocking",
+      "classification": "ASSEMBLY_PRECHECK",
+      "enforcement": "assembly_precheck",
+      "trigger": { "description": "Before output.", "gating_fields": [], "condition": null },
+      "assertions": [],
+      "field_dependencies": [],
+      "failure_category": "DOCUMENT_CAPABILITY_EXCEEDED",
+      "user_message_purpose": "Prevent well-meaning harmonisation with F050.",
+      "source_refs": ["F055 §17, §25.20"],
+      "approved_rule_refs": ["AMR-017"],
+      "declarative_gap": "A presentation exclusion: no month/day apportionment breakdown, no property-tax monthly figure, and no reordering of maintenance and property tax. All three are properties of the assembled document's layout, with no canonical-matter counterpart. Enforced as engine §12 check 12."
+    },
+    {
+      "id": "VAL-D10",
+      "name": "Blank payment details are correct output",
+      "scope": "DOCUMENT_SPECIFIC",
+      "applies_to": ["F060"],
+      "phase": "PRE_CALC",
+      "source_order": 3,
+      "severity": "none",
+      "classification": "STANDING_EXCLUSION",
+      "enforcement": "standing_exclusion",
+      "trigger": { "description": "Every F060 generation.", "gating_fields": [], "condition": null },
+      "assertions": [],
+      "field_dependencies": [],
+      "manual_blank_labels": ["bank_name", "account_holder", "account_number", "cheque_payee", "collecting_person", "letter_date", "route_selection", "signatures"],
+      "failure_category": null,
+      "user_message_purpose": "Prevent the completeness check treating deliberate blanks as gaps.",
+      "source_refs": ["F060 §12, §15 C, §20.4"],
+      "approved_rule_refs": ["AMR-022", "TP-19"],
+      "notes": "The only inverted rule in the registry. It produces no failure ever: the absence of these blanks is never an error, never a warning, and never a reason to withhold the document. A generated F060 with them blank is complete and correct. manual_blank_labels are deliberately labels, not canonical paths — nothing in matter.schema.json can hold these values. The consistency checker asserts none of these labels appears in any rule's field_dependencies."
+    },
+    {
+      "id": "VAL-D11",
+      "name": "Never populate banking values",
+      "scope": "DOCUMENT_SPECIFIC",
+      "applies_to": ["F060"],
+      "phase": "ASSEMBLY_PRECHECK",
+      "source_order": 6,
+      "severity": "blocking",
+      "classification": "ASSEMBLY_PRECHECK",
+      "enforcement": "assembly_precheck",
+      "trigger": { "description": "Before output.", "gating_fields": [], "condition": null },
+      "assertions": [],
+      "field_dependencies": [],
+      "prohibited_source_paths": ["loan_redemptions.entries[].mortgagee_name", "vendors.entries[].name", "vendors.names_joined"],
+      "failure_category": "DOCUMENT_CAPABILITY_EXCEEDED",
+      "user_message_purpose": "A value in these positions is wrong by construction, however confidently it could be inferred. Name the field that would have been written.",
+      "source_refs": ["F060 §12, §22, §20.6"],
+      "approved_rule_refs": ["AMR-022"],
+      "declarative_gap": "A prohibition on writing, not a condition on data. The named paths are legitimate canonical values; the rule forbids binding any of them into F060's bank name, account holder, cheque payee, account number or letter date. Specifically prohibited: loan_redemptions.entries[].mortgagee_name to bank name; vendors.entries[].name or vendors.names_joined to account holder or cheque payee; any reference field to account number; any date to the letter date. Enforced as engine §12 check 12 over the assembly model."
+    },
+    {
+      "id": "VAL-D12",
+      "name": "F060 states no figure",
+      "scope": "DOCUMENT_SPECIFIC",
+      "applies_to": ["F060"],
+      "phase": "ASSEMBLY_PRECHECK",
+      "source_order": 6,
+      "severity": "blocking",
+      "classification": "ASSEMBLY_PRECHECK",
+      "enforcement": "assembly_precheck",
+      "trigger": { "description": "Before output.", "gating_fields": [], "condition": null },
+      "assertions": [],
+      "field_dependencies": [],
+      "prohibited_source_paths": ["completion_account.vendor.net_proceeds", "completion_account.vendor.proceeds_before_apportionments"],
+      "failure_category": "DOCUMENT_CAPABILITY_EXCEEDED",
+      "user_message_purpose": "F060 has no amount slot; inserting one would be new content.",
+      "source_refs": ["F060 §6, §22, §20.7"],
+      "approved_rule_refs": ["AMR-022"],
+      "declarative_gap": "No amount is derived or printed. completion_account.vendor.net_proceeds and every other F055 figure are prohibited. The F055 to F060 link is sequential, not data-level. Enforced over the assembly model, not over canonical matter."
+    }
+  ]
+}
+
