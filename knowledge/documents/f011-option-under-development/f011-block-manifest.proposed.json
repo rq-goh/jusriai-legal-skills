@@ -1,0 +1,1586 @@
+{
+  "manifest_version": "1.0.0",
+  "draft_status": "PROPOSED - review only; not frozen, no builder implemented",
+  "document_id": "F011",
+  "document_key": "option-under-development",
+  "title": "F011 Option for Property under Development",
+  "source_spec": "knowledge/documents/f011-option-under-development/document-spec.md",
+  "source_docx": "legacy/document-families/f011-option-under-development/docx/f011.docx",
+  "source_cmp": "legacy/document-families/f011-option-under-development/cmp/f011.cmp",
+  "reference_design": "knowledge/documents/f010-option-to-purchase/builder-contract.md and f010-block-manifest.json; structural patterns only",
+  "mutually_exclusive_document": "F010",
+  "production_builder_strategy": "explicit F011-only builder; this manifest is audit/test data and MUST NOT be executable legal wording",
+  "matter_workflow_required": "option_under_development",
+  "allowed_occupancy": [
+    "no_top",
+    "vacant",
+    "tenanted"
+  ],
+  "source_fingerprints": {
+    "f011_document_spec_sha256": "8377cf0c290546c4308b675830d0ac899bb95190445596baa4e927389ab7808a",
+    "f011_docx_sha256": "0d537527312fee7f423dee3140113f274bbb64ba32033c12382171a5b69c2d23",
+    "f011_cmp_sha256": "c20cc6b07dc88860124219a1d37f05ec73b25056808d4c95445636d1eaddd705"
+  },
+  "source_body_paragraph_count": 148,
+  "source_paragraph_count_including_table_cells": 166,
+  "source_table_count": 3,
+  "included_source_table_count": 3,
+  "excluded_scaffolding_table_count": 0,
+  "page_setup": {
+    "page_width": 11907,
+    "page_height": 16840,
+    "margin_top": 1440,
+    "margin_bottom": 1440,
+    "margin_left": 1440,
+    "margin_right": 1440,
+    "header_distance": 720,
+    "footer_distance": 720,
+    "header_present": true,
+    "footer_present": true
+  },
+  "header": {
+    "present": true,
+    "required_field": "PAGE",
+    "field_must_remain_dynamic": true
+  },
+  "footer": {
+    "present": true,
+    "text": "F011 Option for Property under Development",
+    "style": "Footer"
+  },
+  "style_contract": {
+    "base_styles_proposed": "legacy-f011-v1",
+    "source_body_styles_used": [
+      "Title",
+      "BodyText2",
+      "BodyText",
+      "ListNumber",
+      "BodyTextIndent3",
+      "BodyTextIndent2",
+      "Heading2"
+    ],
+    "requires_header_style": true,
+    "requires_footer_style": true
+  },
+  "numbering": {
+    "terms_one_through_seven": {
+      "definition_id": "F011-NDEF-EARLY",
+      "instance_id": "F011-NUM-EARLY",
+      "legacy_num_id": 8,
+      "legacy_abstract_num_id": 5,
+      "levels": [
+        {
+          "level": 0,
+          "start": 1,
+          "format": "decimal",
+          "text": "%1.",
+          "alignment": "left",
+          "number_tab_position": 567,
+          "indent_left": 567,
+          "indent_hanging": 567
+        },
+        {
+          "level": 1,
+          "start": 1,
+          "format": "decimal",
+          "text": "%1.%2.",
+          "alignment": "left",
+          "number_tab_position": 927,
+          "indent_left": 792,
+          "indent_hanging": 225
+        }
+      ],
+      "usage": "level 0 for terms F011-C-01 through F011-C-07"
+    },
+    "gst_schedule_third_item": {
+      "definition_id": "F011-NDEF-GST",
+      "instance_id": "F011-NUM-GST",
+      "legacy_num_id": 9,
+      "legacy_abstract_num_id": 2,
+      "levels": [
+        {
+          "level": 0,
+          "start": 3,
+          "format": "lowerLetter",
+          "text": "(%1)",
+          "alignment": "left",
+          "number_tab_position": 1444,
+          "indent_left": 1444,
+          "indent_hanging": 735
+        },
+        {
+          "level": 1,
+          "start": 1,
+          "format": "lowerLetter",
+          "text": "%2.",
+          "alignment": "left",
+          "number_tab_position": 1789,
+          "indent_left": 1789,
+          "indent_hanging": 360
+        }
+      ],
+      "usage": "level 0 only for the third commercial GST schedule item, rendered (c); (a) and (b) literal"
+    },
+    "coordinated_later_terms": {
+      "definition_id": "F011-NDEF-LATE",
+      "instance_id": "F011-NUM-LATE",
+      "legacy_num_id": 10,
+      "legacy_abstract_num_id": 4,
+      "levels": [
+        {
+          "level": 0,
+          "start": 7,
+          "format": "decimal",
+          "text": "%1",
+          "alignment": "left",
+          "number_tab_position": 360,
+          "indent_left": 360,
+          "indent_hanging": 360
+        },
+        {
+          "level": 1,
+          "start": 1,
+          "format": "decimal",
+          "text": "%1.%2",
+          "alignment": "left",
+          "number_tab_position": 1080,
+          "indent_left": 1080,
+          "indent_hanging": 360
+        }
+      ],
+      "usage": "level 1 for C-07 subitems 7.1–7.6; level 0 for C-08 onward; level 1 for C-15 subitems 15.1–15.10"
+    },
+    "hardcoded_clause_numbers_prohibited": true,
+    "dynamic_numbering_after_conditional_omission_required": true,
+    "visual_numbering_confirmation_pending": true
+  },
+  "source_tables": {
+    "F011-S-03": {
+      "role": "purchaser recital single-cell table repeated per purchaser",
+      "source_table_index": 0,
+      "grid": [
+        6723
+      ],
+      "rows": 1,
+      "columns_per_row": [
+        1
+      ]
+    },
+    "F011-X-02": {
+      "role": "vendor signature table repeated per vendor",
+      "source_table_index": 1,
+      "grid": [
+        4361,
+        4678
+      ],
+      "rows": 3,
+      "columns_per_row": [
+        2,
+        2,
+        2
+      ]
+    },
+    "F011-A-07": {
+      "role": "purchaser signature table repeated per purchaser",
+      "source_table_index": 2,
+      "grid": [
+        4361,
+        4252
+      ],
+      "rows": 3,
+      "columns_per_row": [
+        2,
+        2,
+        2
+      ]
+    }
+  },
+  "source_order_block_count": 47,
+  "emitting_source_order_block_count": 45,
+  "noop_source_order_block_count": 2,
+  "source_order_blocks": [
+    "F011-S-01",
+    "F011-S-02",
+    "F011-S-03",
+    "F011-S-04",
+    "F011-S-05",
+    "F011-S-06",
+    "F011-S-07",
+    "F011-S-08",
+    "F011-S-09",
+    "F011-S-10",
+    "F011-S-11",
+    "F011-S-12",
+    "F011-C-01",
+    "F011-C-02",
+    "F011-C-03",
+    "F011-C-04",
+    "F011-C-05",
+    "F011-C-06",
+    "F011-C-07",
+    "F011-C-08",
+    "F011-C-09",
+    "F011-C-10",
+    "F011-C-11",
+    "F011-C-12",
+    "F011-C-13",
+    "F011-C-14",
+    "F011-C-15",
+    "F011-C-16",
+    "F011-C-17",
+    "F011-C-18",
+    "F011-C-19",
+    "F011-C-20",
+    "F011-C-21",
+    "F011-C-22",
+    "F011-C-23",
+    "F011-C-24",
+    "F011-C-25",
+    "F011-C-26",
+    "F011-X-01",
+    "F011-X-02",
+    "F011-A-01",
+    "F011-A-02",
+    "F011-A-03",
+    "F011-A-04",
+    "F011-A-05",
+    "F011-A-06",
+    "F011-A-07"
+  ],
+  "top_level_logical_order": [
+    "F011-S-01",
+    "F011-S-02",
+    "F011-S-03",
+    "F011-S-04",
+    "F011-S-05",
+    "F011-S-06",
+    "F011-S-07",
+    "F011-S-09",
+    "F011-S-11",
+    "F011-S-12",
+    "F011-C-01",
+    "F011-C-02",
+    "F011-C-03",
+    "F011-C-04",
+    "F011-C-05",
+    "F011-C-06",
+    "F011-C-07",
+    "F011-C-08",
+    "F011-C-09",
+    "F011-C-10",
+    "F011-C-11",
+    "F011-C-12",
+    "F011-C-13",
+    "F011-C-14",
+    "F011-C-15",
+    "F011-C-16",
+    "F011-C-17",
+    "F011-C-18",
+    "F011-C-19",
+    "F011-C-20",
+    "F011-C-21",
+    "F011-C-22",
+    "F011-C-23",
+    "F011-C-24",
+    "F011-C-25",
+    "F011-C-26",
+    "F011-X-01",
+    "F011-X-02",
+    "F011-A-01",
+    "F011-A-02",
+    "F011-A-03",
+    "F011-A-04",
+    "F011-A-05",
+    "F011-A-06",
+    "F011-A-07"
+  ],
+  "excluded_or_noop_blocks": [
+    {
+      "id": "F011-S-08",
+      "reason": "Interview ASK markers produce no printed text"
+    },
+    {
+      "id": "F011-S-10",
+      "reason": "Computation trigger markers produce no printed text"
+    }
+  ],
+  "layout_spacers": {
+    "acceptance_lead": {
+      "blank_body_paragraphs_between_end_vendor_repeat_and_heading": 2,
+      "provenance": "f011.docx document.xml top-level body; layout only, not a numbered spec block"
+    }
+  },
+  "block_inventory": [
+    {
+      "block_id": "F011-S-01",
+      "source_group": "front_matter",
+      "source_paragraphs": "¶1",
+      "purpose_from_spec": "Document title \"O P T I O N\"",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": null,
+      "condition_from_spec": "always",
+      "condition_ids": [],
+      "canonical_fields_from_spec": "—",
+      "legacy_fields_from_spec": "—",
+      "calculation_ids_from_spec": "—",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "Letter-spaced, `Title` paragraph style"
+    },
+    {
+      "block_id": "F011-S-02",
+      "source_group": "front_matter",
+      "source_paragraphs": "¶2",
+      "purpose_from_spec": "Addressee lead-in \"TO:\"",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": null,
+      "condition_from_spec": "always",
+      "condition_ids": [],
+      "canonical_fields_from_spec": "—",
+      "legacy_fields_from_spec": "—",
+      "calculation_ids_from_spec": "—",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "No trailing space, unlike F010's \"TO : \" — preserved"
+    },
+    {
+      "block_id": "F011-S-03",
+      "source_group": "front_matter",
+      "source_paragraphs": "¶3–7",
+      "purpose_from_spec": "Party recital — each purchaser's name, ID type and ID number",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": null,
+      "condition_from_spec": "always",
+      "condition_ids": [],
+      "canonical_fields_from_spec": "`purchasers[].name`, `.id_type`, `.id_number`",
+      "legacy_fields_from_spec": "`PurName`, `PurIDType`, `PurID`",
+      "calculation_ids_from_spec": "—",
+      "repeat_from_spec": "**yes**",
+      "rendering_notes_from_spec": "Single-cell table row per purchaser. Name and ID uppercase (`LIKE THIS`). Carries the `«ASK Pur No»` marker (§20)",
+      "source_table": "F011-S-03"
+    },
+    {
+      "block_id": "F011-S-04",
+      "source_group": "front_matter",
+      "source_paragraphs": "¶8",
+      "purpose_from_spec": "Purchaser's address",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": null,
+      "condition_from_spec": "always",
+      "condition_ids": [],
+      "canonical_fields_from_spec": "`purchasers[].address`",
+      "legacy_fields_from_spec": "`PurAdd`",
+      "calculation_ids_from_spec": "—",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "Trailing space preserved; prints the first purchaser's address"
+    },
+    {
+      "block_id": "F011-S-05",
+      "source_group": "front_matter",
+      "source_paragraphs": "¶9",
+      "purpose_from_spec": "Nominee wording; defines \"the Purchaser\"",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": null,
+      "condition_from_spec": "`option.nominee_permitted` for the \"AND / OR NOMINEE\" phrase; number agreement for \"together\"",
+      "condition_ids": [
+        "INL-F011-001",
+        "INL-F011-002"
+      ],
+      "canonical_fields_from_spec": "`option.nominee_permitted`, `purchasers.is_plural`",
+      "legacy_fields_from_spec": "`NomineeType`, `PurNumber`",
+      "calculation_ids_from_spec": "CALC-023",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "`BodyText2` paragraph style"
+    },
+    {
+      "block_id": "F011-S-06",
+      "source_group": "front_matter",
+      "source_paragraphs": "¶11",
+      "purpose_from_spec": "Identifies the property",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": null,
+      "condition_from_spec": "always",
+      "condition_ids": [],
+      "canonical_fields_from_spec": "`property.address`",
+      "legacy_fields_from_spec": "`PropAdd`",
+      "calculation_ids_from_spec": "—",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "Uppercase (`LIKE THIS`)"
+    },
+    {
+      "block_id": "F011-S-07",
+      "source_group": "front_matter",
+      "source_paragraphs": "¶12",
+      "purpose_from_spec": "Defines \"the Property\"",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": null,
+      "condition_from_spec": "always",
+      "condition_ids": [],
+      "canonical_fields_from_spec": "—",
+      "legacy_fields_from_spec": "—",
+      "calculation_ids_from_spec": "—",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "Plain sentence — F011 carries the clean definition in its own right"
+    },
+    {
+      "block_id": "F011-S-08",
+      "source_group": "front_matter",
+      "source_paragraphs": "¶14",
+      "purpose_from_spec": "Interview ordering markers",
+      "emit_policy": "noop",
+      "clause_reference_from_spec": null,
+      "condition_from_spec": "always in legacy",
+      "condition_ids": [],
+      "canonical_fields_from_spec": "—",
+      "legacy_fields_from_spec": "`«ASK Sale Price Details»`, `«ASK Completion Period Details»`, `«ASK Ven No»`",
+      "calculation_ids_from_spec": "—",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "Emit no text (§20)",
+      "noop_reason": "Interview ASK markers produce no printed text"
+    },
+    {
+      "block_id": "F011-S-09",
+      "source_group": "front_matter",
+      "source_paragraphs": "¶15",
+      "purpose_from_spec": "Consideration recital — option money received, vendor defined, offer opened",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": null,
+      "condition_from_spec": "number agreement",
+      "condition_ids": [
+        "INL-F011-003"
+      ],
+      "canonical_fields_from_spec": "`option.fee_amount`, `vendors.names_joined`, `vendors[].address`, `vendors.is_plural`",
+      "legacy_fields_from_spec": "`OptionAmt`, `VENNAMECOMP`, `VenAdd`, `VenNumber`",
+      "calculation_ids_from_spec": "CALC-023, CALC-024",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "Option money printed twice: words then figures. Includes the word \"only\" after the words form. Vendor address printed directly — no flattening computation"
+    },
+    {
+      "block_id": "F011-S-10",
+      "source_group": "front_matter",
+      "source_paragraphs": "¶17",
+      "purpose_from_spec": "Computation trigger markers",
+      "emit_policy": "noop",
+      "clause_reference_from_spec": null,
+      "condition_from_spec": "always in legacy",
+      "condition_ids": [],
+      "canonical_fields_from_spec": "—",
+      "legacy_fields_from_spec": "`OPTIONEXERCISEAMT`, `OPTIONPERIOD`, `COMPLETIONDATE`",
+      "calculation_ids_from_spec": "CALC-001–007",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "Emit no text; the derivations are now rule-layer calculations",
+      "noop_reason": "Computation trigger markers produce no printed text"
+    },
+    {
+      "block_id": "F011-S-11",
+      "source_group": "front_matter",
+      "source_paragraphs": "¶18",
+      "purpose_from_spec": "The offer: how to accept, what to deliver, to whom, within what period, and stakeholding",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": null,
+      "condition_from_spec": "number agreement; `stakeholder_monies.held_by_vendor_solicitors` for the stakeholding phrase",
+      "condition_ids": [
+        "INL-F011-004",
+        "INL-F011-005"
+      ],
+      "canonical_fields_from_spec": "`deposit.percentage`, `solicitors.vendor.firm`, `.address`, `option.period_days`, `stakeholder_monies.held_by_vendor_solicitors`, `vendors.is_plural`",
+      "legacy_fields_from_spec": "`OptionPercentage`, `VenSolFirm`, `VenSolAdd`, `OptionPeriod`, `OptionStakeholdingType`, `VenNumber`",
+      "calculation_ids_from_spec": "CALC-001/002, CALC-005/007, CALC-023",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "Deposit defined with curly quotes — `(“the Deposit”)`. Option period printed twice, words then figures. Stakeholding phrase reads \"which amount will be held\""
+    },
+    {
+      "block_id": "F011-S-12",
+      "source_group": "front_matter",
+      "source_paragraphs": "¶20",
+      "purpose_from_spec": "\"TERMS OF SALE\" heading",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": null,
+      "condition_from_spec": "always",
+      "condition_ids": [],
+      "canonical_fields_from_spec": "—",
+      "legacy_fields_from_spec": "—",
+      "calculation_ids_from_spec": "—",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "The numbered clause list begins after it"
+    },
+    {
+      "block_id": "F011-C-01",
+      "source_group": "terms",
+      "source_paragraphs": "¶22–28",
+      "purpose_from_spec": "States the sale price; for commercial property adds the GST schedule",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": 1,
+      "condition_from_spec": "**Sale price sentence: unconditional.** GST sentence and (a)–(c) schedule: `property.use_type = commercial`. Inline: `option.furniture_included` for the inventory phrase",
+      "condition_ids": [
+        "COND-F011-001",
+        "INL-F011-006"
+      ],
+      "canonical_fields_from_spec": "`sale.price_amount`, `property.use_type`, `option.furniture_included`",
+      "legacy_fields_from_spec": "`PropPrice`, `PropType`, `FurnitureIncluded`",
+      "calculation_ids_from_spec": "—",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "The price sentence sits outside the commercial condition and the furniture phrase inside it — F011's own structure, and no fix is required. Price printed twice, words then figures. \"(a)\" and \"(b)\" are literal; the third item auto-numbers \"(c)\" from a list starting at 3",
+      "numbering_instance": "F011-NUM-EARLY",
+      "numbering_level": 0,
+      "commercial_gst_third_item_instance": "F011-NUM-GST"
+    },
+    {
+      "block_id": "F011-C-02",
+      "source_group": "terms",
+      "source_paragraphs": "¶29",
+      "purpose_from_spec": "Incorporates the Singapore Law Society's Conditions of Sale 1999",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": 2,
+      "condition_from_spec": "always",
+      "condition_ids": [],
+      "canonical_fields_from_spec": "—",
+      "legacy_fields_from_spec": "—",
+      "calculation_ids_from_spec": "—",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "Reference preserved unchanged (`AMR-002`)",
+      "numbering_instance": "F011-NUM-EARLY",
+      "numbering_level": 0
+    },
+    {
+      "block_id": "F011-C-03",
+      "source_group": "terms",
+      "source_paragraphs": "¶31",
+      "purpose_from_spec": "Title free from encumbrances; limits requisitions to documents in the vendor's possession",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": 3,
+      "condition_from_spec": "always",
+      "condition_ids": [],
+      "canonical_fields_from_spec": "—",
+      "legacy_fields_from_spec": "—",
+      "calculation_ids_from_spec": "—",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "Contains \"investigate or may any requisition\" — preserved verbatim (§23 D-3)",
+      "numbering_instance": "F011-NUM-EARLY",
+      "numbering_level": 0
+    },
+    {
+      "block_id": "F011-C-04",
+      "source_group": "terms",
+      "source_paragraphs": "¶33",
+      "purpose_from_spec": "Assignment of the vendor's rights under the Original Agreement; fresh Sale and Purchase Agreement on request; purchaser bears its fees",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": 4,
+      "condition_from_spec": "always",
+      "condition_ids": [],
+      "canonical_fields_from_spec": "`document_specific.f011.developer_agreement_date`, `document_specific.f011.developer_name`",
+      "legacy_fields_from_spec": "`DevSaleAgreementDate`, `DevName`",
+      "calculation_ids_from_spec": "—",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "The operative clause of the instrument. Defines \"the Original Agreement\" and \"the Developer\". Agreement date in prose form (`15 June 1990` pattern). Three sentences: assignment, fresh agreement on request, costs including GST borne by the purchaser",
+      "numbering_instance": "F011-NUM-EARLY",
+      "numbering_level": 0
+    },
+    {
+      "block_id": "F011-C-05",
+      "source_group": "terms",
+      "source_paragraphs": "¶35",
+      "purpose_from_spec": "Completion place and date; balance of the purchase price reduced by sums still unpaid to the developer",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": 5,
+      "condition_from_spec": "always. Inline branch: `completion.period_input_side` — fixed date, else \"N weeks from the date of the exercise of the Option\"",
+      "condition_ids": [],
+      "canonical_fields_from_spec": "`completion.scheduled_date`, `completion.period_weeks`",
+      "legacy_fields_from_spec": "`CompletionDateScheduled`, `CompletionPeriod`",
+      "calculation_ids_from_spec": "CALC-003, CALC-004",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "Legacy branch is `«IF ANSWERED(CompletionDateScheduled)»`; under the schema it is `completion.period_input_side`. Uses \"the Vendor's solicitors\" in the third person — no number agreement here. The amount remaining unpaid to the developer is not a field: it is described in words, never computed",
+      "numbering_instance": "F011-NUM-EARLY",
+      "numbering_level": 0
+    },
+    {
+      "block_id": "F011-C-06",
+      "source_group": "terms",
+      "source_paragraphs": "¶37",
+      "purpose_from_spec": "Delay in delivering or procuring the fresh Sale and Purchase Agreement is not a ground to refuse completion, with a 7-day return requirement and a 14-day forwarding proviso",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": 6,
+      "condition_from_spec": "always",
+      "condition_ids": [],
+      "canonical_fields_from_spec": "—",
+      "legacy_fields_from_spec": "—",
+      "calculation_ids_from_spec": "—",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "Both periods are literal text — \"seven (7) days\" and \"fourteen (14) days\" — not fields",
+      "numbering_instance": "F011-NUM-EARLY",
+      "numbering_level": 0
+    },
+    {
+      "block_id": "F011-C-07",
+      "source_group": "terms",
+      "source_paragraphs": "¶39–53",
+      "purpose_from_spec": "Sale subject to satisfactory replies to legal requisitions, with the circumstances deemed unsatisfactory",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": 7,
+      "condition_from_spec": "always. Inline: `property.building_type = flat` adds common-property wording in sub-items 7.2 and 7.5",
+      "condition_ids": [
+        "INL-F011-007"
+      ],
+      "canonical_fields_from_spec": "`property.building_type`",
+      "legacy_fields_from_spec": "`PropFlatType`",
+      "calculation_ids_from_spec": "—",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "Lead clause (¶39) → unnumbered lead-in \"PROVIDED ALWAYS that, and without prejudice…\" (¶41) → six sub-items (¶43, 45, 47, 49, 51, 53) rendering 7.1–7.6. Sub-item 7.5 adds \"and which has not been incorporated in the current development\" — F011's own wording",
+      "numbering_instance": "F011-NUM-EARLY",
+      "numbering_level": 0,
+      "nested_numbering": {
+        "instance_id": "F011-NUM-LATE",
+        "level": 1,
+        "subitem_count": 6
+      }
+    },
+    {
+      "block_id": "F011-C-08",
+      "source_group": "terms",
+      "source_paragraphs": "¶55",
+      "purpose_from_spec": "Option money treated as part payment of the deposit",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": 8,
+      "condition_from_spec": "always",
+      "condition_ids": [],
+      "canonical_fields_from_spec": "`option.fee_amount`",
+      "legacy_fields_from_spec": "`OptionAmt`",
+      "calculation_ids_from_spec": "CALC-005, CALC-007",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "Option money printed twice: words, then figures without a `$` prefix — the legacy text is `only («OptionAmt:9,999.00»)`. Preserved. States no deposit percentage, unlike F010's equivalent",
+      "numbering_instance": "F011-NUM-LATE",
+      "numbering_level": 0
+    },
+    {
+      "block_id": "F011-C-09",
+      "source_group": "terms",
+      "source_paragraphs": "¶57",
+      "purpose_from_spec": "Lapse of the offer; vendor entitled to forfeit the option money",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": 9,
+      "condition_from_spec": "always",
+      "condition_ids": [],
+      "canonical_fields_from_spec": "—",
+      "legacy_fields_from_spec": "—",
+      "calculation_ids_from_spec": "—",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "Keyed to \"the expiry date as hereby stipulated\"",
+      "numbering_instance": "F011-NUM-LATE",
+      "numbering_level": 0
+    },
+    {
+      "block_id": "F011-C-10",
+      "source_group": "terms",
+      "source_paragraphs": "¶59–61",
+      "purpose_from_spec": "How the Property is delivered — pre-TOP, vacant or tenanted",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": 10,
+      "condition_from_spec": "`property.occupancy`, three-way: `no_top` → delivered per the Original Agreement; `vacant` → vacant possession on completion; `tenanted` → subject to the existing tenancy, Security Deposit transferred",
+      "condition_ids": [],
+      "canonical_fields_from_spec": "`property.occupancy`, `tenancy.tenant_name`, `tenancy.agreement_date`",
+      "legacy_fields_from_spec": "`PropVacancy`, `TenantName`, `TenantAgreementDate`",
+      "calculation_ids_from_spec": "—",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "Legacy uses a chained `«ELSE IF»` — the only such construct in the legacy set; the engine must support it (`DL-028`). Sentence stem \"The Property \" precedes the branch, so each branch completes the sentence. No default branch: if `property.occupancy` is unanswered nothing prints (§23 D-1). See §12",
+      "numbering_instance": "F011-NUM-LATE",
+      "numbering_level": 0
+    },
+    {
+      "block_id": "F011-C-11",
+      "source_group": "terms",
+      "source_paragraphs": "¶62",
+      "purpose_from_spec": "Option expiry period; option void if not exercised",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": 11,
+      "condition_from_spec": "always",
+      "condition_ids": [],
+      "canonical_fields_from_spec": "`option.period_days`",
+      "legacy_fields_from_spec": "`OptionPeriod`",
+      "calculation_ids_from_spec": "CALC-001, CALC-002",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "Period printed twice, words then figures. Reads \"from the date of the Option\"",
+      "numbering_instance": "F011-NUM-LATE",
+      "numbering_level": 0
+    },
+    {
+      "block_id": "F011-C-12",
+      "source_group": "terms",
+      "source_paragraphs": "¶64",
+      "purpose_from_spec": "Entire agreement — \"subject only to the terms and conditions herein\"",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": 12,
+      "condition_from_spec": "always",
+      "condition_ids": [],
+      "canonical_fields_from_spec": "—",
+      "legacy_fields_from_spec": "—",
+      "calculation_ids_from_spec": "—",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "—",
+      "numbering_instance": "F011-NUM-LATE",
+      "numbering_level": 0
+    },
+    {
+      "block_id": "F011-C-13",
+      "source_group": "terms",
+      "source_paragraphs": "¶66",
+      "purpose_from_spec": "Vendor's solicitors appointed to collect the balance; payment discharges the purchaser",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": 13,
+      "condition_from_spec": "always",
+      "condition_ids": [],
+      "canonical_fields_from_spec": "`solicitors.vendor.firm`",
+      "legacy_fields_from_spec": "`VenSolFirm`",
+      "calculation_ids_from_spec": "—",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "Third person throughout — no number agreement. Firm name preceded by \"Messrs\"",
+      "numbering_instance": "F011-NUM-LATE",
+      "numbering_level": 0
+    },
+    {
+      "block_id": "F011-C-14",
+      "source_group": "terms",
+      "source_paragraphs": "¶68–70",
+      "purpose_from_spec": "Agent's commission and irrevocable authority to deduct it from the sale proceeds",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": 14,
+      "condition_from_spec": "**presence of `agent.name`**",
+      "condition_ids": [
+        "COND-F011-002"
+      ],
+      "canonical_fields_from_spec": "`agent.name`, `agent.commission_rate_percent`",
+      "legacy_fields_from_spec": "`AgentName`, `AgentCommissionRate`",
+      "calculation_ids_from_spec": "CALC-018 *(no derivation)*",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "Legacy gate `«IF ANSWERED(AgentName)»`; the name is sufficient (`AMR-016`). Rate as a two-digit integer. Agent name printed twice. Third person; the legacy text reads \"The Vendor agree to pay\" — preserved verbatim. Carries an `«ASK Property Agent Details»` marker",
+      "numbering_instance": "F011-NUM-LATE",
+      "numbering_level": 0
+    },
+    {
+      "block_id": "F011-C-15",
+      "source_group": "terms",
+      "source_paragraphs": "¶71–91",
+      "purpose_from_spec": "Items the vendor delivers to the purchaser's solicitors on completion — ten sub-items",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": 15,
+      "condition_from_spec": "always",
+      "condition_ids": [],
+      "canonical_fields_from_spec": "—",
+      "legacy_fields_from_spec": "—",
+      "calculation_ids_from_spec": "—",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "Lead clause plus ten sub-items rendering 15.1–15.10. \"on completion\" is F011's own timing and is not reconciled with F010's \"at least 14 days before completion\" (`AMR-018`). See §17",
+      "numbering_instance": "F011-NUM-LATE",
+      "numbering_level": 0,
+      "nested_numbering": {
+        "instance_id": "F011-NUM-LATE",
+        "level": 1,
+        "subitem_count": 10
+      }
+    },
+    {
+      "block_id": "F011-C-16",
+      "source_group": "terms",
+      "source_paragraphs": "¶93",
+      "purpose_from_spec": "No adjustment to the purchase price if the final survey shows a different area",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": 16,
+      "condition_from_spec": "always",
+      "condition_ids": [],
+      "canonical_fields_from_spec": "—",
+      "legacy_fields_from_spec": "—",
+      "calculation_ids_from_spec": "—",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "—",
+      "numbering_instance": "F011-NUM-LATE",
+      "numbering_level": 0
+    },
+    {
+      "block_id": "F011-C-17",
+      "source_group": "terms",
+      "source_paragraphs": "¶95",
+      "purpose_from_spec": "Architect's certificates of completion of work and progress-payment receipts furnished at least three weeks before completion",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": 17,
+      "condition_from_spec": "always",
+      "condition_ids": [],
+      "canonical_fields_from_spec": "—",
+      "legacy_fields_from_spec": "—",
+      "calculation_ids_from_spec": "—",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "\"three weeks\" is literal text, not a field. See §15",
+      "numbering_instance": "F011-NUM-LATE",
+      "numbering_level": 0
+    },
+    {
+      "block_id": "F011-C-18",
+      "source_group": "terms",
+      "source_paragraphs": "¶97",
+      "purpose_from_spec": "Vendor liable for progress instalments due to the developer before the completion date",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": 18,
+      "condition_from_spec": "always",
+      "condition_ids": [],
+      "canonical_fields_from_spec": "—",
+      "legacy_fields_from_spec": "—",
+      "calculation_ids_from_spec": "—",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "See §15",
+      "numbering_instance": "F011-NUM-LATE",
+      "numbering_level": 0
+    },
+    {
+      "block_id": "F011-C-19",
+      "source_group": "terms",
+      "source_paragraphs": "¶99–101",
+      "purpose_from_spec": "Property-tax sum withheld in stakeholding pending IRAS assessment, because the property is not yet in the valuation list",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": 19,
+      "condition_from_spec": "**presence of `document_specific.f011.property_tax_stakeholding_amount`**",
+      "condition_ids": [
+        "COND-F011-003"
+      ],
+      "canonical_fields_from_spec": "`document_specific.f011.property_tax_stakeholding_amount`",
+      "legacy_fields_from_spec": "`PropTaxDeduction`",
+      "calculation_ids_from_spec": "—",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "Legacy gate `«IF ANSWERED(PropTaxDeduction)»`. Amount printed twice: words then figures. Carries an `«ASK Property Tax Deduction»` marker. F011-specific — no F010 counterpart",
+      "numbering_instance": "F011-NUM-LATE",
+      "numbering_level": 0
+    },
+    {
+      "block_id": "F011-C-20",
+      "source_group": "terms",
+      "source_paragraphs": "¶102–104",
+      "purpose_from_spec": "Purchaser's Residential Property Act warranty",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": 20,
+      "condition_from_spec": "`property.building_type = landed` **AND** `property.use_type = residential`",
+      "condition_ids": [
+        "COND-F011-004"
+      ],
+      "canonical_fields_from_spec": "`property.building_type`, `property.use_type`",
+      "legacy_fields_from_spec": "`PropFlatType`, `PropType`",
+      "calculation_ids_from_spec": "—",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "Compound `AND` — the engine must support it (`DL-028`). F011's sentence ends without a full stop — preserved (§23 D-4). Trigger unchanged: no test of the purchaser's nationality",
+      "numbering_instance": "F011-NUM-LATE",
+      "numbering_level": 0
+    },
+    {
+      "block_id": "F011-C-21",
+      "source_group": "terms",
+      "source_paragraphs": "¶105",
+      "purpose_from_spec": "Stamp duty borne by the party liable",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": 21,
+      "condition_from_spec": "always",
+      "condition_ids": [],
+      "canonical_fields_from_spec": "—",
+      "legacy_fields_from_spec": "—",
+      "calculation_ids_from_spec": "—",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "—",
+      "numbering_instance": "F011-NUM-LATE",
+      "numbering_level": 0
+    },
+    {
+      "block_id": "F011-C-22",
+      "source_group": "terms",
+      "source_paragraphs": "¶107",
+      "purpose_from_spec": "15% withholding deduction where the vendor is not resident for Income Tax Act purposes",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": 22,
+      "condition_from_spec": "always",
+      "condition_ids": [],
+      "canonical_fields_from_spec": "—",
+      "legacy_fields_from_spec": "—",
+      "calculation_ids_from_spec": "—",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "Preserved verbatim including \"Cap 134\" and the lower-case \"Comptroller of income Tax\" in its second occurrence (`AMR-002`)",
+      "numbering_instance": "F011-NUM-LATE",
+      "numbering_level": 0
+    },
+    {
+      "block_id": "F011-C-23",
+      "source_group": "terms",
+      "source_paragraphs": "¶109",
+      "purpose_from_spec": "Withholding tax on the deposit; refund of the deposit in full taking into account the withholding tax",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": 23,
+      "condition_from_spec": "always",
+      "condition_ids": [],
+      "canonical_fields_from_spec": "—",
+      "legacy_fields_from_spec": "—",
+      "calculation_ids_from_spec": "—",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "F011's own treatment. F010 words this differently; the two are not reconciled and neither is corrected against the other (`AMR-002`, `AMR-018`)",
+      "numbering_instance": "F011-NUM-LATE",
+      "numbering_level": 0
+    },
+    {
+      "block_id": "F011-C-24",
+      "source_group": "terms",
+      "source_paragraphs": "¶111",
+      "purpose_from_spec": "Warranty that no works were carried out in breach of the Original Agreement, and that any works had developer and authority approval; right to rescind on breach",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": 24,
+      "condition_from_spec": "always",
+      "condition_ids": [],
+      "canonical_fields_from_spec": "—",
+      "legacy_fields_from_spec": "—",
+      "calculation_ids_from_spec": "—",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "Framed around the Original Agreement — F011's own formulation. Ends without a full stop — preserved (§23 D-4)",
+      "numbering_instance": "F011-NUM-LATE",
+      "numbering_level": 0
+    },
+    {
+      "block_id": "F011-C-25",
+      "source_group": "terms",
+      "source_paragraphs": "¶113–115",
+      "purpose_from_spec": "Access to the Property once before completion",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": 25,
+      "condition_from_spec": "`property.occupancy != no_top`",
+      "condition_ids": [
+        "COND-F011-005"
+      ],
+      "canonical_fields_from_spec": "`property.occupancy`",
+      "legacy_fields_from_spec": "`PropVacancy`",
+      "calculation_ids_from_spec": "—",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "Legacy uses `!=` — the only negation in the legacy set; the engine must support it (`DL-028`). Grants access to \"the Purchaser or his servants and/or agents\" — F011's own scope. See §12",
+      "numbering_instance": "F011-NUM-LATE",
+      "numbering_level": 0
+    },
+    {
+      "block_id": "F011-C-26",
+      "source_group": "terms",
+      "source_paragraphs": "¶116",
+      "purpose_from_spec": "Non-merger of the agreement's terms, expressed as non-merger in the Deed of Assignment",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": 26,
+      "condition_from_spec": "always",
+      "condition_ids": [],
+      "canonical_fields_from_spec": "—",
+      "legacy_fields_from_spec": "—",
+      "calculation_ids_from_spec": "—",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "Final numbered clause. The Deed of Assignment reference is F011's own, consistent with the assignment structure",
+      "numbering_instance": "F011-NUM-LATE",
+      "numbering_level": 0
+    },
+    {
+      "block_id": "F011-X-01",
+      "source_group": "execution",
+      "source_paragraphs": "¶118",
+      "purpose_from_spec": "\"IN WITNESS…\" execution date line",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": null,
+      "condition_from_spec": "always. Number agreement",
+      "condition_ids": [
+        "INL-F011-008"
+      ],
+      "canonical_fields_from_spec": "`vendors.is_plural`",
+      "legacy_fields_from_spec": "`VenNumber`",
+      "calculation_ids_from_spec": "CALC-023",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "Reads \"hereunto set\", without F010's \"do\". Day and month blank (§25). Ends with a full stop after the blanks"
+    },
+    {
+      "block_id": "F011-X-02",
+      "source_group": "execution",
+      "source_paragraphs": "¶120–133",
+      "purpose_from_spec": "Vendor signature block — witness signature, vendor signature, name, NRIC/passport",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": null,
+      "condition_from_spec": "always, once per vendor",
+      "condition_ids": [
+        "INL-F011-011"
+      ],
+      "canonical_fields_from_spec": "`vendors[].name`, `vendors[].party_type`",
+      "legacy_fields_from_spec": "`VenName`, `VenType`",
+      "calculation_ids_from_spec": "CALC-023",
+      "repeat_from_spec": "**yes**",
+      "rendering_notes_from_spec": "Table, one per vendor. Inline branch on `vendors[].party_type`: `individual` → \"Name:\"; `company` → \"SIGNED By ______________________ who is duly authorized to enter into this agreement on behalf of\". Corporate wording preserved (`AMR-002`, `TP-17`). Vendor name uppercase. See §23 D-2 on the duplicated \"Name:\" label",
+      "source_table": "F011-X-02"
+    },
+    {
+      "block_id": "F011-A-01",
+      "source_group": "acceptance",
+      "source_paragraphs": "¶136",
+      "purpose_from_spec": "\"ACCEPTANCE COPY\" heading",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": null,
+      "condition_from_spec": "always",
+      "condition_ids": [],
+      "canonical_fields_from_spec": "—",
+      "legacy_fields_from_spec": "—",
+      "calculation_ids_from_spec": "—",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "Begins the portion the purchaser signs"
+    },
+    {
+      "block_id": "F011-A-02",
+      "source_group": "acceptance",
+      "source_paragraphs": "¶139",
+      "purpose_from_spec": "Subject line identifying the property",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": null,
+      "condition_from_spec": "always",
+      "condition_ids": [],
+      "canonical_fields_from_spec": "`property.address`",
+      "legacy_fields_from_spec": "`PropAdd`",
+      "calculation_ids_from_spec": "—",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "Heading reads \"PuRCHASE OF Property AT :\" — mixed capitalisation preserved (§23 D-5). Address uppercase"
+    },
+    {
+      "block_id": "F011-A-03",
+      "source_group": "acceptance",
+      "source_paragraphs": "¶143",
+      "purpose_from_spec": "Purchaser accepts the offer and agrees to purchase",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": null,
+      "condition_from_spec": "always. Number agreement",
+      "condition_ids": [
+        "INL-F011-009"
+      ],
+      "canonical_fields_from_spec": "`purchasers.names_joined`, `purchasers[].address`, `purchasers.is_plural`",
+      "legacy_fields_from_spec": "`PURNAMECOMP`, `PurAdd`, `PurNumber`",
+      "calculation_ids_from_spec": "CALC-023, CALC-024",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "\"as Purchaser\" / \"as Purchasers\" by plural flag"
+    },
+    {
+      "block_id": "F011-A-04",
+      "source_group": "acceptance",
+      "source_paragraphs": "¶145",
+      "purpose_from_spec": "Encloses the cheque for the balance of the deposit",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": null,
+      "condition_from_spec": "always",
+      "condition_ids": [],
+      "canonical_fields_from_spec": "`deposit.amount_payable_on_exercise`",
+      "legacy_fields_from_spec": "`OptionExerciseAmt`",
+      "calculation_ids_from_spec": "CALC-006",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "Legacy prints `«OptionExerciseAmt»` without a format spec (§23 D-6). Payee blank (§25). Sentence fixed as \"We enclose\", with a full stop after the payee blank"
+    },
+    {
+      "block_id": "F011-A-05",
+      "source_group": "acceptance",
+      "source_paragraphs": "¶147",
+      "purpose_from_spec": "Names the purchaser's solicitor",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": null,
+      "condition_from_spec": "always. Number agreement",
+      "condition_ids": [
+        "INL-F011-010"
+      ],
+      "canonical_fields_from_spec": "`purchasers.is_plural`",
+      "legacy_fields_from_spec": "`PurNumber`",
+      "calculation_ids_from_spec": "CALC-023",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "Name and firm address blank (§25)"
+    },
+    {
+      "block_id": "F011-A-06",
+      "source_group": "acceptance",
+      "source_paragraphs": "¶150",
+      "purpose_from_spec": "Date of acceptance",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": null,
+      "condition_from_spec": "always",
+      "condition_ids": [],
+      "canonical_fields_from_spec": "—",
+      "legacy_fields_from_spec": "—",
+      "calculation_ids_from_spec": "—",
+      "repeat_from_spec": "no",
+      "rendering_notes_from_spec": "Renders as three manual blanks — day, month and year. The legacy literal \"200 .\" is a fill-in artefact and is not reproduced (`TA-11`; §23 D-7, §25)"
+    },
+    {
+      "block_id": "F011-A-07",
+      "source_group": "acceptance",
+      "source_paragraphs": "¶155–170",
+      "purpose_from_spec": "Purchaser signature block — witness, purchaser, name, NRIC/passport",
+      "emit_policy": "emit",
+      "clause_reference_from_spec": null,
+      "condition_from_spec": "always, once per purchaser",
+      "condition_ids": [
+        "INL-F011-012"
+      ],
+      "canonical_fields_from_spec": "`purchasers[].name`, `purchasers[].party_type`",
+      "legacy_fields_from_spec": "`PurName`, `PurType`",
+      "calculation_ids_from_spec": "CALC-023",
+      "repeat_from_spec": "**yes**",
+      "rendering_notes_from_spec": "Table, one per purchaser. Inline branch on `purchasers[].party_type`, same corporate wording as F011-X-02. Label reads \"NRIC / Passport No:\" with a colon, matching the vendor block",
+      "source_table": "F011-A-07"
+    }
+  ],
+  "condition_inventory": {
+    "conditions": [
+      {
+        "id": "COND-F011-001",
+        "block_id": "F011-C-01",
+        "scope": "inline",
+        "expression": "property.use_type == commercial",
+        "effect": "Commercial GST sentence and items only; sale-price sentence remains"
+      },
+      {
+        "id": "COND-F011-002",
+        "block_id": "F011-C-14",
+        "scope": "block",
+        "expression": "agent.name is answered",
+        "effect": "Agent commission clause and commission rate"
+      },
+      {
+        "id": "COND-F011-003",
+        "block_id": "F011-C-19",
+        "scope": "block",
+        "expression": "document_specific.f011.property_tax_stakeholding_amount is answered",
+        "effect": "Tax stakeholding clause; zero is answered"
+      },
+      {
+        "id": "COND-F011-004",
+        "block_id": "F011-C-20",
+        "scope": "block",
+        "expression": "property.building_type == landed AND property.use_type == residential",
+        "effect": "Residential Property Act warranty"
+      },
+      {
+        "id": "COND-F011-005",
+        "block_id": "F011-C-25",
+        "scope": "block",
+        "expression": "property.occupancy != no_top",
+        "effect": "Pre-completion access provision"
+      },
+      {
+        "id": "INL-F011-001",
+        "block_id": "F011-S-05",
+        "scope": "inline",
+        "expression": "option.nominee_permitted",
+        "effect": "AND / OR NOMINEE phrase"
+      },
+      {
+        "id": "INL-F011-002",
+        "block_id": "F011-S-05",
+        "scope": "inline",
+        "expression": "purchasers.is_plural",
+        "effect": "together phrase"
+      },
+      {
+        "id": "INL-F011-003",
+        "block_id": "F011-S-09",
+        "scope": "inline",
+        "expression": "vendors.is_plural",
+        "effect": "Vendor number agreement"
+      },
+      {
+        "id": "INL-F011-004",
+        "block_id": "F011-S-11",
+        "scope": "inline",
+        "expression": "vendors.is_plural",
+        "effect": "Vendor number agreement"
+      },
+      {
+        "id": "INL-F011-005",
+        "block_id": "F011-S-11",
+        "scope": "inline",
+        "expression": "stakeholder_monies.held_by_vendor_solicitors",
+        "effect": "Stakeholding phrase"
+      },
+      {
+        "id": "INL-F011-006",
+        "block_id": "F011-C-01",
+        "scope": "inline",
+        "expression": "option.furniture_included",
+        "effect": "Inventory / furniture phrase"
+      },
+      {
+        "id": "INL-F011-007",
+        "block_id": "F011-C-07",
+        "scope": "inline",
+        "expression": "property.building_type == flat",
+        "effect": "Common-property references in sub-items 7.2 and 7.5"
+      },
+      {
+        "id": "INL-F011-008",
+        "block_id": "F011-X-01",
+        "scope": "inline",
+        "expression": "vendors.is_plural",
+        "effect": "I/We and my/our execution wording"
+      },
+      {
+        "id": "INL-F011-009",
+        "block_id": "F011-A-03",
+        "scope": "inline",
+        "expression": "purchasers.is_plural",
+        "effect": "I/We, Purchaser/Purchasers"
+      },
+      {
+        "id": "INL-F011-010",
+        "block_id": "F011-A-05",
+        "scope": "inline",
+        "expression": "purchasers.is_plural",
+        "effect": "me/us solicitor wording"
+      },
+      {
+        "id": "INL-F011-011",
+        "block_id": "F011-X-02",
+        "scope": "repeat_item",
+        "expression": "vendors.entries[].party_type == individual / company",
+        "effect": "Individual versus corporate vendor signature text"
+      },
+      {
+        "id": "INL-F011-012",
+        "block_id": "F011-A-07",
+        "scope": "repeat_item",
+        "expression": "purchasers.entries[].party_type == individual / company",
+        "effect": "Individual versus corporate purchaser signature text"
+      }
+    ],
+    "condition_count": 17,
+    "block_condition_count": 5,
+    "inline_or_repeat_item_condition_count": 12,
+    "condition_ids_are_proposed_for_f011": true,
+    "branch_chains": [
+      {
+        "id": "CHAIN-F011-C-05",
+        "block_id": "F011-C-05",
+        "selector": "completion.period_input_side",
+        "branches": [
+          {
+            "value": "date",
+            "prints": "fixed completion date"
+          },
+          {
+            "value": "period",
+            "prints": "N weeks from exercise"
+          }
+        ],
+        "missing_or_invalid": "stop generation",
+        "source_semantics": "legacy IF ANSWERED(CompletionDateScheduled), resolved using canonical input-side flag"
+      },
+      {
+        "id": "CHAIN-F011-C-10",
+        "block_id": "F011-C-10",
+        "selector": "property.occupancy",
+        "branches": [
+          {
+            "value": "no_top",
+            "prints": "delivery governed by Original Agreement"
+          },
+          {
+            "value": "vacant",
+            "prints": "vacant possession on completion"
+          },
+          {
+            "value": "tenanted",
+            "prints": "tenancy and Security Deposit wording"
+          }
+        ],
+        "missing_or_invalid": "stop generation (no default branch)",
+        "source_semantics": "chained ELSE IF, do not silently take false"
+      }
+    ],
+    "branch_chain_count": 2
+  },
+  "conditional_numbered_clauses": [
+    {
+      "block_id": "F011-C-14",
+      "condition_id": "COND-F011-002"
+    },
+    {
+      "block_id": "F011-C-19",
+      "condition_id": "COND-F011-003"
+    },
+    {
+      "block_id": "F011-C-20",
+      "condition_id": "COND-F011-004"
+    },
+    {
+      "block_id": "F011-C-25",
+      "condition_id": "COND-F011-005"
+    }
+  ],
+  "conditional_content_inside_always_included_clauses": [
+    {
+      "block_id": "F011-C-01",
+      "condition_id": "COND-F011-001",
+      "constraint": "sale price occurs once regardless of property use"
+    },
+    {
+      "block_id": "F011-C-10",
+      "chain_id": "CHAIN-F011-C-10",
+      "constraint": "one branch only; no default"
+    },
+    {
+      "block_id": "F011-C-05",
+      "chain_id": "CHAIN-F011-C-05",
+      "constraint": "fixed date or period wording"
+    }
+  ],
+  "repeat_inventory": [
+    {
+      "block_id": "F011-S-03",
+      "collection_source": "purchasers.entries",
+      "purpose": "one recital table per purchaser",
+      "repeat_item_paths": [
+        "purchasers.entries[].name",
+        "purchasers.entries[].id_type",
+        "purchasers.entries[].id_number"
+      ]
+    },
+    {
+      "block_id": "F011-X-02",
+      "collection_source": "vendors.entries",
+      "purpose": "one vendor signature table per vendor",
+      "repeat_item_condition": "INL-F011-011"
+    },
+    {
+      "block_id": "F011-A-07",
+      "collection_source": "purchasers.entries",
+      "purpose": "one purchaser signature table per purchaser",
+      "repeat_item_condition": "INL-F011-012"
+    }
+  ],
+  "derived_join_blocks": [
+    {
+      "block_id": "F011-S-09",
+      "path": "vendors.names_joined",
+      "calc_id": "CALC-024"
+    },
+    {
+      "block_id": "F011-A-03",
+      "path": "purchasers.names_joined",
+      "calc_id": "CALC-024"
+    }
+  ],
+  "concrete_index_paths": [
+    {
+      "block_id": "F011-S-04",
+      "path": "purchasers.entries[0].address",
+      "schema_path": "purchasers.entries[].address",
+      "reason": "legacy prints PurAdd outside repeat; F011 spec says first purchaser address"
+    },
+    {
+      "block_id": "F011-A-03",
+      "path": "purchasers.entries[0].address",
+      "schema_path": "purchasers.entries[].address",
+      "reason": "legacy prints PurAdd outside repeat; verify assembler uses first purchaser address"
+    }
+  ],
+  "calculation_ids_printed_or_used": [
+    "CALC-001",
+    "CALC-002",
+    "CALC-003",
+    "CALC-004",
+    "CALC-005",
+    "CALC-006",
+    "CALC-007",
+    "CALC-023",
+    "CALC-024"
+  ],
+  "no_derivation_calculation_id": "CALC-018",
+  "prohibited_calculation_ids": [
+    "CALC-008",
+    "CALC-009",
+    "CALC-010",
+    "CALC-011",
+    "CALC-012",
+    "CALC-013",
+    "CALC-014",
+    "CALC-015",
+    "CALC-016",
+    "CALC-017",
+    "CALC-019",
+    "CALC-020",
+    "CALC-021",
+    "CALC-022",
+    "CALC-025"
+  ],
+  "manual_blank_inventory": [
+    {
+      "block_id": "F011-X-01",
+      "slot": "execution_day",
+      "representation": "inline_manual_blank",
+      "blank_style": "open_space",
+      "prohibited_to_populate": true
+    },
+    {
+      "block_id": "F011-X-01",
+      "slot": "execution_month",
+      "representation": "inline_manual_blank",
+      "blank_style": "open_space",
+      "prohibited_to_populate": true
+    },
+    {
+      "block_id": "F011-X-02",
+      "slot": "witness_signature",
+      "representation": "inline_manual_blank",
+      "blank_style": "underscore_run",
+      "length": 23,
+      "prohibited_to_populate": true
+    },
+    {
+      "block_id": "F011-X-02",
+      "slot": "vendor_signature",
+      "representation": "inline_manual_blank",
+      "blank_style": "underscore_run",
+      "length": 22,
+      "prohibited_to_populate": true
+    },
+    {
+      "block_id": "F011-X-02",
+      "slot": "company_signatory_name",
+      "representation": "inline_manual_blank",
+      "blank_style": "underscore_run",
+      "length": 22,
+      "prohibited_to_populate": true
+    },
+    {
+      "block_id": "F011-X-02",
+      "slot": "nric_or_passport_value",
+      "representation": "inline_manual_blank",
+      "blank_style": "open_space",
+      "prohibited_to_populate": true
+    },
+    {
+      "block_id": "F011-A-04",
+      "slot": "cheque_payee",
+      "representation": "inline_manual_blank",
+      "blank_style": "underscore_run",
+      "length": 25,
+      "prohibited_to_populate": true
+    },
+    {
+      "block_id": "F011-A-05",
+      "slot": "purchaser_solicitor_name",
+      "representation": "inline_manual_blank",
+      "blank_style": "underscore_run",
+      "length": 16,
+      "prohibited_to_populate": true
+    },
+    {
+      "block_id": "F011-A-05",
+      "slot": "purchaser_solicitor_address",
+      "representation": "inline_manual_blank",
+      "blank_style": "underscore_run",
+      "length": 46,
+      "prohibited_to_populate": true
+    },
+    {
+      "block_id": "F011-A-06",
+      "slot": "acceptance_day",
+      "representation": "inline_manual_blank",
+      "blank_style": "open_space",
+      "prohibited_to_populate": true
+    },
+    {
+      "block_id": "F011-A-06",
+      "slot": "acceptance_month",
+      "representation": "inline_manual_blank",
+      "blank_style": "open_space",
+      "prohibited_to_populate": true
+    },
+    {
+      "block_id": "F011-A-06",
+      "slot": "acceptance_year",
+      "representation": "inline_manual_blank",
+      "blank_style": "open_space",
+      "prohibited_to_populate": true
+    },
+    {
+      "block_id": "F011-A-07",
+      "slot": "witness_signature",
+      "representation": "inline_manual_blank",
+      "blank_style": "underscore_run",
+      "length": 23,
+      "prohibited_to_populate": true
+    },
+    {
+      "block_id": "F011-A-07",
+      "slot": "purchaser_signature",
+      "representation": "inline_manual_blank",
+      "blank_style": "underscore_run",
+      "length": 22,
+      "prohibited_to_populate": true
+    },
+    {
+      "block_id": "F011-A-07",
+      "slot": "company_signatory_name",
+      "representation": "inline_manual_blank",
+      "blank_style": "underscore_run",
+      "length": 22,
+      "prohibited_to_populate": true
+    },
+    {
+      "block_id": "F011-A-07",
+      "slot": "nric_or_passport_value",
+      "representation": "inline_manual_blank",
+      "blank_style": "open_space",
+      "prohibited_to_populate": true
+    }
+  ],
+  "manual_blank_prohibited_to_autofill": true,
+  "formatting_invariants": {
+    "money_words_then_figures_blocks": [
+      "F011-S-09",
+      "F011-C-01",
+      "F011-C-08",
+      "F011-C-19"
+    ],
+    "option_money_at_c08_has_no_dollar_prefix": true,
+    "option_period_words_then_figures_blocks": [
+      "F011-S-11",
+      "F011-C-11"
+    ],
+    "deposit_percentage_integer_block": "F011-S-11",
+    "agent_rate_two_digit_block": "F011-C-14",
+    "uppercase_blocks": [
+      "F011-S-03",
+      "F011-S-06",
+      "F011-X-02",
+      "F011-A-02",
+      "F011-A-07"
+    ],
+    "source_mixed_case_literal_preserved": "PuRCHASE OF Property AT :",
+    "original_agreement_date_format": "15 June 1990 prose pattern",
+    "placeholder_styling_must_be_stripped": true,
+    "legacy_200_stub_must_not_print": true,
+    "double_name_label_in_signature_preserved": true,
+    "known_substantive_wording_defect_preserved": "investigate or may any requisition",
+    "no_cross_family_wording_import": true
+  },
+  "not_modelled_as_fields": [
+    "developer outstanding balance",
+    "progress payment amounts",
+    "architect certificate dates",
+    "paramount mortgage discharge amounts",
+    "fresh agreement request flag",
+    "GST figure",
+    "GST rate",
+    "property.titles",
+    "vendor identity number at signature",
+    "manual blank values"
+  ],
+  "golden_scenarios_proposed": [
+    "residential-no-top-single",
+    "residential-vacant-single",
+    "residential-tenanted-single",
+    "commercial-agent",
+    "corporate-multiple-parties-full-leakage-trap"
+  ],
+  "golden_scenarios_status": "PROPOSAL; no golden fixtures created or independently verified",
+  "negative_test_categories": [
+    "wrong workflow or co-selection",
+    "invalid or missing occupancy",
+    "missing developer identity or agreement date",
+    "unresolved ELSE IF or !=",
+    "missing conditional fields",
+    "manual blank autofill",
+    "incorrect dynamic numbering",
+    "cross-document leakage",
+    "GST or commission calculation"
+  ],
+  "golden_count_source_note": "Phase 7d plans five; all five builders sum to 27, while plan elsewhere incorrectly says 26."
+}
