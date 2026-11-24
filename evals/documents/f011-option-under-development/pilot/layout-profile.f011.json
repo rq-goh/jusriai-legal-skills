@@ -1,0 +1,73 @@
+{
+  "profile_id": "f011-step28-layout-v1",
+  "status": "DRAFT LAYOUT PROFILE - formatting only, contains no wording",
+  "purpose": "Direct-formatting values the Step 27 assembly does not carry, measured from the original F011 DOCX (read-only reference). Wording never comes from this file.",
+  "reference_docx": "legacy/document-families/f011-option-under-development/docx/f011.docx",
+  "run_font": {"ascii": "Arial", "half_points": 20},
+  "numbering_tab_positions_twips": {
+    "F011-NDEF-EARLY": {"0": 567, "1": 927},
+    "F011-NDEF-GST": {"0": 1444, "1": 1789},
+    "F011-NDEF-LATE": {"0": 360, "1": 1080}
+  },
+  "numbering_tab_source": "Original numbering.xml: abstractNum 5 (numId 8), abstractNum 2 (numId 9), abstractNum 4 (numId 10). Level-0 tab equals the level indent in all three.",
+  "open_space_widths_spaces": {
+    "manual execution day": 10,
+    "manual execution month": 24,
+    "manual acceptance day": 10,
+    "manual acceptance month": 24,
+    "manual acceptance year": 8,
+    "manual identity number": 14
+  },
+  "open_space_source": "Execution and acceptance lines in the original use runs of spaces (X-01: 10 spaces for day, 24 for month). Acceptance year width and identity width are layout choices (the original has an obsolete '200 .' stub, which is not printed).",
+  "header": {
+    "alignment": "right",
+    "page_field_cached_result": "1",
+    "draft_label": {
+      "enabled_by_default": true,
+      "text": "SYNTHETIC DEVELOPMENT DRAFT - NOT AN APPROVED LEGAL INSTRUMENT",
+      "half_points": 14,
+      "color": "808080",
+      "alignment": "right",
+      "reason": "Step 28 instruction: label the result as a synthetic development draft. This is an addition to the source header, visible on every page, and must be removed before any approved output."
+    }
+  },
+  "footer": {
+    "font": "Arial",
+    "half_points": 18,
+    "color": "808080",
+    "source": "footer1.xml run properties"
+  },
+  "paragraph_overrides": [
+    {
+      "match": {"text_prefix": "PROVIDED ALWAYS that"},
+      "set": {"indent_left": 720, "alignment": "justify"},
+      "source": "Original P038 (direct indent left 720)"
+    },
+    {
+      "match": {"text_prefix": "(a)"},
+      "set": {"indent_left": 360, "indent_first_line": 349, "alignment": "justify"},
+      "tab_after_literal": true,
+      "source": "Original P021 (ind left 360, firstLine 349, literal '(a)' followed by a tab)"
+    },
+    {
+      "match": {"text_prefix": "(b)"},
+      "set": {"indent_left": 360, "indent_first_line": 349, "alignment": "justify"},
+      "tab_after_literal": true,
+      "source": "Original P022 (ind left 360, firstLine 349, literal '(b)' followed by a tab)"
+    },
+    {
+      "match": {"text_prefix": "GST on the balance"},
+      "set": {"alignment": "justify"},
+      "source": "Original P023 (numbered GST item, jc both)"
+    }
+  ],
+  "blank_paragraph_after_numbered": {
+    "enabled": true,
+    "reason": "Original places an empty paragraph after nearly every numbered clause and sub-item (for example P027, P029, P041, P043). The assembly does not carry these. Placement is an approximation; exact spacing is unverified without a rendered comparison."
+  },
+  "table_layout": {
+    "layout": "fixed",
+    "source_tbl_width": "auto (w=0)",
+    "reason": "Source tables are auto-width with explicit grids. The renderer writes fixed layout with the assembly grid so Word keeps the column geometry."
+  }
+}
