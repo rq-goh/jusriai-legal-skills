@@ -1,0 +1,487 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jusriai.local/schemas/matter.schema.json",
+  "title": "Canonical Matter",
+  "description": "Machine-readable contract for the canonical conveyancing matter. Derived from knowledge/shared/schemas/matter-schema.md. Structural shape only: document-specific requiredness, cross-field rules and calculation prerequisites live in validation-rules.md and calculation-rules.md.",
+  "x-description-source": "matter-schema.md",
+  "x-schema-version": "1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version"],
+
+  "$defs": {
+    "money": {
+      "type": "number",
+      "x-canonical-type": "money",
+      "description": "Decimal amount. Two decimal places at presentation boundaries per TA-3. Implementations must use a decimal type internally, never binary floating point."
+    },
+    "percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "x-canonical-type": "percent"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "x-canonical-type": "date",
+      "description": "ISO 8601 calendar date. Never a display string."
+    },
+    "text": {
+      "type": "string",
+      "x-canonical-type": "text",
+      "description": "Multi-line permitted; line structure is data."
+    },
+    "billing_period": {
+      "type": "string",
+      "enum": ["monthly", "quarterly", "half_yearly", "annual"],
+      "x-legacy-fields": ["ONE", "TWO", "THREE", "FOUR"]
+    },
+    "id_type": {
+      "type": "string",
+      "enum": ["nric", "fin", "passport", "rcb"]
+    },
+    "party_type": {
+      "type": "string",
+      "enum": ["individual", "company"]
+    },
+    "nationality_status": {
+      "type": "string",
+      "enum": ["singapore", "non_singapore"]
+    },
+    "apportionment_line": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "One apportioned line. Components per CALC-012; amount per CALC-013/014/015.",
+      "properties": {
+        "end_date": { "$ref": "#/$defs/date", "x-role": "derived", "x-rule-refs": ["CALC-010"] },
+        "monthly_amount": { "$ref": "#/$defs/money", "x-role": "derived", "x-rule-refs": ["CALC-011"] },
+        "whole_months": { "type": "integer", "minimum": 0, "x-role": "derived", "x-rule-refs": ["CALC-012"] },
+        "first_partial_numerator": { "type": "integer", "minimum": 0, "x-role": "derived", "x-rule-refs": ["CALC-012"] },
+        "first_partial_denominator": { "type": "integer", "minimum": 1, "x-role": "derived", "x-rule-refs": ["CALC-012"] },
+        "final_partial_numerator": { "type": "integer", "minimum": 0, "x-role": "derived", "x-rule-refs": ["CALC-012"] },
+        "final_partial_denominator": { "type": "integer", "minimum": 1, "x-role": "derived", "x-rule-refs": ["CALC-012"] },
+        "amount": { "$ref": "#/$defs/money", "x-role": "derived" }
+      }
+    }
+  },
+
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Version of this canonical contract. See matter-schema-contract.md §12."
+    },
+
+    "matter": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reference": { "type": "string", "x-role": "input", "x-legacy-fields": ["VenSolRef"], "x-documents": ["F010", "F011", "INFO"] },
+        "workflow": {
+          "type": "string",
+          "enum": ["option_completed", "option_under_development"],
+          "x-role": "input",
+          "x-legacy-fields": ["PropDevType"],
+          "x-rule-refs": ["AMR-018", "AMR-019", "VAL-S01"]
+        }
+      }
+    },
+
+    "property": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "address": { "$ref": "#/$defs/text", "x-role": "input", "x-legacy-fields": ["PropAdd"] },
+        "use_type": { "type": "string", "enum": ["residential", "commercial"], "x-role": "input", "x-legacy-fields": ["PropType"], "x-rule-refs": ["AMR-013"] },
+        "building_type": { "type": "string", "enum": ["landed", "flat"], "x-role": "input", "x-legacy-fields": ["PropFlatType"], "x-rule-refs": ["AMR-020"] },
+        "occupancy": {
+          "type": "string",
+          "enum": ["vacant", "tenanted", "no_top"],
+          "x-role": "input",
+          "x-legacy-fields": ["PropVacancy"],
+          "x-rule-refs": ["AMR-019", "VAL-S10"],
+          "description": "no_top is valid only when matter.workflow = option_under_development. Enforced by VAL-S10, not by this schema."
+        },
+        "tenure": { "type": "string", "x-role": "input", "x-legacy-fields": ["PropTenure"] },
+        "area_sqm": { "type": "number", "exclusiveMinimum": 0, "x-role": "input", "x-legacy-fields": ["PropArea"] },
+        "tax_account_no": { "type": "string", "x-role": "input", "x-legacy-fields": ["PropTaxAcc"] },
+        "annual_value": { "$ref": "#/$defs/money", "x-role": "input", "x-legacy-fields": ["PropTaxAV"] },
+        "tax_rate_percent": { "$ref": "#/$defs/percent", "x-role": "input", "x-legacy-fields": ["PropTaxRate"] },
+        "tax_billing_period": { "$ref": "#/$defs/billing_period", "x-role": "input", "x-legacy-fields": ["PropTaxPeriod"] },
+        "tax_period_start_date": { "$ref": "#/$defs/date", "x-role": "input", "x-legacy-fields": ["PropTaxStartDate"] },
+        "titles": {
+          "type": "array",
+          "x-repeatable": true,
+          "x-role": "input",
+          "x-legacy-fields": ["PropCertType", "PropCertVol", "PropCertFolio", "PropLot", "PropMukim", "PropTS"],
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["certificate_type", "volume", "folio", "lot_no"],
+            "properties": {
+              "certificate_type": { "type": "string", "enum": ["ct", "ssct", "sct"] },
+              "volume": { "type": "string" },
+              "folio": { "type": "string" },
+              "lot_no": { "type": "string" },
+              "mukim": { "type": "string" },
+              "town_subdivision": { "type": "string" }
+            }
+          }
+        },
+        "has_multiple_titles": { "type": "boolean", "x-role": "input", "x-legacy-fields": ["PropCTNoType"] },
+        "title_count": { "type": "integer", "minimum": 0, "x-role": "derived", "x-legacy-fields": ["PropCTNumber"] }
+      }
+    },
+
+    "vendors": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Vendor parties. matter-schema.md writes the collection as vendors[] and its derived siblings as vendors.count etc.; JSON requires the array to be named, hence entries. See matter-schema-contract.md §5.",
+      "properties": {
+        "entries": {
+          "type": "array",
+          "x-repeatable": true,
+          "x-role": "input",
+          "x-canonical-path": "vendors[]",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "party_type"],
+            "properties": {
+              "name": { "type": "string", "x-legacy-fields": ["VenName"] },
+              "address": { "$ref": "#/$defs/text", "x-legacy-fields": ["VenAdd"], "x-rule-refs": ["TA-10"] },
+              "party_type": { "$ref": "#/$defs/party_type", "x-legacy-fields": ["VenType"] },
+              "id_type": { "$ref": "#/$defs/id_type", "x-legacy-fields": ["VenIDType"] },
+              "id_number": { "type": "string", "x-legacy-fields": ["VenID"] },
+              "nationality_status": { "$ref": "#/$defs/nationality_status", "x-legacy-fields": ["VenNatType"] },
+              "nationality": { "type": "string", "x-legacy-fields": ["VenNat"] },
+              "file_reference": { "type": "string", "x-legacy-fields": ["VenRef"] }
+            }
+          }
+        },
+        "count": { "type": "integer", "minimum": 0, "x-role": "derived", "x-legacy-fields": ["VenNumber"], "x-rule-refs": ["CALC-023"] },
+        "is_plural": { "type": "boolean", "x-role": "derived", "x-rule-refs": ["CALC-023"] },
+        "names_joined": { "type": "string", "x-role": "derived", "x-legacy-fields": ["VENNAMECOMP", "VENAMECOMP"], "x-rule-refs": ["CALC-024"] },
+        "addresses_joined": { "type": "string", "x-role": "derived", "x-legacy-fields": ["VENADDCOMP"], "x-documents": ["F010"], "x-rule-refs": ["CALC-025"] }
+      }
+    },
+
+    "purchasers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "entries": {
+          "type": "array",
+          "x-repeatable": true,
+          "x-role": "input",
+          "x-canonical-path": "purchasers[]",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "party_type", "id_type", "id_number"],
+            "properties": {
+              "name": { "type": "string", "x-legacy-fields": ["PurName"] },
+              "address": { "$ref": "#/$defs/text", "x-legacy-fields": ["PurAdd"] },
+              "party_type": { "$ref": "#/$defs/party_type", "x-legacy-fields": ["PurType"] },
+              "id_type": { "$ref": "#/$defs/id_type", "x-legacy-fields": ["PurIDType"] },
+              "id_number": { "type": "string", "x-legacy-fields": ["PurID"] },
+              "nationality_status": { "$ref": "#/$defs/nationality_status", "x-legacy-fields": ["PurNatType"] },
+              "nationality": { "type": "string", "x-legacy-fields": ["PurNat"] },
+              "file_reference": { "type": "string", "x-legacy-fields": ["PurRef"] }
+            }
+          }
+        },
+        "count": { "type": "integer", "minimum": 0, "x-role": "derived", "x-legacy-fields": ["PurNumber"], "x-rule-refs": ["CALC-023"] },
+        "is_plural": { "type": "boolean", "x-role": "derived", "x-rule-refs": ["CALC-023"] },
+        "names_joined": { "type": "string", "x-role": "derived", "x-legacy-fields": ["PURNAMECOMP"], "x-rule-refs": ["CALC-024"] }
+      }
+    },
+
+    "solicitors": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "vendor": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "firm": { "type": "string", "x-role": "input", "x-legacy-fields": ["VenSolFirm"] },
+            "address": { "$ref": "#/$defs/text", "x-role": "input", "x-legacy-fields": ["VenSolAdd"] },
+            "contact_name": { "type": "string", "x-role": "input", "x-legacy-fields": ["VenSolName"] }
+          }
+        },
+        "purchaser": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "firm": { "type": "string", "x-role": "input", "x-legacy-fields": ["PurSolFirm"] },
+            "address": { "$ref": "#/$defs/text", "x-role": "input", "x-legacy-fields": ["PurSolAdd"] },
+            "contact_name": { "type": "string", "x-role": "input", "x-legacy-fields": ["PurSolName"] },
+            "file_reference": { "type": "string", "x-role": "input", "x-legacy-fields": ["PurSolRef"] }
+          }
+        }
+      }
+    },
+
+    "sale": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "price_amount": { "$ref": "#/$defs/money", "x-role": "input", "x-legacy-fields": ["PropPrice"] }
+      }
+    },
+
+    "option": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "date": { "$ref": "#/$defs/date", "x-role": "input", "x-legacy-fields": ["OptionDate"] },
+        "period_input_side": { "type": "string", "enum": ["period", "expiry_date"], "x-role": "input", "x-rule-refs": ["AMR-004", "TA-4"] },
+        "period_days": { "type": "integer", "exclusiveMinimum": 0, "x-role": "input-or-derived", "x-legacy-fields": ["OptionPeriod", "OptionPeriodTemp"], "x-rule-refs": ["CALC-001", "CALC-002"] },
+        "expiry_date": { "$ref": "#/$defs/date", "x-role": "input-or-derived", "x-legacy-fields": ["OptionExpiryDate", "OptionExpiryDateTemp"], "x-rule-refs": ["CALC-001", "CALC-002"] },
+        "exercise_date": { "$ref": "#/$defs/date", "x-role": "input", "x-legacy-fields": ["OptionExerciseDate"] },
+        "fee_amount": { "$ref": "#/$defs/money", "x-role": "input", "x-legacy-fields": ["OptionAmt"] },
+        "nominee_permitted": { "type": "boolean", "x-role": "input", "x-legacy-fields": ["NomineeType"] },
+        "furniture_included": { "type": "boolean", "x-role": "input", "x-legacy-fields": ["FurnitureIncluded"] }
+      }
+    },
+
+    "deposit": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "input_side": { "type": "string", "enum": ["percentage", "amount"], "x-role": "input", "x-rule-refs": ["AMR-006", "TA-4"] },
+        "percentage": { "$ref": "#/$defs/percent", "x-role": "input-or-derived", "x-legacy-fields": ["OptionPercentage", "OptionPercentageTemp"], "x-rule-refs": ["CALC-005", "CALC-007"] },
+        "total_amount": { "$ref": "#/$defs/money", "x-role": "input-or-derived", "x-legacy-fields": ["PROPDEPOSIT"], "x-rule-refs": ["CALC-005", "CALC-007", "TA-7"] },
+        "amount_payable_on_exercise": { "$ref": "#/$defs/money", "x-role": "derived", "x-legacy-fields": ["OptionExerciseAmt", "OptionExerciseAmtTemp"], "x-rule-refs": ["CALC-006"] }
+      }
+    },
+
+    "completion": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "period_input_side": { "type": "string", "enum": ["period", "date"], "x-role": "input", "x-rule-refs": ["AMR-005", "TA-4"] },
+        "period_weeks": { "type": "integer", "exclusiveMinimum": 0, "x-role": "input", "x-legacy-fields": ["CompletionPeriod", "CompletionPeriodTemp"] },
+        "scheduled_date": { "$ref": "#/$defs/date", "x-role": "input-or-derived", "x-legacy-fields": ["CompletionDateScheduled", "CompletionDateScheduledTemp"], "x-rule-refs": ["CALC-003"] },
+        "elapsed_days": { "type": "integer", "minimum": 0, "x-role": "derived", "x-rule-refs": ["CALC-004", "TA-4"] },
+        "vendor_solicitor_bills_amount": { "$ref": "#/$defs/money", "x-role": "input", "x-legacy-fields": ["VenSolBills"], "x-documents": ["F055"] }
+      }
+    },
+
+    "gst": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "applicable": { "type": "boolean", "x-role": "derived", "x-rule-refs": ["CALC-008", "AMR-013"] },
+        "rate_percent": { "$ref": "#/$defs/percent", "x-role": "input", "x-legacy-fields": ["GSTRate"], "x-rule-refs": ["TA-2"], "description": "No default. Required only when applicable, per VAL-S11." },
+        "base_amount": { "$ref": "#/$defs/money", "x-role": "derived", "x-rule-refs": ["CALC-008"] },
+        "amount": { "$ref": "#/$defs/money", "x-role": "derived", "x-legacy-fields": ["GST"], "x-rule-refs": ["CALC-008"] }
+      }
+    },
+
+    "tenancy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tenant_name": { "type": "string", "x-role": "input", "x-legacy-fields": ["TenantName"] },
+        "tenant_address": { "$ref": "#/$defs/text", "x-role": "input", "x-legacy-fields": ["TenantAdd"] },
+        "agreement_date": { "$ref": "#/$defs/date", "x-role": "input", "x-legacy-fields": ["TenantAgreementDate"] },
+        "security_deposit_amount": { "$ref": "#/$defs/money", "x-role": "input", "x-legacy-fields": ["TenantDeposit"] },
+        "rent_amount": { "$ref": "#/$defs/money", "x-role": "input", "x-legacy-fields": ["Rent"], "description": "Charge for one billing period, not necessarily monthly." },
+        "rent_billing_period": { "$ref": "#/$defs/billing_period", "x-role": "input", "x-legacy-fields": ["RentPeriod"] },
+        "rent_period_start_date": { "$ref": "#/$defs/date", "x-role": "input", "x-legacy-fields": ["RentStartDate"] },
+        "monthly_rent_amount": { "$ref": "#/$defs/money", "x-role": "derived", "x-legacy-fields": ["MonthlyRent"], "x-rule-refs": ["CALC-011"] },
+        "rent_period_end_date": { "$ref": "#/$defs/date", "x-role": "derived", "x-legacy-fields": ["RentEndDate"], "x-rule-refs": ["CALC-010"] }
+      }
+    },
+
+    "mcst": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "subject_to_mcst": { "type": "boolean", "x-role": "input", "x-rule-refs": ["AMR-020"], "description": "Explicit answer. Replaces the legacy PropFlatType = Flat inference as the gate." },
+        "registration_no": { "type": "string", "x-role": "input", "x-legacy-fields": ["MCSTNo"] },
+        "address": { "$ref": "#/$defs/text", "x-role": "input", "x-legacy-fields": ["MCSTAdd"] },
+        "maintenance_fee_amount": { "$ref": "#/$defs/money", "x-role": "input", "x-legacy-fields": ["MaintenanceFee"] },
+        "maintenance_billing_period": { "$ref": "#/$defs/billing_period", "x-role": "input", "x-legacy-fields": ["MaintenancePeriod"] },
+        "maintenance_period_start_date": { "$ref": "#/$defs/date", "x-role": "input", "x-legacy-fields": ["MaintenanceStartDate"] },
+        "monthly_maintenance_amount": { "$ref": "#/$defs/money", "x-role": "derived", "x-legacy-fields": ["MonthlyMaintenance"], "x-rule-refs": ["CALC-011"] },
+        "maintenance_period_end_date": { "$ref": "#/$defs/date", "x-role": "derived", "x-legacy-fields": ["MaintenanceEndDate"], "x-rule-refs": ["CALC-010"] }
+      }
+    },
+
+    "redemption": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "types": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "enum": ["cpf", "loan"] },
+          "x-canonical-type": "enum_set",
+          "x-role": "input",
+          "x-legacy-fields": ["RdemptionType"],
+          "x-rule-refs": ["AMR-014", "VAL-D05"],
+          "description": "Multi-select. cpf and loan may both be present; they are not alternatives."
+        }
+      }
+    },
+
+    "cpf_refunds": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "entries": {
+          "type": "array",
+          "x-repeatable": true,
+          "x-role": "input",
+          "x-canonical-path": "cpf_refunds[]",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["vendor_ref", "applies", "amount"],
+            "properties": {
+              "vendor_ref": { "type": "string", "description": "Reference to a vendors.entries item." },
+              "applies": { "type": "boolean", "x-legacy-fields": ["CPFVenType"] },
+              "amount": { "$ref": "#/$defs/money", "x-legacy-fields": ["CPFIndividualRefund"], "x-rule-refs": ["AMR-015"], "description": "Externally supplied. Never calculated." }
+            }
+          }
+        },
+        "total_amount": { "$ref": "#/$defs/money", "x-role": "derived", "x-legacy-fields": ["CPFRefund"], "x-rule-refs": ["CALC-016"] },
+        "discharge": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "charge_no": { "type": "string", "x-role": "input", "x-legacy-fields": ["CPFDischCertNo"] },
+            "cpf_file_reference": { "type": "string", "x-role": "input", "x-legacy-fields": ["CPFVenRef"] },
+            "solicitor_firm": { "type": "string", "x-role": "input", "x-legacy-fields": ["CPFVenFirm"] },
+            "solicitor_address": { "$ref": "#/$defs/text", "x-role": "input", "x-legacy-fields": ["CPFVenFirmAdd"] },
+            "solicitor_name": { "type": "string", "x-role": "input", "x-legacy-fields": ["CPFVenSolName"] },
+            "solicitor_reference": { "type": "string", "x-role": "input", "x-legacy-fields": ["CPFVenSolRef"] }
+          }
+        }
+      }
+    },
+
+    "loan_redemptions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "entries": {
+          "type": "array",
+          "x-repeatable": true,
+          "x-role": "input",
+          "x-canonical-path": "loan_redemptions[]",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["facility_type", "amount", "mortgagee_name"],
+            "properties": {
+              "facility_type": { "type": "string", "enum": ["housing_loan", "overdraft"], "x-legacy-fields": ["RedemptionType"] },
+              "amount": { "$ref": "#/$defs/money", "x-legacy-fields": ["RedemptionHousingLoanAmt", "RedemptionOverdraftAmt"], "x-rule-refs": ["AMR-015"], "description": "Externally supplied. Never calculated." },
+              "mortgage_instrument_no": { "type": "string", "x-legacy-fields": ["RedemptionCertNo"] },
+              "mortgagee_name": { "type": "string", "x-legacy-fields": ["BankVenName"], "x-rule-refs": ["TA-13"] },
+              "mortgagee_address": { "$ref": "#/$defs/text", "x-legacy-fields": ["BankVenAdd"] },
+              "mortgagee_rcb_no": { "type": "string", "x-legacy-fields": ["BankVenID"] },
+              "mortgagee_file_reference": { "type": "string", "x-legacy-fields": ["BankVenRef"] },
+              "solicitor_firm": { "type": "string", "x-legacy-fields": ["BankVenFirm"] },
+              "solicitor_address": { "$ref": "#/$defs/text", "x-legacy-fields": ["BankVenFirmAdd"] },
+              "solicitor_name": { "type": "string", "x-legacy-fields": ["BankVenSolName"] },
+              "solicitor_reference": { "type": "string", "x-legacy-fields": ["BankVenSolRef"] },
+              "has_third_party_borrower": { "type": "boolean", "x-legacy-fields": ["BankVenBorrowerType"] },
+              "borrowers": {
+                "type": "array",
+                "x-repeatable": true,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["name"],
+                  "properties": {
+                    "name": { "type": "string", "x-legacy-fields": ["BankVenBorrower"] },
+                    "address": { "$ref": "#/$defs/text", "x-legacy-fields": ["BankVenBorrowerAdd"] },
+                    "id_type": { "$ref": "#/$defs/id_type", "x-legacy-fields": ["BankVenBorrowerIDType"] },
+                    "id_number": { "type": "string", "x-legacy-fields": ["BankVenBorrowerID"] }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "total_amount": { "$ref": "#/$defs/money", "x-role": "derived", "x-legacy-fields": ["REDEMPTIONTOTALAMT"], "x-rule-refs": ["CALC-017"] }
+      }
+    },
+
+    "agent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "x-role": "input", "x-legacy-fields": ["AgentName"], "x-rule-refs": ["AMR-016"] },
+        "commission_rate_percent": { "$ref": "#/$defs/percent", "x-role": "input", "x-legacy-fields": ["AgentCommissionRate"], "x-documents": ["F010", "F011"], "x-rule-refs": ["TA-8"] },
+        "commission_amount": { "$ref": "#/$defs/money", "x-role": "input", "x-legacy-fields": ["AgentCommission"], "x-documents": ["F055"], "x-rule-refs": ["TA-8", "CALC-018"], "description": "Independent input. Never derived from commission_rate_percent." }
+      }
+    },
+
+    "stakeholder_monies": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "held_by_vendor_solicitors": { "type": "boolean", "x-role": "input", "x-legacy-fields": ["OptionStakeholdingType"], "x-rule-refs": ["AMR-008"] },
+        "release_amount": { "$ref": "#/$defs/money", "x-role": "derived", "x-rule-refs": ["CALC-020", "VAL-D07"], "description": "Own field. Never writes to deposit.total_amount." }
+      }
+    },
+
+    "apportionments": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start_date": { "$ref": "#/$defs/date", "x-role": "derived", "x-rule-refs": ["CALC-009", "AMR-009"], "description": "completion.scheduled_date + 1 day. One shared value for every line in both accounts." },
+        "property_tax": { "$ref": "#/$defs/apportionment_line" },
+        "rent": { "$ref": "#/$defs/apportionment_line" },
+        "maintenance": { "$ref": "#/$defs/apportionment_line" }
+      }
+    },
+
+    "completion_account": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "purchaser": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "price_less_credits": { "$ref": "#/$defs/money", "x-role": "derived", "x-legacy-fields": ["SALESLESSRENTETC"], "x-rule-refs": ["CALC-022"] },
+            "balance_payable": { "$ref": "#/$defs/money", "x-role": "derived", "x-legacy-fields": ["PurCompletionTotal"], "x-rule-refs": ["CALC-022"] }
+          }
+        },
+        "vendor": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "proceeds_before_apportionments": { "$ref": "#/$defs/money", "x-role": "derived", "x-legacy-fields": ["CalculateCompTemp1"], "x-rule-refs": ["CALC-019"] },
+            "net_proceeds": { "$ref": "#/$defs/money", "x-role": "derived", "x-legacy-fields": ["CompletionTotal"], "x-rule-refs": ["CALC-021"] }
+          }
+        }
+      }
+    },
+
+    "document_specific": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Per-document extension objects. Only F011 defines document-specific fields; F010, F050, F055 and F060 define none, so no key exists for them. additionalProperties is false to prevent this becoming a dumping ground.",
+      "properties": {
+        "f011": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "developer_name": { "type": "string", "x-role": "input", "x-legacy-fields": ["DevName"], "x-rule-refs": ["VAL-D01"] },
+            "developer_agreement_date": { "$ref": "#/$defs/date", "x-role": "input", "x-legacy-fields": ["DevSaleAgreementDate"], "x-rule-refs": ["VAL-D01"] },
+            "property_tax_stakeholding_amount": { "$ref": "#/$defs/money", "x-role": "input", "x-legacy-fields": ["PropTaxDeduction"] }
+          }
+        }
+      }
+    }
+  }
+}

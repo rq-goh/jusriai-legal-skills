@@ -1,0 +1,522 @@
+{
+  "manifest_version": "1.0.0",
+  "document_id": "F010",
+  "document_key": "option-to-purchase",
+  "title": "F010 Option To Purchase",
+  "source_spec": "knowledge/documents/f010-option-to-purchase/document-spec.md",
+  "source_docx": "legacy/document-families/f010-option-to-purchase/docx/f010.docx",
+  "source_cmp": "legacy/document-families/f010-option-to-purchase/cmp/f010.cmp",
+  "excluded_source_family": "f010v2",
+  "mutually_exclusive_document": "F011",
+  "production_builder_strategy": "per-document builder; this manifest is audit/test data, not executable legal wording",
+  "source_body_paragraph_count": 165,
+  "source_table_count": 7,
+  "included_source_table_count": 3,
+  "excluded_scaffolding_table_count": 4,
+  "page_setup": {
+    "page_width": 11907,
+    "page_height": 16840,
+    "margin_top": 1440,
+    "margin_bottom": 1440,
+    "margin_left": 1440,
+    "margin_right": 1440,
+    "header_distance": 720,
+    "footer_distance": 720,
+    "header_present": false,
+    "footer_present": true
+  },
+  "header": {
+    "present": false
+  },
+  "footer": {
+    "text": "F010 Option To Purchase",
+    "style": "Footer"
+  },
+  "style_contract": {
+    "base_styles": "legacy-f010-v1",
+    "required_styles": [
+      "Title",
+      "BodyText",
+      "BodyText2",
+      "BodyTextIndent3",
+      "ListNumber",
+      "ListBullet2",
+      "Heading2",
+      "Footer"
+    ]
+  },
+  "numbering": {
+    "main_terms": {
+      "definition_id": "F010-NDEF-MAIN",
+      "instance_id": "F010-NUM-MAIN",
+      "legacy_num_id": 30,
+      "legacy_abstract_num_id": 12,
+      "levels": [
+        {
+          "level": 0,
+          "start": 1,
+          "format": "decimal",
+          "text": "%1.",
+          "alignment": "left",
+          "number_tab_position": 709,
+          "indent_left": 709,
+          "indent_hanging": 567
+        },
+        {
+          "level": 1,
+          "start": 1,
+          "format": "decimal",
+          "text": "%1.%2.",
+          "alignment": "left",
+          "number_tab_position": 927,
+          "indent_left": 792,
+          "indent_hanging": 225
+        }
+      ],
+      "usage": {
+        "level_0": "F010-C-01 through F010-C-23 after conditional omission",
+        "level_1": "six F010-C-06 requisition sub-items"
+      }
+    },
+    "gst_schedule_c": {
+      "definition_id": "F010-NDEF-GST",
+      "instance_id": "F010-NUM-GST",
+      "legacy_num_id": 32,
+      "legacy_abstract_num_id": 8,
+      "levels": [
+        {
+          "level": 0,
+          "start": 3,
+          "format": "lowerLetter",
+          "text": "(%1)",
+          "alignment": "left",
+          "number_tab_position": 1444,
+          "indent_left": 1444,
+          "indent_hanging": 735
+        },
+        {
+          "level": 1,
+          "start": 1,
+          "format": "lowerLetter",
+          "text": "%2.",
+          "alignment": "left",
+          "number_tab_position": 1789,
+          "indent_left": 1789,
+          "indent_hanging": 360
+        }
+      ],
+      "usage": "only the third GST schedule item; starts at 3 and renders (c)"
+    },
+    "hardcoded_clause_numbers_prohibited": true
+  },
+  "source_tables": {
+    "F010-S-04": {
+      "role": "purchaser recital table repeated per purchaser",
+      "grid": [
+        6723
+      ],
+      "rows": 1,
+      "columns": 1
+    },
+    "F010-X-02": {
+      "role": "vendor signature table repeated per vendor",
+      "grid": [
+        4354,
+        4673
+      ],
+      "rows": 3,
+      "columns": 2
+    },
+    "F010-A-07": {
+      "role": "purchaser signature table repeated per purchaser",
+      "grid": [
+        4361,
+        4252
+      ],
+      "rows": 3,
+      "columns": 2
+    }
+  },
+  "top_level_logical_order": [
+    "F010-S-01",
+    "F010-S-02",
+    "F010-S-03",
+    "F010-S-04",
+    "F010-S-05",
+    "F010-S-06",
+    "F010-S-07",
+    "F010-S-10",
+    "F010-S-12",
+    "F010-S-14",
+    "F010-S-16",
+    "F010-C-01",
+    "F010-C-02",
+    "F010-C-03",
+    "F010-C-04",
+    "F010-C-05",
+    "F010-C-06",
+    "F010-C-07",
+    "F010-C-08",
+    "F010-C-09",
+    "F010-C-10",
+    "F010-C-11",
+    "F010-C-12",
+    "F010-C-13",
+    "F010-C-14",
+    "F010-C-15",
+    "F010-C-16",
+    "F010-C-17",
+    "F010-C-18",
+    "F010-C-19",
+    "F010-C-20",
+    "F010-C-21",
+    "F010-C-22",
+    "F010-C-23",
+    "F010-X-01",
+    "F010-X-02",
+    "F010-Z-ACCEPTANCE-LEAD",
+    "F010-A-01",
+    "F010-A-02",
+    "F010-A-03",
+    "F010-A-04",
+    "F010-A-05",
+    "F010-A-06",
+    "F010-A-07"
+  ],
+  "excluded_or_noop_blocks": [
+    {
+      "id": "F010-S-08",
+      "reason": "legacy developer test scaffolding; approved exclusion D-1"
+    },
+    {
+      "id": "F010-S-09",
+      "reason": "i-hd INSERT target body is empty; no-op"
+    },
+    {
+      "id": "F010-S-11",
+      "reason": "ASK interview markers emit no text"
+    },
+    {
+      "id": "F010-S-13",
+      "reason": "legacy calculation trigger markers emit no text"
+    },
+    {
+      "id": "F010-S-15",
+      "reason": "legacy cleanup computation markers have no variable-list counterpart"
+    },
+    {
+      "id": "F010-T-01",
+      "reason": "unfinished trailing scaffolding; approved exclusion D-9"
+    },
+    {
+      "id": "F010-T-02",
+      "reason": "unfinished trailing scaffolding and impossible misspelled gate; approved exclusion D-9"
+    },
+    {
+      "id": "F010-T-03",
+      "reason": "unfinished trailing scaffolding; approved exclusion D-9"
+    }
+  ],
+  "accepted_control_flow_fix": {
+    "block_id": "F010-C-01",
+    "rule": "AMR-023",
+    "sale_price_sentence": "always exactly once",
+    "commercial_gst_schedule": "condition COND-F010-001 only",
+    "legacy_duplicate_sale_price_sentence": "dropped"
+  },
+  "repeat_inventory": [
+    {
+      "block_id": "F010-S-04",
+      "collection_source": "purchasers.entries",
+      "purpose": "one purchaser recital table per purchaser",
+      "repeat_item_paths": [
+        "purchasers.entries[].name",
+        "purchasers.entries[].id_type",
+        "purchasers.entries[].id_number"
+      ]
+    },
+    {
+      "block_id": "F010-X-02",
+      "collection_source": "vendors.entries",
+      "purpose": "one vendor signature block per vendor",
+      "repeat_item_condition": "INL-F010-015"
+    },
+    {
+      "block_id": "F010-A-07",
+      "collection_source": "purchasers.entries",
+      "purpose": "one purchaser signature block per purchaser",
+      "repeat_item_condition": "INL-F010-016"
+    }
+  ],
+  "derived_join_blocks": [
+    {
+      "block_id": "F010-S-03",
+      "path": "purchasers.names_joined",
+      "calc_id": "CALC-024"
+    },
+    {
+      "block_id": "F010-S-12",
+      "paths": [
+        "vendors.names_joined",
+        "vendors.addresses_joined"
+      ],
+      "calc_ids": [
+        "CALC-024",
+        "CALC-025"
+      ]
+    }
+  ],
+  "concrete_index_paths": [
+    {
+      "block_id": "F010-S-05",
+      "path": "purchasers.entries[0].address",
+      "schema_path": "purchasers.entries[].address",
+      "reason": "legacy prints PurAdd outside repeat; accepted spec defines this as first purchaser address"
+    }
+  ],
+  "condition_inventory": {
+    "conditions": [
+      "COND-F010-001",
+      "COND-F010-002",
+      "COND-F010-003",
+      "COND-F010-004",
+      "INL-F010-001",
+      "INL-F010-002",
+      "INL-F010-003",
+      "INL-F010-004",
+      "INL-F010-005",
+      "INL-F010-006",
+      "INL-F010-007",
+      "INL-F010-008",
+      "INL-F010-009",
+      "INL-F010-010",
+      "INL-F010-011",
+      "INL-F010-012",
+      "INL-F010-013",
+      "INL-F010-014",
+      "INL-F010-015",
+      "INL-F010-016"
+    ],
+    "condition_count": 20,
+    "branch_chains": [
+      "CHAIN-F010-C-12",
+      "CHAIN-F010-C-04"
+    ],
+    "branch_chain_count": 2
+  },
+  "conditional_numbered_clauses": [
+    {
+      "block_id": "F010-C-08",
+      "condition_id": "COND-F010-002"
+    },
+    {
+      "block_id": "F010-C-09",
+      "condition_id": "COND-F010-003"
+    },
+    {
+      "block_id": "F010-C-16",
+      "condition_id": "COND-F010-004"
+    }
+  ],
+  "inline_or_nested_conditions": [
+    "INL-F010-001",
+    "INL-F010-002",
+    "INL-F010-003",
+    "INL-F010-004",
+    "INL-F010-005",
+    "INL-F010-006",
+    "INL-F010-007",
+    "INL-F010-008",
+    "INL-F010-009",
+    "INL-F010-010",
+    "INL-F010-011",
+    "INL-F010-012",
+    "INL-F010-013",
+    "INL-F010-014",
+    "INL-F010-015",
+    "INL-F010-016"
+  ],
+  "branch_chain_usage": {
+    "CHAIN-F010-C-04": "inline fixed-date versus N-weeks completion wording",
+    "CHAIN-F010-C-12": "exactly one numbered vacant or tenanted clause"
+  },
+  "calculation_ids_printed_or_used": [
+    "CALC-001",
+    "CALC-002",
+    "CALC-003",
+    "CALC-004",
+    "CALC-005",
+    "CALC-006",
+    "CALC-007",
+    "CALC-023",
+    "CALC-024",
+    "CALC-025"
+  ],
+  "no_derivation_calculation_id": "CALC-018",
+  "prohibited_completion_account_calculation_ids": [
+    "CALC-008",
+    "CALC-009",
+    "CALC-010",
+    "CALC-011",
+    "CALC-012",
+    "CALC-013",
+    "CALC-014",
+    "CALC-015",
+    "CALC-016",
+    "CALC-017",
+    "CALC-019",
+    "CALC-020",
+    "CALC-021",
+    "CALC-022"
+  ],
+  "manual_blank_inventory": [
+    {
+      "block_id": "F010-X-01",
+      "slot": "execution_day",
+      "representation": "inline_manual_blank",
+      "blank_style": "open_space",
+      "authored_space_count": 15
+    },
+    {
+      "block_id": "F010-X-01",
+      "slot": "execution_month",
+      "representation": "inline_manual_blank",
+      "blank_style": "open_space",
+      "authored_space_count": 17
+    },
+    {
+      "block_id": "F010-X-02",
+      "slot": "witness_signature",
+      "representation": "inline_manual_blank",
+      "blank_style": "underscore_run",
+      "length": 23
+    },
+    {
+      "block_id": "F010-X-02",
+      "slot": "vendor_signature",
+      "representation": "inline_manual_blank",
+      "blank_style": "underscore_run",
+      "length": 22
+    },
+    {
+      "block_id": "F010-X-02",
+      "slot": "individual_or_company_signatory_name",
+      "representation": "inline_manual_blank",
+      "blank_style": "underscore_run",
+      "length": 22
+    },
+    {
+      "block_id": "F010-X-02",
+      "slot": "nric_or_passport_value",
+      "representation": "inline_manual_blank",
+      "blank_style": "open_space"
+    },
+    {
+      "block_id": "F010-A-04",
+      "slot": "cheque_payee",
+      "representation": "inline_manual_blank",
+      "blank_style": "underscore_run",
+      "length": 25
+    },
+    {
+      "block_id": "F010-A-05",
+      "slot": "purchaser_solicitor_name",
+      "representation": "inline_manual_blank",
+      "blank_style": "underscore_run",
+      "length": 13
+    },
+    {
+      "block_id": "F010-A-05",
+      "slot": "purchaser_solicitor_address",
+      "representation": "inline_manual_blank",
+      "blank_style": "underscore_run",
+      "length": 46
+    },
+    {
+      "block_id": "F010-A-06",
+      "slot": "acceptance_day",
+      "representation": "inline_manual_blank",
+      "blank_style": "open_space"
+    },
+    {
+      "block_id": "F010-A-06",
+      "slot": "acceptance_month",
+      "representation": "inline_manual_blank",
+      "blank_style": "open_space"
+    },
+    {
+      "block_id": "F010-A-06",
+      "slot": "acceptance_year",
+      "representation": "inline_manual_blank",
+      "blank_style": "open_space",
+      "legacy_literal_200_removed": true
+    },
+    {
+      "block_id": "F010-A-07",
+      "slot": "witness_signature",
+      "representation": "inline_manual_blank",
+      "blank_style": "underscore_run",
+      "length": 23
+    },
+    {
+      "block_id": "F010-A-07",
+      "slot": "purchaser_signature",
+      "representation": "inline_manual_blank",
+      "blank_style": "underscore_run",
+      "length": 22
+    },
+    {
+      "block_id": "F010-A-07",
+      "slot": "individual_or_company_signatory_name",
+      "representation": "inline_manual_blank",
+      "blank_style": "underscore_run",
+      "length": 22
+    },
+    {
+      "block_id": "F010-A-07",
+      "slot": "nric_or_passport_value",
+      "representation": "inline_manual_blank",
+      "blank_style": "open_space"
+    }
+  ],
+  "manual_blank_prohibited_to_autofill": true,
+  "acceptance_lead_spacer": {
+    "id": "F010-Z-ACCEPTANCE-LEAD",
+    "count": 6,
+    "source": "six blank body paragraphs between vendor repeat and ACCEPTANCE COPY heading"
+  },
+  "formatting_invariants": {
+    "money_words_then_figures_blocks": [
+      "F010-S-12",
+      "F010-C-01",
+      "F010-C-10"
+    ],
+    "option_period_words_then_figures_blocks": [
+      "F010-S-14",
+      "F010-C-13"
+    ],
+    "deposit_percentage_integer_blocks": [
+      "F010-S-14",
+      "F010-C-10"
+    ],
+    "agent_rate_two_digit_block": "F010-C-16",
+    "uppercase_blocks": [
+      "F010-S-04",
+      "F010-S-07",
+      "F010-S-10",
+      "F010-X-02",
+      "F010-A-02",
+      "F010-A-07"
+    ],
+    "mixed_case_literal_preserved": "PuRCHASE OF Property AT :",
+    "placeholder_styling_must_be_stripped": true
+  },
+  "golden_scenarios": [
+    "baseline-residential-vacant-single",
+    "commercial-furniture",
+    "flat-mcst-multiple-parties-stakeholding",
+    "landed-residential-agent",
+    "tenanted-fixed-completion",
+    "corporate-multiple-parties-full-leakage-trap"
+  ]
+}
