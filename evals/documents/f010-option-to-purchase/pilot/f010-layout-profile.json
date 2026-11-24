@@ -1,0 +1,247 @@
+{
+  "_purpose": "Layout profile for the F010 DOCX renderer. Restores the original template's paragraph layout that the renderer contract does not carry (alignment, indents, blank-line spacing, bold/underline emphasis, page break, acceptance rule, clause-14 numbering). It changes formatting only. Wording, values, conditions and numbering sources are not changed.",
+  "_derivation": "Derived by reading legacy/document-families/f010-option-to-purchase/docx/f010.docx paragraph by paragraph (pPr, run bold/underline, blank paragraphs) for the baseline path. Keys are contract block IDs; 'ID#n' is the n-th (0-based) paragraph carrying that block ID in document order.",
+  "default_alignment": "justify",
+  "no_default_alignment_styles": [
+    "Title",
+    "Heading2"
+  ],
+  "bold_phrases": [
+    "IN CONSIDERATION",
+    "PROVIDED ALWAYS",
+    "Provided Always That",
+    "PROVIDED THAT",
+    "OR UNLESS",
+    "HEREBY ACCEPT",
+    "PuRCHASE OF Property AT :",
+    "inclusive of the furniture and fixtures as set out in the Inventory annexed hereto"
+  ],
+  "bold_underline_phrases": [
+    "TERMS OF SALE"
+  ],
+  "bold_regex": [
+    "\\$ [0-9][0-9,]*\\.[0-9]{2}"
+  ],
+  "acceptance_lead_pattern": [
+    "blank",
+    "blank",
+    "rule",
+    "rule",
+    "blank",
+    "pagebreak"
+  ],
+  "paragraphs": {
+    "F010-S-02": {
+      "style": "Normal",
+      "bold": true,
+      "blank_after": 2
+    },
+    "F010-S-03": {
+      "style": "Normal",
+      "bold": true,
+      "blank_after": 1
+    },
+    "F010-S-04": {
+      "bold": true
+    },
+    "F010-S-05": {
+      "bold": true
+    },
+    "F010-S-06": {
+      "bold": true,
+      "blank_after": 1
+    },
+    "F010-S-07": {
+      "bold": true,
+      "blank_after": 1
+    },
+    "F010-S-10": {
+      "bold": true,
+      "blank_after": 1
+    },
+    "F010-S-12": {
+      "blank_after": 1
+    },
+    "F010-S-14": {
+      "style": "BodyText",
+      "line": 240,
+      "blank_after": 0
+    },
+    "F010-S-16": {
+      "style": "Normal",
+      "bold": true,
+      "underline": true,
+      "alignment": "justify",
+      "blank_after": 0
+    },
+    "F010-C-01": {
+      "blank_after": 1
+    },
+    "F010-C-02": {
+      "blank_after": 1
+    },
+    "F010-C-03": {
+      "blank_after": 1
+    },
+    "F010-C-04": {
+      "blank_after": 1
+    },
+    "F010-C-05": {
+      "blank_after": 1
+    },
+    "F010-C-06#0": {
+      "blank_after": 1
+    },
+    "F010-C-06#1": {
+      "style": "Normal",
+      "indent_left": 567,
+      "blank_after": 1
+    },
+    "F010-C-06#2": {
+      "indent_left": 1440,
+      "indent_hanging": 540,
+      "blank_after": 1
+    },
+    "F010-C-06#3": {
+      "indent_left": 1440,
+      "indent_hanging": 540,
+      "blank_after": 1
+    },
+    "F010-C-06#4": {
+      "indent_left": 1440,
+      "indent_hanging": 540,
+      "blank_after": 1
+    },
+    "F010-C-06#5": {
+      "indent_left": 1440,
+      "indent_hanging": 540,
+      "blank_after": 1
+    },
+    "F010-C-06#6": {
+      "indent_left": 1440,
+      "indent_hanging": 540,
+      "blank_after": 1
+    },
+    "F010-C-06#7": {
+      "indent_left": 1440,
+      "indent_hanging": 540,
+      "blank_after": 1
+    },
+    "F010-C-07": {
+      "blank_after": 1
+    },
+    "F010-C-10": {
+      "blank_after": 1
+    },
+    "F010-C-11": {
+      "blank_after": 1
+    },
+    "F010-C-12": {
+      "blank_after": 1
+    },
+    "F010-C-13": {
+      "blank_after": 1
+    },
+    "F010-C-14": {
+      "blank_after": 1
+    },
+    "F010-C-15": {
+      "blank_after": 1
+    },
+    "F010-C-17#0": {
+      "blank_after": 1
+    },
+    "F010-C-17#1": {
+      "style": "ListBullet2",
+      "numbering": {
+        "instance": "F010-NUM-MAIN",
+        "level": 1
+      },
+      "indent_left": 1440,
+      "indent_hanging": 540,
+      "blank_after": 1
+    },
+    "F010-C-17#2": {
+      "style": "ListBullet2",
+      "numbering": {
+        "instance": "F010-NUM-MAIN",
+        "level": 1
+      },
+      "indent_left": 1440,
+      "indent_hanging": 540,
+      "blank_after": 1
+    },
+    "F010-C-17#3": {
+      "style": "ListBullet2",
+      "numbering": {
+        "instance": "F010-NUM-MAIN",
+        "level": 1
+      },
+      "indent_left": 1440,
+      "indent_hanging": 540,
+      "blank_after": 1
+    },
+    "F010-C-17#4": {
+      "style": "ListBullet2",
+      "numbering": {
+        "instance": "F010-NUM-MAIN",
+        "level": 1
+      },
+      "indent_left": 1440,
+      "indent_hanging": 540,
+      "blank_after": 0
+    },
+    "F010-C-18": {
+      "blank_after": 1
+    },
+    "F010-C-19": {
+      "blank_after": 1
+    },
+    "F010-C-20": {
+      "blank_after": 1
+    },
+    "F010-C-21": {
+      "blank_after": 1
+    },
+    "F010-C-22": {
+      "blank_after": 1
+    },
+    "F010-C-23": {
+      "blank_after": 2
+    },
+    "F010-X-01": {
+      "blank_after": 1
+    },
+    "F010-A-01": {
+      "blank_after": 2
+    },
+    "F010-A-02": {
+      "bold": true,
+      "blank_after": 1
+    },
+    "F010-A-03": {
+      "line": 360,
+      "blank_after": 1
+    },
+    "F010-A-04": {
+      "line": 360,
+      "blank_after": 1
+    },
+    "F010-A-05": {
+      "line": 360,
+      "blank_after": 1
+    },
+    "F010-A-06": {
+      "blank_after": 1
+    }
+  },
+  "tables": {
+    "F010-X-02": {
+      "min_row_height": 225
+    },
+    "F010-A-07": {
+      "min_row_height": 225
+    }
+  },
+  "_tables_note": "Signature tables: template rows carry trHeight 225 (minimum, twips). Not carried by the renderer contract."
+}
