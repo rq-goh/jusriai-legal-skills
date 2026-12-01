@@ -102,3 +102,48 @@ Step 29 drafts (unchanged, verified): NO-TOP `38f8d08435c71c544c2bb767aa3f1195d4
 - Step 29 ZIP download was blocked by Google Drive; no attempt to bypass that restriction. Individual builder copies still require verification before execution.
 - No legal approval or shared-schema extension approval is claimed. Detailed Word numbering and PAGE verification remain unconfirmed.
 - The v3 archive remains a historical snapshot from before the central merge. This live checkpoint supersedes its sync status only.
+
+## GitHub reconciliation and verified push - 1 December 2026
+
+### Repository and branch
+
+- Repository: https://github.com/rq-goh/jusriai-legal-skills
+- Working copy: C:\Projects\jusriai-legal-skills-github
+- Feature branch: `feature/restore-latest-step30`
+- Remote tracking branch: `origin/feature/restore-latest-step30`
+- The original `main` branch and `backup/pre-step30-reconciliation` remain preserved.
+- The feature branch has not been merged into `main`.
+
+### Commit and push
+
+- Commit message: `Reconcile F011 Step 30 implementation, tests and evidence`
+- Commit hash: `a53e3dc7c0460d5275a920f3089f6cb207f46b7b`
+- Author: Hazel <hazelzelzelel@gmail.com>
+- Commit statistics: 90 files changed, 26,885 insertions, 11 deletions.
+- Push to GitHub completed successfully on 1 December 2026.
+- `git ls-remote` confirmed that the remote feature branch points to the same commit hash as the local branch.
+- `git branch -vv` confirmed correct remote tracking.
+
+### Committed contents
+
+- Five reconciled F011 source, checkpoint and test files.
+- 87 transferred Step 29 and Step 30 evidence files.
+- Restored original F011 DOCX template.
+- Updated F011 Step 30 checkpoint and supporting project evidence.
+
+### Remaining local working-tree entries after push
+
+The following entries were reported by `git status --short` after the successful push:
+
+- `pilot/check_f011_pagination.py` — line-ending-only difference previously checked against HEAD.
+- `pilot/render_f011_docx.py` — line-ending-only difference previously checked against HEAD.
+- `pilot/run_f011_step30.py` — line-ending-only difference previously checked against HEAD.
+- `F011-STEP30-CHECKPOINT.md.pre-correction.bak` — local safety backup, not committed or pushed.
+
+These entries were intentionally excluded from the commit.
+
+### Current status
+
+The F011 Step 30 reconciliation commit is successfully pushed and remotely verified.
+
+The feature branch remains separate from `main`. No merge or legal approval is implied by this technical milestone.
