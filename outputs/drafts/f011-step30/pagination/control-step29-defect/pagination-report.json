@@ -1,0 +1,58 @@
+{
+  "check": "F011 rendered signature-table pagination (LibreOffice + PyMuPDF)",
+  "status_note": "SYNTHETIC DEVELOPMENT DRAFT - NOT AN APPROVED LEGAL INSTRUMENT",
+  "soffice": "C:\\Program Files\\LibreOffice\\program\\soffice.exe",
+  "pymupdf": true,
+  "documents": [
+    {
+      "docx": "outputs/drafts/f011-step29/F011-LANDED-MULTIPARTY-DRAFT.docx",
+      "status": "FAIL",
+      "pages": 5,
+      "signature_tables": [
+        {
+          "table_index": 1,
+          "signature_label_page": 4,
+          "nric_label_page": 4,
+          "kept_on_one_page": true
+        },
+        {
+          "table_index": 2,
+          "signature_label_page": 5,
+          "nric_label_page": 5,
+          "kept_on_one_page": true
+        },
+        {
+          "table_index": 3,
+          "signature_label_page": 5,
+          "nric_label_page": 5,
+          "kept_on_one_page": true
+        },
+        {
+          "table_index": 4,
+          "signature_label_page": 5,
+          "nric_label_page": 5,
+          "kept_on_one_page": true
+        }
+      ],
+      "signature_label_count": 4,
+      "nric_label_count": 4,
+      "pdf": "C:/Projects/jusriai-legal-skills/outputs/drafts/f011-step30/pagination/control-step29-defect/pdf/F011-LANDED-MULTIPARTY-DRAFT.pdf",
+      "png": [
+        "outputs/drafts/f011-step30/pagination/control-step29-defect/png/F011-LANDED-MULTIPARTY-DRAFT-page1.png",
+        "outputs/drafts/f011-step30/pagination/control-step29-defect/png/F011-LANDED-MULTIPARTY-DRAFT-page2.png",
+        "outputs/drafts/f011-step30/pagination/control-step29-defect/png/F011-LANDED-MULTIPARTY-DRAFT-page3.png",
+        "outputs/drafts/f011-step30/pagination/control-step29-defect/png/F011-LANDED-MULTIPARTY-DRAFT-page4.png",
+        "outputs/drafts/f011-step30/pagination/control-step29-defect/png/F011-LANDED-MULTIPARTY-DRAFT-page5.png"
+      ],
+      "boundary_findings": [
+        {
+          "page": 5,
+          "rule": "table-top-without-leading-signing-line",
+          "line": "Signature of Witness"
+        }
+      ],
+      "reason": "page 5: table-top-without-leading-signing-line ('Signature of Witness')"
+    }
+  ],
+  "overall": "FAIL"
+}

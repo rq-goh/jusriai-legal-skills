@@ -1,0 +1,78 @@
+{
+  "renderer": "render_f011_docx.py",
+  "renderer_step": "Step 30",
+  "assembly": "C:\\Projects\\jusriai-legal-skills\\outputs\\drafts\\f011-step29-assembly\\01-residential-no-top-single.assembly.json",
+  "assembly_sha256": "88dc2ac0ac1fdcb8dfb98abc58a94b46800cb8eab8938eabf529a7860195644e",
+  "template": "C:\\Projects\\jusriai-legal-skills\\legacy\\document-families\\f011-option-under-development\\docx\\f011.docx",
+  "template_sha256": "0d537527312fee7f423dee3140113f274bbb64ba32033c12382171a5b69c2d23",
+  "profile": "f011-step28-layout-v1",
+  "matter_ref": "F011-PREFLIGHT-01-NO-TOP",
+  "output": "C:\\Projects\\jusriai-legal-skills\\outputs\\drafts\\f011-step30\\F011-NO-TOP-DRAFT.docx",
+  "output_sha256": "94b28812d3a68f97b2a8b74a090a4518f9926945e919a32aec78914dc1bf47e5",
+  "draft_label": true,
+  "schema_validation": "PASS",
+  "counts": {
+    "paragraph": 74,
+    "numbered_paragraph": 38,
+    "table": 3,
+    "signature_block": 2,
+    "inline_manual_blank": 15,
+    "field": 1,
+    "run": 75,
+    "blank_separator": 38,
+    "layout_override": 1,
+    "page_break": 0,
+    "spacer": 0,
+    "keep_together_blocks": 2,
+    "keep_together_lead_in": 2
+  },
+  "numbering_numids": {
+    "F011-NUM-EARLY": 12,
+    "F011-NUM-GST": 13,
+    "F011-NUM-LATE": 14
+  },
+  "open_space_blanks": [
+    {
+      "block": "F011-X-01",
+      "reason": "manual execution day",
+      "spaces": 10
+    },
+    {
+      "block": "F011-X-01",
+      "reason": "manual execution month",
+      "spaces": 24
+    },
+    {
+      "block": "F011-X-02",
+      "reason": "manual identity number",
+      "spaces": 14
+    },
+    {
+      "block": "F011-A-06",
+      "reason": "manual acceptance day",
+      "spaces": 10
+    },
+    {
+      "block": "F011-A-06",
+      "reason": "manual acceptance month",
+      "spaces": 24
+    },
+    {
+      "block": "F011-A-06",
+      "reason": "manual acceptance year",
+      "spaces": 8
+    },
+    {
+      "block": "F011-A-07",
+      "reason": "manual identity number",
+      "spaces": 14
+    }
+  ],
+  "overrides_applied": [
+    {
+      "block": "F011-C-07",
+      "prefix": "PROVIDED ALWAYS that"
+    }
+  ],
+  "status": "SYNTHETIC DEVELOPMENT DRAFT - NOT AN APPROVED LEGAL INSTRUMENT"
+}

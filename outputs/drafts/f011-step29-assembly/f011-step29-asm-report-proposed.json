@@ -1,0 +1,335 @@
+[
+    {
+        "case":  "01-residential-no-top-single",
+        "model":  "proposed",
+        "built":  true,
+        "main_clauses_distinct":  22,
+        "asm":  {
+                    "ASM-01":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-02":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-03":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-04":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-05":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-06":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-07":  {
+                                   "status":  "REPLACED",
+                                   "detail":  "self-derived manifest not used; see f011_step27_checks.py"
+                               },
+                    "ASM-08":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-09":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-10":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-11":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-12":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               }
+                },
+        "derived_added":  [
+                              [
+                                  "vendors.names_joined",
+                                  "vendors.is_plural",
+                                  "purchasers.names_joined",
+                                  "purchasers.is_plural",
+                                  "option.period_days",
+                                  "deposit.percentage"
+                              ]
+                          ],
+        "error":  ""
+    },
+    {
+        "case":  "02-residential-vacant-single",
+        "model":  "proposed",
+        "built":  true,
+        "main_clauses_distinct":  23,
+        "asm":  {
+                    "ASM-01":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-02":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-03":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-04":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-05":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-06":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-07":  {
+                                   "status":  "REPLACED",
+                                   "detail":  "self-derived manifest not used; see f011_step27_checks.py"
+                               },
+                    "ASM-08":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-09":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-10":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-11":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-12":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               }
+                },
+        "derived_added":  [
+                              [
+                                  "vendors.names_joined",
+                                  "vendors.is_plural",
+                                  "purchasers.names_joined",
+                                  "purchasers.is_plural"
+                              ]
+                          ],
+        "error":  ""
+    },
+    {
+        "case":  "03-residential-tenanted-single",
+        "model":  "proposed",
+        "built":  true,
+        "main_clauses_distinct":  23,
+        "asm":  {
+                    "ASM-01":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-02":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-03":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-04":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-05":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-06":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-07":  {
+                                   "status":  "REPLACED",
+                                   "detail":  "self-derived manifest not used; see f011_step27_checks.py"
+                               },
+                    "ASM-08":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-09":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-10":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-11":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-12":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               }
+                },
+        "derived_added":  [
+                              [
+                                  "vendors.names_joined",
+                                  "vendors.is_plural",
+                                  "purchasers.names_joined",
+                                  "purchasers.is_plural",
+                                  "option.period_days",
+                                  "deposit.percentage"
+                              ]
+                          ],
+        "error":  ""
+    },
+    {
+        "case":  "04-commercial-with-agent",
+        "model":  "proposed",
+        "built":  true,
+        "main_clauses_distinct":  24,
+        "asm":  {
+                    "ASM-01":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-02":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-03":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-04":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-05":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-06":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-07":  {
+                                   "status":  "REPLACED",
+                                   "detail":  "self-derived manifest not used; see f011_step27_checks.py"
+                               },
+                    "ASM-08":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-09":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-10":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-11":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-12":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               }
+                },
+        "derived_added":  [
+                              [
+                                  "vendors.names_joined",
+                                  "vendors.is_plural",
+                                  "purchasers.names_joined",
+                                  "purchasers.is_plural",
+                                  "option.period_days",
+                                  "deposit.percentage"
+                              ]
+                          ],
+        "error":  ""
+    },
+    {
+        "case":  "05-landed-multiple-parties-zero-tax-hold",
+        "model":  "proposed",
+        "built":  true,
+        "main_clauses_distinct":  26,
+        "asm":  {
+                    "ASM-01":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-02":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-03":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-04":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-05":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-06":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-07":  {
+                                   "status":  "REPLACED",
+                                   "detail":  "self-derived manifest not used; see f011_step27_checks.py"
+                               },
+                    "ASM-08":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-09":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-10":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-11":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               },
+                    "ASM-12":  {
+                                   "status":  "PASS",
+                                   "detail":  ""
+                               }
+                },
+        "derived_added":  [
+                              [
+                                  "vendors.names_joined",
+                                  "vendors.is_plural",
+                                  "purchasers.names_joined",
+                                  "purchasers.is_plural",
+                                  "option.period_days",
+                                  "deposit.percentage"
+                              ]
+                          ],
+        "error":  ""
+    }
+]

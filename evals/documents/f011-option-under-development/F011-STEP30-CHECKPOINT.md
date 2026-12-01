@@ -2,7 +2,7 @@
 
 **SYNTHETIC DEVELOPMENT DRAFT. NOT AN APPROVED LEGAL INSTRUMENT.** No lawyer has reviewed any output. No legal approval is claimed.
 
-Date: 23 November 2026. Local project: `C:\Projects\jusriai-legal-skills`. Google Drive synchronisation: original Step 30 archive upload user-confirmed; reconciled v3 archive uploaded and verified on 24 November 2026. Central Drive merge verified by folder listing on 24 November 2026.
+Date: 23 November 2026. Local project: `C:\Projects\jusriai-legal-skills`. Google Drive synchronisation: reconciled v3 archive uploaded and all 64 archive paths merged into the central Drive project; file presence verified by folder listings on 24 November 2026. Full hash readback and fresh testing were not performed.
 
 ## Result
 
@@ -18,7 +18,7 @@ Date: 23 November 2026. Local project: `C:\Projects\jusriai-legal-skills`. Googl
 | Paragraph and text sequence identical to Step 29 | PASS. All five. |
 | Table geometry identical to Step 29 | PASS. All five. |
 | Rendered pagination (LibreOffice, `check_f011_pagination.py`) | PASS. 5/5 documents; control (Step 29 landed) FAIL as required. |
-| Visual QA of rendered pages | PASS for LibreOffice pages reviewed. Word: **not verified at that time**. See `pagination/F011-STEP30-VISUAL-QA.md`. |
+| Visual QA of rendered pages | PASS for LibreOffice pages reviewed. Word signature-layout inspection completed later; detailed numbering and PAGE field verification remain unconfirmed. See `pagination/F011-STEP30-VISUAL-QA.md`. |
 | Microsoft Word visual QA, all five drafts (recorded 23 Nov 2026, see section below) | **PASS (reported)**. Landed: ChatGPT screenshot review, reported by the user. Other four: user visual check. |
 
 ## What changed (Step 30)
@@ -48,12 +48,12 @@ Not changed: Step 29 drafts and assemblies, F010, original F011 DOCX/CMP, approv
 
 ## Outstanding
 
-1. **Microsoft Word visual check** (page breaks, numbering display, PAGE field). Not performed at the time of the LibreOffice QA above. **Signature-layout inspection completed later; detailed numbering display and PAGE field verification remain unconfirmed.** This entry is kept as originally written.
+1. **Microsoft Word visual check:** signature-layout inspection of all five drafts was completed later. Detailed numbering display and PAGE field verification remain unconfirmed. See the Microsoft Word visual QA section below.
 2. **Step 29 builder files missing** from this project. Regenerating assemblies from source is not possible here until they are restored.
 3. **Shared assembly schema** PAGE/header extension: still unapproved; separate approval required.
 4. **Legal review** (agent commission presentation, A-03 phrase "this Option to Purchase", other wording): not done; lawyer approval mandatory.
 5. **Layout observation, pre-existing from Step 29:** "ACCEPTANCE COPY" follows the vendor table with no spacing in some drafts. Not changed in Step 30.
-6. **Google Drive sync:** original archive upload user-confirmed; reconciled v3 archive uploaded and central Drive merge verified by folder listings on 24 November 2026.
+6. **Google Drive sync:** reconciled v3 archive uploaded and 64 archive paths merged into the central project; file presence verified by folder listings. Full hash readback and fresh testing were not performed.
 
 ## Microsoft Word visual QA (recorded 23 November 2026)
 
@@ -67,10 +67,10 @@ Source of each result is stated. Nothing in this section was regenerated, retest
 | F011-RESIDENTIAL-TENANTED-DRAFT.docx | PASS | **User-reported**: user visual check in Microsoft Word. |
 | F011-COMMERCIAL-AGENT-DRAFT.docx | PASS | **User-reported**: user visual check in Microsoft Word. |
 
-- **Microsoft Word signature-layout inspection of all five Step 30 drafts is complete. Detailed numbering and PAGE field verification are not established.**
+- **Microsoft Word signature-layout inspection of all five Step 30 drafts is complete.** Detailed numbering display and PAGE field verification remain unconfirmed.
 - Screenshot-verified in this repository: the LibreOffice pagination results above (PDF and PNG evidence). Word results are not screenshot-verified in this repository.
 - Not claimed: legal approval. Legal review (see Outstanding) is still required. No DOCX, CMP, F010 file, approved golden or shared schema was modified. No document was regenerated. No test was rerun for this record.
-- Google Drive synchronisation: original archive upload user-confirmed; reconciled v3 archive uploaded and central Drive merge verified by folder listings on 24 November 2026.
+- Google Drive synchronisation: reconciled v3 archive upload and 64-path central merge were previously verified by folder listings on 24 November 2026. Full hash readback and fresh testing were not performed.
 
 ## Hashes (first 16 hex characters of SHA-256)
 
@@ -89,14 +89,14 @@ Changed source:
 
 Step 29 drafts (unchanged, verified): NO-TOP `38f8d08435c71c544c2bb767aa3f1195d46f0dfd5499d2cd9e15ce2c3bcea5ab`, LANDED `83a9a76ef4a1240cf5f79c7a937fc1ee990fbf763cc1b8b2774e273e5093efa7` (full values in session record).
 
-## Reconciliation — 24 November 2026
+## Reconciliation - 24 November 2026
 
-ChatGPT checked the uploaded v2 ZIP: 64 entries, no duplicates, ZIP integrity PASS; five DOCX full SHA-256 hashes matched run summary and four source prefixes matched historical checkpoint. Only this checkpoint and visual QA Markdown are revised in v3. No tests rerun. Original source assemblies and Step 29 drafts are absent from the archive, so full regression and protected-file comparison cannot be independently repeated. Legal approval remains outstanding. Archive preservation is not equivalent to a central project merge.
+- ChatGPT checked the uploaded v2 ZIP: 64 entries, no duplicates, ZIP integrity PASS; five DOCX full SHA-256 hashes matched run summary and four source prefixes matched historical checkpoint.
+- Only this checkpoint and visual QA Markdown are revised in v3. No tests rerun. Original source assemblies and Step 29 drafts are absent from the archive, so full regression and protected-file comparison could not be independently repeated. Legal approval remains outstanding. Archive preservation is not equivalent to a central project merge.
 
-## Central Drive merge and builder recovery — 24 November 2026
+## Central Drive merge and builder recovery - 24 November 2026
 
-- Reconciled v3 archive uploaded: https://drive.google.com/file/d/19mopyCzzsDi5OlCKyvu0j2qM07xVzdbf/view
-- All 64 archive paths merged into the central Drive project; names and presence verified by folder listings. No fresh test execution or full download/hash readback performed.
+- Reconciled v3 archive uploaded. All 64 archive paths merged into the central Drive project; names and presence verified by folder listings. No fresh test execution or full download/hash readback performed.
 - The previous central renderer was inspected against the Step 30 renderer and backed up in `step29-review/render_f011_docx.pre-step30.backup.py` before replacement.
 - Both previously missing builders (`f011-builder.draft.v2.ps1`, `f011-builder.draft.v3.step29.ps1`) and both Step 29 runners are present in the central Drive F011 evaluation folder. All five Step 29 assemblies and drafts are also listed. Recovery to the Windows working copy and fresh assembly generation are not yet verified.
 - Step 29 ZIP download was blocked by Google Drive; no attempt to bypass that restriction. Individual builder copies still require verification before execution.
