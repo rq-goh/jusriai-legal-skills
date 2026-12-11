@@ -1,0 +1,12 @@
+﻿{
+    "name":  "Vendor without an execution type",
+    "fixture":  "f010-missing-party-type.json",
+    "document":  "F010",
+    "phase":  "PRE_CALC",
+    "expected":  "invalid",
+    "expected_rules":  [
+                           "VAL-S09"
+                       ],
+    "purpose":  "The execution block cannot be rendered without knowing individual or company.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

@@ -1,0 +1,12 @@
+{
+    "expect_conditions":  {
+                              "COND-F055-002":  "FALSE",
+                              "COND-F055-003":  "TRUE"
+                          },
+    "name":  "F055 loan only",
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "purpose":  "Only the loan row prints.",
+    "fixture":  "f055-loan-only.json",
+    "expected":  "valid",
+    "document":  "F055"
+}

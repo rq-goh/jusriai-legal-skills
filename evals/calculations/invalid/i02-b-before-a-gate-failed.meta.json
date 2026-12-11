@@ -1,0 +1,27 @@
+{
+    "expect_blocked":  [
+                           "CALC-012",
+                           "CALC-013",
+                           "CALC-014",
+                           "CALC-015",
+                           "CALC-022"
+                       ],
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "document":  "F050",
+    "expect_gate_failure":  [
+                                "VAL-S15"
+                            ],
+    "purpose":  "Monthly billing from 2026-06-01 gives [B] 2026-06-30, before [A] 2026-08-21. VAL-S15 fails, so CALC-012 must NOT execute and the downstream apportionment amounts must not be computed from an invalid decomposition. This asserts the scheduling result, not merely that the amount is absent.",
+    "expected":  "invalid",
+    "fixture":  "i02-b-before-a-gate-failed.json",
+    "name":  "[B] \u003c [A] with VAL-S15 failed",
+    "gates":  {
+                  "VAL-S08":  "passed",
+                  "VAL-S15":  "failed"
+              },
+    "expect_absent":  [
+                          "apportionments.property_tax.whole_months",
+                          "apportionments.property_tax.amount",
+                          "completion_account.purchaser.balance_payable"
+                      ]
+}

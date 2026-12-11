@@ -1,0 +1,9 @@
+﻿{
+    "name":  "Tenanted Option document with tenant identity",
+    "fixture":  "f010-tenanted-complete.json",
+    "document":  "F010",
+    "phase":  "PRE_CALC",
+    "expected":  "valid",
+    "purpose":  "The VAL-S13 gate is active and the Option-document field set (tenant name, agreement date) is answered. The account field set is absent and is correctly not demanded of an Option document.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

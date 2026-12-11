@@ -1,0 +1,16 @@
+{
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "name":  "Money: exact half-cent rounds half-up",
+    "purpose":  "1005.00 x 0.1 / 100 = 1.005 exactly. Decimal arithmetic with half-up gives 1.01. Binary floating point computes 1.00499999999999989 and rounds to 1.00, so this fixture fails on any float implementation.",
+    "fixture":  "m01-money-half-cent-half-up.json",
+    "expect_paths":  {
+                         "deposit.total_amount":  1.01,
+                         "deposit.amount_payable_on_exercise":  1.01
+                     },
+    "expected":  "valid",
+    "document":  "F010",
+    "gates":  {
+                  "VAL-S08":  "passed",
+                  "VAL-S15":  "passed"
+              }
+}

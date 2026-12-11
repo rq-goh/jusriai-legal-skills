@@ -1,0 +1,506 @@
+{
+  "manifest_version": "1.0.0",
+  "document_id": "F050",
+  "document_key": "completion-account-purchaser",
+  "title": "F050 - Completion Account to Purchaser",
+  "source_spec": "knowledge/documents/f050-purchaser-completion-account/document-spec.md",
+  "source_docx": "legacy/document-families/f050-purchaser-completion-account/docx/f050.docx",
+  "source_cmp": "legacy/document-families/f050-purchaser-completion-account/cmp/f050.cmp",
+  "excluded_source_family": "f050a",
+  "production_builder_strategy": "per-document builder; this manifest is audit/test data, not an executable legal template",
+  "source_body_paragraph_count": 5,
+  "source_table_count": 1,
+  "source_table_row_count": 12,
+  "top_level_assembly_order": [
+    "F050-H-01",
+    "F050-H-02",
+    "F050-H-03",
+    "F050-H-04",
+    "F050-T-01",
+    "F050-Z-TRAILING"
+  ],
+  "page_setup": {
+    "page_width": 11907,
+    "page_height": 16840,
+    "margin_top": 1440,
+    "margin_bottom": 1440,
+    "margin_left": 1440,
+    "margin_right": 1440,
+    "header_distance": 720,
+    "footer_distance": 720,
+    "header_present": true,
+    "header_empty": true,
+    "footer_present": true
+  },
+  "header": {
+    "present": true,
+    "is_empty": true
+  },
+  "footer": {
+    "text": "F050 - Completion Account to Purchaser",
+    "style": "Footer"
+  },
+  "style_contract": {
+    "base_styles": "legacy-f050-v1",
+    "required_styles": [
+      "Title",
+      "Header",
+      "Heading2",
+      "Heading3",
+      "Heading4",
+      "Footer"
+    ]
+  },
+  "heading_blocks": [
+    {
+      "id": "F050-H-01",
+      "kind": "paragraph",
+      "style": "Title",
+      "text": "COMPLETION ACCOUNT RELATING TO SALE OF"
+    },
+    {
+      "id": "F050-H-02",
+      "kind": "paragraph",
+      "style": "Title",
+      "text": "",
+      "legacy_marker": "ASK Property Details",
+      "prints_text": false
+    },
+    {
+      "id": "F050-H-03",
+      "kind": "paragraph",
+      "style": "Title",
+      "source_path": "property.address",
+      "uppercase": false
+    },
+    {
+      "id": "F050-H-04",
+      "kind": "spacer",
+      "count": 1
+    }
+  ],
+  "table": {
+    "id": "F050-T-01",
+    "layout": "fixed",
+    "width_mode": "auto",
+    "column_widths": [
+      4428,
+      2430,
+      2385
+    ],
+    "default_border": {
+      "style": "single",
+      "size": 4,
+      "space": 0,
+      "color": "auto"
+    },
+    "physical_rows": [
+      {
+        "physical_row": 1,
+        "logical_ids": [
+          "F050-R-01"
+        ],
+        "cells": 3,
+        "grid_spans": [
+          1,
+          1,
+          1
+        ],
+        "condition_ids": []
+      },
+      {
+        "physical_row": 2,
+        "logical_ids": [
+          "F050-R-02"
+        ],
+        "cells": 3,
+        "grid_spans": [
+          1,
+          1,
+          1
+        ],
+        "condition_ids": []
+      },
+      {
+        "physical_row": 3,
+        "logical_ids": [
+          "F050-R-03"
+        ],
+        "cells": 3,
+        "grid_spans": [
+          1,
+          1,
+          1
+        ],
+        "condition_ids": [
+          "COND-F050-001"
+        ]
+      },
+      {
+        "physical_row": 4,
+        "logical_ids": [
+          "F050-R-04"
+        ],
+        "cells": 3,
+        "grid_spans": [
+          1,
+          1,
+          1
+        ],
+        "condition_ids": []
+      },
+      {
+        "physical_row": 5,
+        "logical_ids": [
+          "F050-R-05"
+        ],
+        "cells": 3,
+        "grid_spans": [
+          1,
+          1,
+          1
+        ],
+        "condition_ids": []
+      },
+      {
+        "physical_row": 6,
+        "logical_ids": [
+          "F050-R-06"
+        ],
+        "cells": 3,
+        "grid_spans": [
+          1,
+          1,
+          1
+        ],
+        "condition_ids": []
+      },
+      {
+        "physical_row": 7,
+        "logical_ids": [
+          "F050-R-07a",
+          "F050-R-07b"
+        ],
+        "cells": 3,
+        "grid_spans": [
+          1,
+          1,
+          1
+        ],
+        "condition_ids": [
+          "COND-F050-002",
+          "COND-F050-003"
+        ]
+      },
+      {
+        "physical_row": 8,
+        "logical_ids": [
+          "F050-R-08"
+        ],
+        "cells": 3,
+        "grid_spans": [
+          1,
+          1,
+          1
+        ],
+        "condition_ids": []
+      },
+      {
+        "physical_row": 9,
+        "logical_ids": [
+          "F050-R-09"
+        ],
+        "cells": 3,
+        "grid_spans": [
+          1,
+          1,
+          1
+        ],
+        "condition_ids": []
+      },
+      {
+        "physical_row": 10,
+        "logical_ids": [
+          "F050-R-10"
+        ],
+        "cells": 2,
+        "grid_spans": [
+          2,
+          1
+        ],
+        "condition_ids": [
+          "INL-F050-001"
+        ]
+      },
+      {
+        "physical_row": 11,
+        "logical_ids": [
+          "F050-R-11"
+        ],
+        "cells": 2,
+        "grid_spans": [
+          2,
+          1
+        ],
+        "condition_ids": [
+          "COND-F050-004",
+          "INL-F050-002"
+        ]
+      },
+      {
+        "physical_row": 12,
+        "logical_ids": [
+          "F050-R-12"
+        ],
+        "cells": 2,
+        "grid_spans": [
+          2,
+          1
+        ],
+        "condition_ids": []
+      }
+    ],
+    "deduction_amount_column": 2,
+    "running_amount_column": 3,
+    "merged_label_rows": [
+      10,
+      11,
+      12
+    ],
+    "visible_horizontal_rules": [
+      {
+        "between_rows": [
+          7,
+          8
+        ],
+        "source_mechanism": "row 7 bottom / row 8 top inherit table single border"
+      },
+      {
+        "between_rows": [
+          11,
+          12
+        ],
+        "source_mechanism": "row 11 bottom / row 12 top inherit table single border"
+      },
+      {
+        "after_row": 12,
+        "source_mechanism": "row 12 bottom inherits table single border"
+      }
+    ],
+    "decimal_tab_positions": [
+      5040,
+      7020
+    ],
+    "centre_tab_positions": [
+      3600,
+      4140,
+      5040,
+      5940
+    ]
+  },
+  "row_semantics": [
+    {
+      "id": "F050-R-01",
+      "type": "addition",
+      "sign": 1,
+      "amount_column": 3,
+      "source_path": "sale.price_amount",
+      "condition": null
+    },
+    {
+      "id": "F050-R-02",
+      "type": "informational",
+      "sign": 0,
+      "amount_column": null,
+      "condition": null
+    },
+    {
+      "id": "F050-R-03",
+      "type": "addition",
+      "sign": 1,
+      "amount_column": 3,
+      "source_path": "gst.amount",
+      "condition": "COND-F050-001",
+      "calc_ids": [
+        "CALC-008"
+      ]
+    },
+    {
+      "id": "F050-R-04",
+      "type": "informational",
+      "sign": 0,
+      "amount_column": null,
+      "condition": null
+    },
+    {
+      "id": "F050-R-05",
+      "type": "deduction",
+      "sign": -1,
+      "amount_column": 2,
+      "source_path": "deposit.total_amount",
+      "condition": null,
+      "calc_ids": [
+        "CALC-007"
+      ]
+    },
+    {
+      "id": "F050-R-06",
+      "type": "informational",
+      "sign": 0,
+      "amount_column": null,
+      "condition": null
+    },
+    {
+      "id": "F050-R-07a",
+      "type": "deduction",
+      "sign": -1,
+      "amount_column": 2,
+      "source_path": "tenancy.security_deposit_amount",
+      "condition": "COND-F050-002"
+    },
+    {
+      "id": "F050-R-07b",
+      "type": "deduction",
+      "sign": -1,
+      "amount_column": 2,
+      "source_path": "apportionments.rent.amount",
+      "condition": "COND-F050-003",
+      "calc_ids": [
+        "CALC-009",
+        "CALC-010",
+        "CALC-011",
+        "CALC-012",
+        "CALC-013"
+      ]
+    },
+    {
+      "id": "F050-R-08",
+      "type": "subtotal",
+      "sign": null,
+      "amount_column": 3,
+      "source_path": "completion_account.purchaser.price_less_credits",
+      "condition": null,
+      "calc_ids": [
+        "CALC-022"
+      ]
+    },
+    {
+      "id": "F050-R-09",
+      "type": "informational",
+      "sign": 0,
+      "amount_column": null,
+      "condition": null
+    },
+    {
+      "id": "F050-R-10",
+      "type": "addition",
+      "sign": 1,
+      "amount_column": 3,
+      "source_path": "apportionments.property_tax.amount",
+      "condition": null,
+      "inline_condition": "INL-F050-001",
+      "calc_ids": [
+        "CALC-009",
+        "CALC-010",
+        "CALC-011",
+        "CALC-012",
+        "CALC-014"
+      ]
+    },
+    {
+      "id": "F050-R-11",
+      "type": "addition",
+      "sign": 1,
+      "amount_column": 3,
+      "source_path": "apportionments.maintenance.amount",
+      "condition": "COND-F050-004",
+      "inline_condition": "INL-F050-002",
+      "calc_ids": [
+        "CALC-009",
+        "CALC-010",
+        "CALC-011",
+        "CALC-012",
+        "CALC-015"
+      ]
+    },
+    {
+      "id": "F050-R-12",
+      "type": "final",
+      "sign": null,
+      "amount_column": 3,
+      "source_path": "completion_account.purchaser.balance_payable",
+      "condition": null,
+      "calc_ids": [
+        "CALC-022"
+      ]
+    }
+  ],
+  "condition_inventory": {
+    "block_conditions": [
+      "COND-F050-001",
+      "COND-F050-002",
+      "COND-F050-003",
+      "COND-F050-004"
+    ],
+    "inline_conditions": [
+      "INL-F050-001",
+      "INL-F050-002"
+    ],
+    "branch_chains": []
+  },
+  "calculation_ids_printed_or_used": [
+    "CALC-007",
+    "CALC-008",
+    "CALC-009",
+    "CALC-010",
+    "CALC-011",
+    "CALC-012",
+    "CALC-013",
+    "CALC-014",
+    "CALC-015",
+    "CALC-022"
+  ],
+  "upstream_only_calculation_ids": [
+    "CALC-003",
+    "CALC-004",
+    "CALC-005"
+  ],
+  "prohibited_account_calculation_ids": [
+    "CALC-016",
+    "CALC-017",
+    "CALC-018",
+    "CALC-019",
+    "CALC-020",
+    "CALC-021"
+  ],
+  "prohibited_canonical_prefixes": [
+    "cpf_refunds",
+    "loan_redemptions",
+    "agent",
+    "stakeholder_monies"
+  ],
+  "prohibited_canonical_paths": [
+    "completion.vendor_solicitor_bills_amount"
+  ],
+  "money_format": {
+    "pattern": "9,999.00",
+    "literal_currency_symbol": "$",
+    "rounding": "2dp half-up at money boundary",
+    "property_tax_rate_format": "2 decimal places",
+    "property_tax_monthly_legacy_exception": "legacy lacked format spec; migrated rendering uses standard money format under TA-5/TA-3"
+  },
+  "conditional_row_layout_rule": {
+    "physical_rows_are_retained": true,
+    "description": "R03, physical R07 and R11 stay in the 12-row table. Their conditional cell content resolves to included/omitted wrappers so the source row structure remains stable."
+  },
+  "inline_condition_resolution_rule": {
+    "description": "INL-F050-001/002 are resolved before assembly text is built. The optional '<N> months ' run is emitted only when the condition is true; no block-level wrapper is inserted inside a paragraph."
+  },
+  "golden_scenarios": [
+    "residential-vacant-no-mcst",
+    "commercial-vacant",
+    "tenanted",
+    "mcst-month-breakdown",
+    "full-complexity-leakage-trap"
+  ]
+}

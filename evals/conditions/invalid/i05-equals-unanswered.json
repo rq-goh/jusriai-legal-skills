@@ -1,0 +1,7 @@
+{
+  "schema_version": "1.0.0",
+  "property": {
+    "building_type": "landed",
+    "occupancy": "vacant"
+  }
+}

@@ -1,0 +1,36 @@
+{
+    "schema_version":  "1.0.0",
+    "matter":  {
+                   "reference":  "F050-WE",
+                   "workflow":  "option_completed"
+               },
+    "property":  {
+                     "address":  "7 Example Crescent",
+                     "use_type":  "residential",
+                     "occupancy":  "vacant",
+                     "annual_value":  30000,
+                     "tax_rate_percent":  10,
+                     "tax_billing_period":  "annual",
+                     "tax_period_start_date":  "2026-01-01"
+                 },
+    "sale":  {
+                 "price_amount":  500000
+             },
+    "option":  {
+                   "fee_amount":  1000
+               },
+    "deposit":  {
+                    "input_side":  "amount",
+                    "total_amount":  25000
+                },
+    "completion":  {
+                       "period_input_side":  "date",
+                       "scheduled_date":  "2026-08-20"
+                   },
+    "mcst":  {
+                 "subject_to_mcst":  true,
+                 "maintenance_fee_amount":  900,
+                 "maintenance_billing_period":  "quarterly",
+                 "maintenance_period_start_date":  "2026-07-01"
+             }
+}

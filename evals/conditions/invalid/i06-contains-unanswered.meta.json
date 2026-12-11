@@ -1,0 +1,12 @@
+{
+  "name": "contains on an unanswered enum-set gate",
+  "fixture": "i06-contains-unanswered.json",
+  "document": "F055",
+  "expected": "invalid",
+  "purpose": "redemption.types is absent. contains must return CONDITION_UNRESOLVED/ERROR rather than silently excluding both rows.",
+  "expect_condition_errors": [
+    "COND-F055-002",
+    "COND-F055-003"
+  ],
+  "data": "Synthetic only. No real client, address or identification data."
+}

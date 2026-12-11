@@ -1,0 +1,20 @@
+{
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "name":  "a07-apportionment-b-equals-a",
+    "purpose":  "Boundary [B] = [A]: valid, one day.",
+    "fixture":  "a07-apportionment-b-equals-a.json",
+    "expect_paths":  {
+                         "apportionments.start_date":  "2026-08-21",
+                         "apportionments.property_tax.whole_months":  0,
+                         "apportionments.property_tax.first_partial_numerator":  1,
+                         "apportionments.property_tax.first_partial_denominator":  31,
+                         "apportionments.property_tax.final_partial_numerator":  0,
+                         "apportionments.property_tax.final_partial_denominator":  1
+                     },
+    "expected":  "valid",
+    "document":  "F050",
+    "gates":  {
+                  "VAL-S08":  "passed",
+                  "VAL-S15":  "passed"
+              }
+}

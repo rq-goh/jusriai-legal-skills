@@ -1,0 +1,12 @@
+{
+  "fixture": "i02-unresolved-condition-operator.json",
+  "expected": "invalid",
+  "purpose": "Executable condition keys must never survive into assembly.",
+  "matter": {
+    "schema_version": "1.0.0"
+  },
+  "order_manifest": [
+    "SYN-P-01"
+  ],
+  "expected_check": "ASM-02"
+}

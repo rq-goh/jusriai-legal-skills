@@ -1,0 +1,44 @@
+{
+    "schema_version":  "1.0.0",
+    "completion":  {
+                       "vendor_solicitor_bills_amount":  3000
+                   },
+    "property":  {
+                     "use_type":  "commercial",
+                     "building_type":  "flat",
+                     "occupancy":  "tenanted"
+                 },
+    "agent":  {
+                  "commission_amount":  10000
+              },
+    "gst":  {
+                "amount":  45000
+            },
+    "cpf_refunds":  {
+                        "total_amount":  80000
+                    },
+    "loan_redemptions":  {
+                             "total_amount":  200000
+                         },
+    "apportionments":  {
+                           "rent":  {
+                                        "amount":  1064.52
+                                    },
+                           "maintenance":  {
+                                               "amount":  406.45
+                                           }
+                       },
+    "redemption":  {
+                       "types":  [
+                                     "cpf",
+                                     "loan"
+                                 ]
+                   },
+    "mcst":  {
+                 "subject_to_mcst":  true
+             },
+    "stakeholder_monies":  {
+                               "held_by_vendor_solicitors":  true,
+                               "release_amount":  24000
+                           }
+}

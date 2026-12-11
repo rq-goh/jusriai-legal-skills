@@ -1,0 +1,12 @@
+﻿{
+    "name":  "One missing required field",
+    "fixture":  "f010-single-missing-field.json",
+    "document":  "F010",
+    "phase":  "PRE_CALC",
+    "expected":  "invalid",
+    "expected_rules":  [
+                           "VAL-S06"
+                       ],
+    "purpose":  "deposit.input_side is unanswered, so the engine cannot tell which side of the deposit pair the user entered.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

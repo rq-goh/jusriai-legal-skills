@@ -1,0 +1,9 @@
+﻿{
+    "name":  "Non-MCST matter does not demand maintenance inputs",
+    "fixture":  "f050-no-mcst.json",
+    "document":  "F050",
+    "phase":  "PRE_CALC",
+    "expected":  "valid",
+    "purpose":  "The explicit answer is false, so the VAL-S12 branch is inactive. false is a real answer, materially different from absent.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

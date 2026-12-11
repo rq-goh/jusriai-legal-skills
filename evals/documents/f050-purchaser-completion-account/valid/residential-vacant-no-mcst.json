@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0",
+  "matter": {
+    "reference": "P7-F050-RES",
+    "workflow": "option_completed"
+  },
+  "property": {
+    "address": "7 Example Crescent",
+    "use_type": "residential",
+    "occupancy": "vacant",
+    "annual_value": 30000,
+    "tax_rate_percent": 10,
+    "tax_billing_period": "annual",
+    "tax_period_start_date": "2026-01-01"
+  },
+  "sale": {
+    "price_amount": 500000
+  },
+  "option": {
+    "fee_amount": 1000
+  },
+  "deposit": {
+    "input_side": "amount",
+    "total_amount": 25000
+  },
+  "completion": {
+    "period_input_side": "date",
+    "scheduled_date": "2026-08-20"
+  },
+  "mcst": {
+    "subject_to_mcst": false
+  },
+  "gst": {
+    "applicable": false,
+    "amount": 0,
+    "base_amount": 500000
+  },
+  "apportionments": {
+    "start_date": "2026-08-21",
+    "property_tax": {
+      "end_date": "2026-12-31",
+      "monthly_amount": 250,
+      "whole_months": 3,
+      "first_partial_numerator": 11,
+      "first_partial_denominator": 31,
+      "final_partial_numerator": 31,
+      "final_partial_denominator": 31,
+      "amount": 1088.71
+    },
+    "rent": {
+      "end_date": "2026-10-31",
+      "monthly_amount": 0,
+      "whole_months": 1,
+      "first_partial_numerator": 11,
+      "first_partial_denominator": 31,
+      "final_partial_numerator": 31,
+      "final_partial_denominator": 31,
+      "amount": 0
+    },
+    "maintenance": {
+      "end_date": "2026-09-30",
+      "monthly_amount": 0,
+      "whole_months": 0,
+      "first_partial_numerator": 11,
+      "first_partial_denominator": 31,
+      "final_partial_numerator": 30,
+      "final_partial_denominator": 30,
+      "amount": 0
+    }
+  },
+  "completion_account": {
+    "purchaser": {
+      "price_less_credits": 475000,
+      "balance_payable": 476088.71
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+    "expected":  "valid",
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "name":  "CALC-004 elapsed duration, entered date preserved",
+    "purpose":  "66 days, positive. Proves the reversed legacy DAYS FROM defect is not migrated, that the result is never divided by 7, and that the entered completion date is preserved.",
+    "expect_paths":  {
+                         "completion.elapsed_days":  66,
+                         "completion.scheduled_date":  "2026-10-25"
+                     },
+    "fixture":  "c004-elapsed-days-entered-date-preserved.json",
+    "expect_absent":  [
+                          "completion.period_weeks"
+                      ],
+    "document":  "F010",
+    "expect_status":  {
+                          "CALC-003":  "SKIPPED_NOT_REQUIRED",
+                          "CALC-004":  "SUCCEEDED"
+                      },
+    "expect_availability":  {
+                                "completion.scheduled_date":  "AUTHORITATIVE_INPUT_PRESENT",
+                                "completion.elapsed_days":  "DERIVED_BY_CALCULATION"
+                            },
+    "gates":  {
+                  "VAL-S08":  "passed",
+                  "VAL-S15":  "passed"
+              }
+}

@@ -1,0 +1,52 @@
+{
+    "profile_version":  "1.0.0",
+    "profile_status":  "draft",
+    "document_key":  "completion-account-purchaser",
+    "style_profile":  "legacy-f050-v1",
+    "page":  {
+                 "width_twips":  11907,
+                 "height_twips":  16840,
+                 "margin_top_twips":  1440,
+                 "margin_bottom_twips":  1440,
+                 "margin_left_twips":  1440,
+                 "margin_right_twips":  1440,
+                 "header_distance_twips":  720,
+                 "footer_distance_twips":  720
+             },
+    "typography":  {
+                       "font_family":  "Arial",
+                       "font_size_pt":  10,
+                       "title_bold":  true,
+                       "title_alignment":  "center"
+                   },
+    "table":  {
+                  "count":  1,
+                  "physical_rows":  12,
+                  "columns":  3,
+                  "column_widths_twips":  [
+                                              4428,
+                                              2430,
+                                              2385
+                                          ],
+                  "layout":  "fixed",
+                  "merged_label_rows":  [
+                                            10,
+                                            11,
+                                            12
+                                        ],
+                  "preserve_empty_rows":  true,
+                  "border_policy":  "legacy_cell_overrides"
+              },
+    "header":  {
+                   "text":  ""
+               },
+    "footer":  {
+                   "text":  "F050 - Completion Account to Purchaser"
+               },
+    "rendering":  {
+                      "preserve_address_case":  true,
+                      "preserve_assembly_text":  true,
+                      "recalculate_amounts":  false,
+                      "reevaluate_conditions":  false
+                  }
+}

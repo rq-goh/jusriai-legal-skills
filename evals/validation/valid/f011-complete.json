@@ -1,0 +1,72 @@
+{
+    "schema_version":  "1.0.0",
+    "matter":  {
+                   "reference":  "SYN-V002",
+                   "workflow":  "option_under_development"
+               },
+    "property":  {
+                     "address":  "5 Example Boulevard",
+                     "use_type":  "residential",
+                     "building_type":  "flat",
+                     "occupancy":  "no_top"
+                 },
+    "vendors":  {
+                    "entries":  [
+                                    {
+                                        "name":  "Example Vendor Two",
+                                        "party_type":  "company",
+                                        "address":  "10 Example Street"
+                                    }
+                                ]
+                },
+    "purchasers":  {
+                       "entries":  [
+                                       {
+                                           "name":  "Example Purchaser Two",
+                                           "party_type":  "individual",
+                                           "id_type":  "nric",
+                                           "id_number":  "S0000002B",
+                                           "address":  "20 Example Avenue"
+                                       }
+                                   ]
+                   },
+    "sale":  {
+                 "price_amount":  800000.00
+             },
+    "option":  {
+                   "date":  "2026-04-01",
+                   "period_input_side":  "expiry_date",
+                   "expiry_date":  "2026-04-15",
+                   "exercise_date":  "2026-04-14",
+                   "fee_amount":  8000.00,
+                   "nominee_permitted":  true,
+                   "furniture_included":  false
+               },
+    "deposit":  {
+                    "input_side":  "amount",
+                    "total_amount":  40000.00,
+                    "amount_payable_on_exercise":  32000.00
+                },
+    "completion":  {
+                       "period_input_side":  "date",
+                       "scheduled_date":  "2026-07-01"
+                   },
+    "mcst":  {
+                 "subject_to_mcst":  true
+             },
+    "document_specific":  {
+                              "f011":  {
+                                           "developer_name":  "Example Developer Pte Ltd",
+                                           "developer_agreement_date":  "2024-01-15"
+                                       }
+                          },
+    "stakeholder_monies":  {
+                               "held_by_vendor_solicitors":  true
+                           },
+    "solicitors":  {
+                       "vendor":  {
+                                      "firm":  "Example Vendor Solicitors LLP",
+                                      "address":  "30 Example Tower"
+                                  }
+                   }
+}

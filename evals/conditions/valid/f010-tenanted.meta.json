@@ -1,0 +1,11 @@
+{
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "name":  "F010 tenanted",
+    "purpose":  "The F010 occupancy chain has an ELSE: anything not vacant takes the tenancy branch.",
+    "expect_chains":  {
+                          "CHAIN-F010-C-12":  "F010-C-12.tenanted"
+                      },
+    "fixture":  "f010-tenanted.json",
+    "expected":  "valid",
+    "document":  "F010"
+}

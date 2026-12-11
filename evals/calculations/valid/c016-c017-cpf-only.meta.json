@@ -1,0 +1,16 @@
+{
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "name":  "CPF only, two entries",
+    "purpose":  "CALC-016 sums two supplied CPF amounts; the loan collection is absent and sums to 0.00. CPF and loan are independent.",
+    "fixture":  "c016-c017-cpf-only.json",
+    "expect_paths":  {
+                         "cpf_refunds.total_amount":  80000,
+                         "loan_redemptions.total_amount":  0
+                     },
+    "expected":  "valid",
+    "document":  "F055",
+    "gates":  {
+                  "VAL-S08":  "passed",
+                  "VAL-S15":  "passed"
+              }
+}

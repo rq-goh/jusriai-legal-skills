@@ -1,0 +1,9 @@
+﻿{
+    "name":  "Multiple loan entries naming one mortgagee",
+    "fixture":  "f055-multiple-loans-same-mortgagee.json",
+    "document":  "F055",
+    "phase":  "PRE_CALC",
+    "expected":  "valid",
+    "purpose":  "VAL-D03 limits F055 to one mortgagee identity, not to one entry. Two facilities with the same lender are permitted and the canonical collection stays repeatable.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

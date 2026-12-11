@@ -1,0 +1,25 @@
+{
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "name":  "CALC-005/006/007 percentage path",
+    "purpose":  "Percentage is the entered side: the deposit amount is derived, then the amount payable on exercise. The documented example.",
+    "fixture":  "c005-deposit-percentage-path.json",
+    "expect_paths":  {
+                         "deposit.total_amount":  25000,
+                         "deposit.amount_payable_on_exercise":  24000,
+                         "deposit.percentage":  5
+                     },
+    "expected":  "valid",
+    "document":  "F010",
+    "expect_status":  {
+                          "CALC-005":  "SUCCEEDED",
+                          "CALC-006":  "SUCCEEDED"
+                      },
+    "expect_availability":  {
+                                "deposit.total_amount":  "DERIVED_BY_CALCULATION",
+                                "deposit.amount_payable_on_exercise":  "DERIVED_BY_CALCULATION"
+                            },
+    "gates":  {
+                  "VAL-S08":  "passed",
+                  "VAL-S15":  "passed"
+              }
+}

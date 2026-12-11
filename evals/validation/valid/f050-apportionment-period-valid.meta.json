@@ -1,0 +1,13 @@
+{
+    "name":  "Apportionment period [B] \u003e [A]",
+    "fixture":  "f050-apportionment-period-valid.json",
+    "document":  "F050",
+    "phase":  "CALC_DEPENDENT",
+    "expected":  "valid",
+    "purpose":  "A well-ordered apportionment period. Requires CALC-009 and CALC-010 to have produced the two dates. Scheduled after CALC-009 and CALC-010, and before CALC-012.",
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "available_calculations":  [
+                                   "CALC-009",
+                                   "CALC-010"
+                               ]
+}

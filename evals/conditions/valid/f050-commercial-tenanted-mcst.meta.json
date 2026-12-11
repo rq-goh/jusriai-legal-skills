@@ -1,0 +1,14 @@
+{
+    "expect_conditions":  {
+                              "COND-F050-001":  "TRUE",
+                              "COND-F050-002":  "TRUE",
+                              "COND-F050-003":  "TRUE",
+                              "COND-F050-004":  "TRUE"
+                          },
+    "name":  "F050 commercial, tenanted, MCST",
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "purpose":  "All four F050 row conditions TRUE. The derived values these rows depend on are present, so no CONDITION_UNRESOLVED arises.",
+    "fixture":  "f050-commercial-tenanted-mcst.json",
+    "expected":  "valid",
+    "document":  "F050"
+}

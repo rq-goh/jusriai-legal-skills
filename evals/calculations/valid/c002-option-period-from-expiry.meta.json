@@ -1,0 +1,15 @@
+{
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "name":  "CALC-002 option period from expiry",
+    "purpose":  "The documented example: 30 days, not 31. Proves the exact inverse of CALC-001 and that F010 legacy +1 is not migrated.",
+    "fixture":  "c002-option-period-from-expiry.json",
+    "expect_paths":  {
+                         "option.period_days":  30
+                     },
+    "expected":  "valid",
+    "document":  "F010",
+    "gates":  {
+                  "VAL-S08":  "passed",
+                  "VAL-S15":  "passed"
+              }
+}

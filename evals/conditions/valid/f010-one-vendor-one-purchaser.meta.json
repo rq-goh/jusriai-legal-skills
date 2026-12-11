@@ -1,0 +1,13 @@
+{
+  "expect_conditions": {
+    "INL-F010-003": "FALSE",
+    "INL-F010-012": "FALSE",
+    "INL-F010-014": "FALSE"
+  },
+  "name": "F010 single vendor and purchaser",
+  "data": "Synthetic only. No real client, address or identification data.",
+  "purpose": "Number agreement reads the CALC-023 derived flags; it never re-counts parties in the condition evaluator.",
+  "fixture": "f010-one-vendor-one-purchaser.json",
+  "expected": "valid",
+  "document": "F010"
+}

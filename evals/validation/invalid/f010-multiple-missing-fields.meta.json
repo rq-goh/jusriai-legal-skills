@@ -1,0 +1,12 @@
+﻿{
+    "name":  "Several missing fields reported together",
+    "fixture":  "f010-multiple-missing-fields.json",
+    "document":  "F010",
+    "phase":  "PRE_CALC",
+    "expected":  "invalid",
+    "expected_rules":  [
+                           "VAL-S06"
+                       ],
+    "purpose":  "All three bidirectional input-side markers are unanswered. Proves single-response reporting: three failures are returned together, not one at a time.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

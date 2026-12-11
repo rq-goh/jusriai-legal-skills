@@ -1,0 +1,12 @@
+﻿{
+    "name":  "Missing property-tax prerequisites blocks F050",
+    "fixture":  "f050-missing-property-tax.json",
+    "document":  "F050",
+    "phase":  "PRE_CALC",
+    "expected":  "invalid",
+    "expected_rules":  [
+                           "VAL-S14"
+                       ],
+    "purpose":  "The property-tax row is ungated in F050. All four inputs missing yields four failures together; never a zero, a blank row, or an omitted row.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

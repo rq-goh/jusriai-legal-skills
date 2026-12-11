@@ -1,0 +1,12 @@
+﻿{
+    "name":  "Unresolved MCST gate",
+    "fixture":  "f050-unresolved-mcst-gate.json",
+    "document":  "F050",
+    "phase":  "PRE_CALC",
+    "expected":  "invalid",
+    "expected_rules":  [
+                           "VAL-S02"
+                       ],
+    "purpose":  "mcst.subject_to_mcst is unanswered, so requiredness cannot be determined. Reported as an unresolved gate, not as three missing maintenance fields.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

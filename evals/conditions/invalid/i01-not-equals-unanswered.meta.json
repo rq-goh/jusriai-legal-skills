@@ -1,0 +1,11 @@
+{
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "name":  "not_equals on an unanswered path",
+    "expect_condition_errors":  [
+                                    "COND-F011-005"
+                                ],
+    "purpose":  "occupancy is absent, so \"occupancy != no_top\" cannot be answered. It must be an ERROR, never TRUE and never FALSE. UNKNOWN is an error.",
+    "fixture":  "i01-not-equals-unanswered.json",
+    "expected":  "invalid",
+    "document":  "F011"
+}

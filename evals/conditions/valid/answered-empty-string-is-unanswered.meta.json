@@ -1,0 +1,11 @@
+{
+    "expect_conditions":  {
+                              "COND-F010-004":  "FALSE"
+                          },
+    "name":  "ANSWERED false: empty string",
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "purpose":  "An empty agent.name is UNANSWERED. The canonical contract treats an empty string as a mistake rather than an answer, so the commission clause is excluded.",
+    "fixture":  "answered-empty-string-is-unanswered.json",
+    "expected":  "valid",
+    "document":  "F010"
+}

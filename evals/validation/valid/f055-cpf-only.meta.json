@@ -1,0 +1,9 @@
+﻿{
+    "name":  "CPF redemption only",
+    "fixture":  "f055-cpf-only.json",
+    "document":  "F055",
+    "phase":  "PRE_CALC",
+    "expected":  "valid",
+    "purpose":  "redemption.types holds cpf alone. The loan branch is inactive and no loan entry or mortgagee is demanded.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

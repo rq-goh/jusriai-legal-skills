@@ -1,0 +1,11 @@
+{
+  "fixture": "v02-minimal-synthetic.json",
+  "expected": "valid",
+  "purpose": "Minimal structurally complete synthetic assembly.",
+  "matter": {
+    "schema_version": "1.0.0"
+  },
+  "order_manifest": [
+    "SYN-P-01"
+  ]
+}

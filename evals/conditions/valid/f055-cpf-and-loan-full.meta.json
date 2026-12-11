@@ -1,0 +1,19 @@
+{
+    "expect_conditions":  {
+                              "COND-F055-001":  "TRUE",
+                              "COND-F055-002":  "TRUE",
+                              "COND-F055-003":  "TRUE",
+                              "COND-F055-004":  "TRUE",
+                              "COND-F055-005":  "TRUE",
+                              "COND-F055-006":  "TRUE",
+                              "COND-F055-007":  "TRUE",
+                              "COND-F055-008":  "TRUE",
+                              "COND-F055-009":  "TRUE"
+                          },
+    "name":  "F055 every row condition TRUE",
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "purpose":  "CPF and loan COEXIST: both rows print. All nine F055 row conditions TRUE, with every derived value the rows depend on present.",
+    "fixture":  "f055-cpf-and-loan-full.json",
+    "expected":  "valid",
+    "document":  "F055"
+}

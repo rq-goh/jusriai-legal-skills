@@ -1,0 +1,11 @@
+{
+  "name": "ANSWERED rejects structurally wrong value type",
+  "fixture": "i08-answered-wrong-type.json",
+  "document": "F055",
+  "expected": "invalid",
+  "purpose": "agent.commission_amount is present but a string rather than a number. ANSWERED must fail closed on structurally invalid canonical data.",
+  "expect_condition_errors": [
+    "COND-F055-006"
+  ],
+  "data": "Synthetic only. No real client, address or identification data."
+}

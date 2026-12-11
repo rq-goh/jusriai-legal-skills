@@ -1,0 +1,16 @@
+{
+    "expected":  "valid",
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "expect_conditions":  {
+                              "COND-F010-001":  "TRUE",
+                              "COND-F010-003":  "FALSE",
+                              "COND-F010-002":  "FALSE"
+                          },
+    "name":  "F010 commercial, landed",
+    "purpose":  "Commercial gates the GST schedule ON. Landed AND residential is FALSE because the property is commercial, so the Residential Property Act warranty is excluded.",
+    "fixture":  "f010-commercial-landed.json",
+    "document":  "F010",
+    "expect_chains":  {
+                          "CHAIN-F010-C-12":  "F010-C-12.vacant"
+                      }
+}

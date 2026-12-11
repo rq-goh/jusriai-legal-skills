@@ -1,0 +1,9 @@
+﻿{
+    "name":  "POST_CALC, stakeholding held",
+    "fixture":  "f055-postcalc-stakeholding-present.json",
+    "document":  "F055",
+    "phase":  "POST_CALC",
+    "expected":  "valid",
+    "purpose":  "The release equals deposit.amount_payable_on_exercise and the full contractual deposit remains on its own field, unmutated.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

@@ -1,0 +1,9 @@
+﻿{
+    "name":  "Residential does not demand commercial GST input",
+    "fixture":  "f050-residential-no-gst-demanded.json",
+    "document":  "F050",
+    "phase":  "PRE_CALC",
+    "expected":  "valid",
+    "purpose":  "property.use_type is residential, so the VAL-S11 trigger is false and gst.rate_percent is never reported missing. No default rate is substituted.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

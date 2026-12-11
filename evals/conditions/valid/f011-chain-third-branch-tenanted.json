@@ -1,0 +1,8 @@
+{
+    "schema_version":  "1.0.0",
+    "property":  {
+                     "use_type":  "residential",
+                     "building_type":  "flat",
+                     "occupancy":  "tenanted"
+                 }
+}

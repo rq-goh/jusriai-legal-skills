@@ -1,0 +1,9 @@
+﻿{
+    "name":  "Agent named with no commission amount",
+    "fixture":  "f055-agent-name-without-amount.json",
+    "document":  "F055",
+    "phase":  "PRE_CALC",
+    "expected":  "valid",
+    "purpose":  "In F055 the presence of agent.commission_amount gates the deduction row. Its absence is not a failure: the row simply does not print. Absent and zero are not equivalent, and this is the opposite behaviour to the Option documents.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

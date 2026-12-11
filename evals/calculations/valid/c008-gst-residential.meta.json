@@ -1,0 +1,19 @@
+{
+    "expected":  "valid",
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "name":  "CALC-008 residential, no GST",
+    "purpose":  "Residential: gst.applicable false and gst.amount 0.00, with no rate collected and no base amount set.",
+    "expect_paths":  {
+                         "gst.applicable":  false,
+                         "gst.amount":  0
+                     },
+    "fixture":  "c008-gst-residential.json",
+    "expect_absent":  [
+                          "gst.base_amount"
+                      ],
+    "document":  "F055",
+    "gates":  {
+                  "VAL-S08":  "passed",
+                  "VAL-S15":  "passed"
+              }
+}

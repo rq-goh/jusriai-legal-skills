@@ -1,0 +1,27 @@
+{
+    "expected":  "valid",
+    "gates":  {
+                  "VAL-S08":  "passed",
+                  "VAL-S15":  "passed"
+              },
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "name":  "F055 full complexity",
+    "purpose":  "Commercial GST, tenanted, MCST, CPF and loan together, agent commission, solicitor bills and stakeholding. F055 signs verified independently from calculation-rules.md CALC-019 and CALC-021: + sale price + GST - deposit - CPF - loan redemption - tenancy security deposit - agent commission - rent apportionment - vendor solicitor bills, then + property tax + maintenance + stakeholder release. The rent apportionment is a credit to the purchaser and is deducted in BOTH accounts; every other sign differs from F050 and none was copied.",
+    "expect_paths":  {
+                         "gst.amount":  72000,
+                         "cpf_refunds.total_amount":  65000,
+                         "loan_redemptions.total_amount":  315000,
+                         "deposit.amount_payable_on_exercise":  78000,
+                         "stakeholder_monies.release_amount":  78000,
+                         "apportionments.rent.amount":  7064.52,
+                         "apportionments.property_tax.amount":  2177.42,
+                         "apportionments.maintenance.amount":  541.94,
+                         "completion_account.vendor.proceeds_before_apportionments":  372435.48,
+                         "completion_account.vendor.net_proceeds":  453154.84
+                     },
+    "fixture":  "f055-full-complexity.json",
+    "expect_absent":  [
+                          "completion_account.purchaser.balance_payable"
+                      ],
+    "document":  "F055"
+}

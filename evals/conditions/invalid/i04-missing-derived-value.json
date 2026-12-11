@@ -1,0 +1,16 @@
+{
+    "schema_version":  "1.0.0",
+    "property":  {
+                     "use_type":  "residential",
+                     "building_type":  "landed",
+                     "occupancy":  "vacant"
+                 },
+    "vendors":  {
+                    "entries":  [
+                                    {
+                                        "name":  "Example Vendor One",
+                                        "party_type":  "individual"
+                                    }
+                                ]
+                }
+}

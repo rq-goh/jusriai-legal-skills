@@ -1,0 +1,12 @@
+﻿{
+    "name":  "Named agent with no commission rate",
+    "fixture":  "f010-agent-without-rate.json",
+    "document":  "F010",
+    "phase":  "PRE_CALC",
+    "expected":  "invalid",
+    "expected_rules":  [
+                           "VAL-S19"
+                       ],
+    "purpose":  "The Option clause prints the rate, so a named agent without one blocks. Distinct from F055, where an absent commission amount is not a failure.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

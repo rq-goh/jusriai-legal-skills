@@ -1,0 +1,16 @@
+{
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "name":  "CPF and loan, one entry each",
+    "purpose":  "Both types selected with a single entry each. Both totals are non-zero and both are deducted; they are not alternatives.",
+    "fixture":  "c016-c017-single-entries.json",
+    "expect_paths":  {
+                         "cpf_refunds.total_amount":  50000,
+                         "loan_redemptions.total_amount":  180000
+                     },
+    "expected":  "valid",
+    "document":  "F055",
+    "gates":  {
+                  "VAL-S08":  "passed",
+                  "VAL-S15":  "passed"
+              }
+}

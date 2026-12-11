@@ -1,0 +1,14 @@
+{
+    "expect_conditions":  {
+                              "COND-F010-002":  "TRUE",
+                              "COND-F010-003":  "FALSE",
+                              "INL-F010-007":  "TRUE",
+                              "INL-F010-008":  "TRUE"
+                          },
+    "name":  "F010 flat with MCST",
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "purpose":  "MCST true opens the management-corporation clause. building_type flat opens the inline common-property wording. Landed AND residential is FALSE because the building is a flat.",
+    "fixture":  "f010-residential-flat-mcst.json",
+    "expected":  "valid",
+    "document":  "F010"
+}

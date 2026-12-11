@@ -1,0 +1,486 @@
+{
+  "kind": "document",
+  "trace": {
+    "document_id": "SYNTHETIC",
+    "spec_block_id": "ROOT",
+    "canonical_fields": [],
+    "calculation_ids": [],
+    "validation_ids": [],
+    "rendering_primitive_ids": [],
+    "wording_source": "document_spec"
+  },
+  "order": 0,
+  "document_key": "synthetic-assembly",
+  "title": "Synthetic assembly test",
+  "base_styles": "test-base",
+  "spec_version": "phase5-test",
+  "matter_ref": "SYN-001",
+  "required_styles": [
+    "Normal"
+  ],
+  "sections": [
+    {
+      "kind": "section",
+      "trace": {
+        "document_id": "SYNTHETIC",
+        "spec_block_id": "SEC-01",
+        "canonical_fields": [],
+        "calculation_ids": [],
+        "validation_ids": [],
+        "rendering_primitive_ids": [],
+        "wording_source": "document_spec"
+      },
+      "order": 0,
+      "page_width": 11907,
+      "page_height": 16840,
+      "margin_top": 1440,
+      "margin_bottom": 1440,
+      "margin_left": 1440,
+      "margin_right": 1440,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "trace": {
+            "document_id": "SYNTHETIC",
+            "spec_block_id": "SYN-P-01",
+            "canonical_fields": [],
+            "calculation_ids": [],
+            "validation_ids": [],
+            "rendering_primitive_ids": [],
+            "wording_source": "document_spec"
+          },
+          "order": 0,
+          "runs": [
+            {
+              "kind": "run",
+              "trace": {
+                "document_id": "SYNTHETIC",
+                "spec_block_id": "SYN-P-01",
+                "canonical_fields": [],
+                "calculation_ids": [],
+                "validation_ids": [],
+                "rendering_primitive_ids": [],
+                "wording_source": "document_spec"
+              },
+              "order": 0,
+              "text": "Synthetic heading"
+            }
+          ],
+          "style": "Normal"
+        },
+        {
+          "kind": "numbered_paragraph",
+          "trace": {
+            "document_id": "SYNTHETIC",
+            "spec_block_id": "SYN-C-01",
+            "canonical_fields": [],
+            "calculation_ids": [],
+            "validation_ids": [],
+            "rendering_primitive_ids": [],
+            "wording_source": "document_spec"
+          },
+          "order": 1,
+          "runs": [
+            {
+              "kind": "run",
+              "trace": {
+                "document_id": "SYNTHETIC",
+                "spec_block_id": "SYN-C-01",
+                "canonical_fields": [],
+                "calculation_ids": [],
+                "validation_ids": [],
+                "rendering_primitive_ids": [],
+                "wording_source": "document_spec"
+              },
+              "order": 0,
+              "text": "Synthetic numbered content"
+            }
+          ],
+          "numbering_instance_id": "main-1",
+          "numbering_level": 0,
+          "style": "Normal"
+        },
+        {
+          "kind": "table",
+          "trace": {
+            "document_id": "SYNTHETIC",
+            "spec_block_id": "SYN-T-01",
+            "canonical_fields": [],
+            "calculation_ids": [],
+            "validation_ids": [],
+            "rendering_primitive_ids": [],
+            "wording_source": "document_spec"
+          },
+          "order": 2,
+          "column_widths": [
+            4000
+          ],
+          "layout": "fixed",
+          "default_borders": {
+            "top": "nil",
+            "bottom": "nil",
+            "left": "nil",
+            "right": "nil"
+          },
+          "rows": [
+            {
+              "kind": "row",
+              "trace": {
+                "document_id": "SYNTHETIC",
+                "spec_block_id": "SYN-T-01",
+                "canonical_fields": [],
+                "calculation_ids": [],
+                "validation_ids": [],
+                "rendering_primitive_ids": [],
+                "wording_source": "document_spec"
+              },
+              "order": 0,
+              "cells": [
+                {
+                  "kind": "cell",
+                  "trace": {
+                    "document_id": "SYNTHETIC",
+                    "spec_block_id": "SYN-T-01",
+                    "canonical_fields": [],
+                    "calculation_ids": [],
+                    "validation_ids": [],
+                    "rendering_primitive_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "order": 0,
+                  "width": 4000,
+                  "borders": {
+                    "top": "nil",
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil"
+                  },
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "trace": {
+                        "document_id": "SYNTHETIC",
+                        "spec_block_id": "SYN-T-01",
+                        "canonical_fields": [],
+                        "calculation_ids": [],
+                        "validation_ids": [],
+                        "rendering_primitive_ids": [],
+                        "wording_source": "document_spec"
+                      },
+                      "order": 0,
+                      "runs": [
+                        {
+                          "kind": "run",
+                          "trace": {
+                            "document_id": "SYNTHETIC",
+                            "spec_block_id": "SYN-T-01",
+                            "canonical_fields": [],
+                            "calculation_ids": [],
+                            "validation_ids": [],
+                            "rendering_primitive_ids": [],
+                            "wording_source": "document_spec"
+                          },
+                          "order": 0,
+                          "text": "Cell content"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "resolved_conditional",
+          "trace": {
+            "document_id": "SYNTHETIC",
+            "spec_block_id": "SYN-COND-01",
+            "canonical_fields": [],
+            "calculation_ids": [],
+            "validation_ids": [],
+            "rendering_primitive_ids": [],
+            "wording_source": "document_spec",
+            "condition_source": "synthetic condition"
+          },
+          "order": 3,
+          "condition_source": "synthetic condition",
+          "outcome": "included",
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "trace": {
+                "document_id": "SYNTHETIC",
+                "spec_block_id": "SYN-COND-01",
+                "canonical_fields": [],
+                "calculation_ids": [],
+                "validation_ids": [],
+                "rendering_primitive_ids": [],
+                "wording_source": "document_spec",
+                "condition_source": "synthetic condition"
+              },
+              "order": 0,
+              "runs": [
+                {
+                  "kind": "run",
+                  "trace": {
+                    "document_id": "SYNTHETIC",
+                    "spec_block_id": "SYN-COND-01",
+                    "canonical_fields": [],
+                    "calculation_ids": [],
+                    "validation_ids": [],
+                    "rendering_primitive_ids": [],
+                    "wording_source": "document_spec",
+                    "condition_source": "synthetic condition"
+                  },
+                  "order": 0,
+                  "text": "Included conditional content"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "resolved_repeat",
+          "trace": {
+            "document_id": "SYNTHETIC",
+            "spec_block_id": "SYN-REP-01",
+            "canonical_fields": [],
+            "calculation_ids": [],
+            "validation_ids": [],
+            "rendering_primitive_ids": [],
+            "wording_source": "document_spec"
+          },
+          "order": 4,
+          "collection_source": "vendors.entries",
+          "iterations": [
+            {
+              "index": 0,
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "trace": {
+                    "document_id": "SYNTHETIC",
+                    "spec_block_id": "SYN-REP-01",
+                    "canonical_fields": [
+                      "vendors.entries[].name"
+                    ],
+                    "calculation_ids": [],
+                    "validation_ids": [],
+                    "rendering_primitive_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "order": 0,
+                  "runs": [
+                    {
+                      "kind": "run",
+                      "trace": {
+                        "document_id": "SYNTHETIC",
+                        "spec_block_id": "SYN-REP-01",
+                        "canonical_fields": [
+                          "vendors.entries[].name"
+                        ],
+                        "calculation_ids": [],
+                        "validation_ids": [],
+                        "rendering_primitive_ids": [],
+                        "wording_source": "document_spec"
+                      },
+                      "order": 0,
+                      "text": "Vendor One"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "index": 1,
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "trace": {
+                    "document_id": "SYNTHETIC",
+                    "spec_block_id": "SYN-REP-01",
+                    "canonical_fields": [
+                      "vendors.entries[].name"
+                    ],
+                    "calculation_ids": [],
+                    "validation_ids": [],
+                    "rendering_primitive_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "order": 0,
+                  "runs": [
+                    {
+                      "kind": "run",
+                      "trace": {
+                        "document_id": "SYNTHETIC",
+                        "spec_block_id": "SYN-REP-01",
+                        "canonical_fields": [
+                          "vendors.entries[].name"
+                        ],
+                        "calculation_ids": [],
+                        "validation_ids": [],
+                        "rendering_primitive_ids": [],
+                        "wording_source": "document_spec"
+                      },
+                      "order": 0,
+                      "text": "Vendor Two"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "manual_blank",
+          "trace": {
+            "document_id": "SYNTHETIC",
+            "spec_block_id": "SYN-BLANK-01",
+            "canonical_fields": [],
+            "calculation_ids": [],
+            "validation_ids": [],
+            "rendering_primitive_ids": [],
+            "wording_source": "document_spec"
+          },
+          "order": 5,
+          "label": "Manual: ",
+          "blank_style": "underscore_run",
+          "length": 10,
+          "prohibited_to_populate": true,
+          "prohibited_sources": [
+            "completion_account.vendor.net_proceeds"
+          ],
+          "reason": "synthetic deliberate blank"
+        },
+        {
+          "kind": "signature_block",
+          "trace": {
+            "document_id": "SYNTHETIC",
+            "spec_block_id": "SYN-SIG-01",
+            "canonical_fields": [],
+            "calculation_ids": [],
+            "validation_ids": [],
+            "rendering_primitive_ids": [],
+            "wording_source": "document_spec"
+          },
+          "order": 6,
+          "form": "paragraphs",
+          "signer_index": 0,
+          "signer_role": "vendor",
+          "signing_space_lines": 2,
+          "signature_rule": false,
+          "keep_together": true,
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "trace": {
+                "document_id": "SYNTHETIC",
+                "spec_block_id": "SYN-SIG-01",
+                "canonical_fields": [],
+                "calculation_ids": [],
+                "validation_ids": [],
+                "rendering_primitive_ids": [],
+                "wording_source": "document_spec"
+              },
+              "order": 0,
+              "runs": [
+                {
+                  "kind": "run",
+                  "trace": {
+                    "document_id": "SYNTHETIC",
+                    "spec_block_id": "SYN-SIG-01",
+                    "canonical_fields": [],
+                    "calculation_ids": [],
+                    "validation_ids": [],
+                    "rendering_primitive_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "order": 0,
+                  "text": "Signature content"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "spacer",
+          "trace": {
+            "document_id": "SYNTHETIC",
+            "spec_block_id": "SYN-SP-01",
+            "canonical_fields": [],
+            "calculation_ids": [],
+            "validation_ids": [],
+            "rendering_primitive_ids": [],
+            "wording_source": "document_spec"
+          },
+          "order": 7,
+          "count": 2
+        },
+        {
+          "kind": "page_break",
+          "trace": {
+            "document_id": "SYNTHETIC",
+            "spec_block_id": "SYN-PB-01",
+            "canonical_fields": [],
+            "calculation_ids": [],
+            "validation_ids": [],
+            "rendering_primitive_ids": [],
+            "wording_source": "document_spec"
+          },
+          "order": 8
+        }
+      ]
+    }
+  ],
+  "numbering_definitions": [
+    {
+      "kind": "numbering_definition",
+      "trace": {
+        "document_id": "SYNTHETIC",
+        "spec_block_id": "SYN-NUMDEF",
+        "canonical_fields": [],
+        "calculation_ids": [],
+        "validation_ids": [],
+        "rendering_primitive_ids": [],
+        "wording_source": "document_spec"
+      },
+      "order": 0,
+      "definition_id": "main",
+      "levels": [
+        {
+          "level": 0,
+          "format": "decimal",
+          "text_pattern": "%1.",
+          "start_at": 1,
+          "indent": 720,
+          "hanging_indent": 360,
+          "alignment": "left"
+        }
+      ]
+    }
+  ],
+  "numbering_instances": [
+    {
+      "kind": "numbering_instance",
+      "trace": {
+        "document_id": "SYNTHETIC",
+        "spec_block_id": "SYN-NUMINST",
+        "canonical_fields": [],
+        "calculation_ids": [],
+        "validation_ids": [],
+        "rendering_primitive_ids": [],
+        "wording_source": "document_spec"
+      },
+      "order": 0,
+      "instance_id": "main-1",
+      "definition_id": "main",
+      "level_overrides": [
+        {
+          "level": 0,
+          "start_at": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+﻿{
+    "name":  "F050 complete and valid",
+    "fixture":  "f050-complete.json",
+    "document":  "F050",
+    "phase":  "PRE_CALC",
+    "expected":  "valid",
+    "purpose":  "Baseline purchaser completion account: all four ungated property-tax inputs, residential use, vacant, explicit no-MCST.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

@@ -1,0 +1,13 @@
+{
+    "expect_conditions":  {
+                              "COND-F055-002":  "TRUE",
+                              "COND-F055-003":  "FALSE",
+                              "COND-F055-009":  "FALSE"
+                          },
+    "name":  "F055 CPF only",
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "purpose":  "Only the CPF row prints. The loan row is excluded, proving the two are independent rather than alternatives.",
+    "fixture":  "f055-cpf-only.json",
+    "expected":  "valid",
+    "document":  "F055"
+}

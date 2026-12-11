@@ -1,0 +1,12 @@
+﻿{
+    "name":  "F010 requested on an under-development matter",
+    "fixture":  "f010-workflow-mismatch.json",
+    "document":  "F010",
+    "phase":  "PRE_CALC",
+    "expected":  "invalid",
+    "expected_rules":  [
+                           "VAL-S01"
+                       ],
+    "purpose":  "F010/F011 mutual exclusion. matter.workflow selects F011, so F010 must be blocked rather than generated.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

@@ -1,0 +1,44 @@
+{
+    "schema_version":  "1.0.0",
+    "matter":  {
+                   "reference":  "GST1",
+                   "workflow":  "option_completed"
+               },
+    "property":  {
+                     "address":  "9 Example Way",
+                     "use_type":  "commercial",
+                     "occupancy":  "vacant",
+                     "annual_value":  30000,
+                     "tax_rate_percent":  10,
+                     "tax_billing_period":  "annual",
+                     "tax_period_start_date":  "2026-01-01"
+                 },
+    "sale":  {
+                 "price_amount":  500000
+             },
+    "option":  {
+                   "fee_amount":  1000
+               },
+    "deposit":  {
+                    "input_side":  "amount",
+                    "total_amount":  25000
+                },
+    "completion":  {
+                       "period_input_side":  "date",
+                       "scheduled_date":  "2026-08-20"
+                   },
+    "mcst":  {
+                 "subject_to_mcst":  false
+             },
+    "redemption":  {
+                       "types":  [
+
+                                 ]
+                   },
+    "stakeholder_monies":  {
+                               "held_by_vendor_solicitors":  false
+                           },
+    "gst":  {
+                "rate_percent":  9
+            }
+}

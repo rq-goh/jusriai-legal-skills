@@ -1,0 +1,37 @@
+{
+    "schema_version":  "1.0.0",
+    "matter":  {
+                   "reference":  "C005",
+                   "workflow":  "option_completed"
+               },
+    "sale":  {
+                 "price_amount":  500000
+             },
+    "option":  {
+                   "fee_amount":  1000
+               },
+    "deposit":  {
+                    "input_side":  "percentage",
+                    "percentage":  5
+                },
+    "vendors":  {
+                    "entries":  [
+                                    {
+                                        "name":  "Example Vendor One",
+                                        "party_type":  "individual",
+                                        "address":  "10 Example Street\n#01-01"
+                                    }
+                                ]
+                },
+    "purchasers":  {
+                       "entries":  [
+                                       {
+                                           "name":  "Example Purchaser One",
+                                           "party_type":  "individual",
+                                           "id_type":  "nric",
+                                           "id_number":  "S0000001A",
+                                           "address":  "20 Example Avenue"
+                                       }
+                                   ]
+                   }
+}

@@ -1,0 +1,14 @@
+{
+    "expected":  "valid",
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "expect_conditions":  {
+                              "COND-F011-005":  "TRUE"
+                          },
+    "name":  "F011 chain, THIRD branch true",
+    "purpose":  "tenanted falls through two branches and selects the last. The chain has NO ELSE.",
+    "fixture":  "f011-chain-third-branch-tenanted.json",
+    "document":  "F011",
+    "expect_chains":  {
+                          "CHAIN-F011-C-10":  "F011-C-10.tenanted"
+                      }
+}

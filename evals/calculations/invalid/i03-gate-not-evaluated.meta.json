@@ -1,0 +1,20 @@
+{
+    "expected":  "invalid",
+    "gates":  {
+                  "VAL-S08":  "passed"
+              },
+    "expect_blocked":  [
+                           "CALC-013",
+                           "CALC-014",
+                           "CALC-015",
+                           "CALC-022"
+                       ],
+    "name":  "Validation gate never evaluated",
+    "expect_deferred":  [
+                            "CALC-012"
+                        ],
+    "purpose":  "The data is sound but VAL-S15 has not been evaluated. An unevaluated gate is NOT a passed gate: CALC-012 must be DEFERRED and the graph must not run past it. Fails closed.",
+    "fixture":  "i03-gate-not-evaluated.json",
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "document":  "F050"
+}

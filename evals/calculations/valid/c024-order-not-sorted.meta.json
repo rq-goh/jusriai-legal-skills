@@ -1,0 +1,15 @@
+{
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "name":  "CALC-024 list order is not sorted",
+    "purpose":  "Deliberately reverse-alphabetical input. The join must read \"Zulu Last and Alpha First\"; any sorting would produce the opposite and is a defect.",
+    "fixture":  "c024-order-not-sorted.json",
+    "expect_paths":  {
+                         "vendors.names_joined":  "Zulu Last and Alpha First"
+                     },
+    "expected":  "valid",
+    "document":  "F010",
+    "gates":  {
+                  "VAL-S08":  "passed",
+                  "VAL-S15":  "passed"
+              }
+}

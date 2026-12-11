@@ -1,0 +1,78 @@
+{
+    "schema_version":  "1.0.0",
+    "matter":  {
+                   "reference":  "F055-WE",
+                   "workflow":  "option_completed"
+               },
+    "property":  {
+                     "address":  "9 Example Way",
+                     "use_type":  "residential",
+                     "occupancy":  "vacant",
+                     "annual_value":  30000,
+                     "tax_rate_percent":  10,
+                     "tax_billing_period":  "annual",
+                     "tax_period_start_date":  "2026-01-01"
+                 },
+    "sale":  {
+                 "price_amount":  500000
+             },
+    "option":  {
+                   "fee_amount":  1000
+               },
+    "deposit":  {
+                    "input_side":  "amount",
+                    "total_amount":  25000
+                },
+    "completion":  {
+                       "period_input_side":  "date",
+                       "scheduled_date":  "2026-08-20",
+                       "vendor_solicitor_bills_amount":  3000
+                   },
+    "mcst":  {
+                 "subject_to_mcst":  true,
+                 "maintenance_fee_amount":  900,
+                 "maintenance_billing_period":  "quarterly",
+                 "maintenance_period_start_date":  "2026-07-01"
+             },
+    "redemption":  {
+                       "types":  [
+                                     "cpf",
+                                     "loan"
+                                 ]
+                   },
+    "cpf_refunds":  {
+                        "entries":  [
+                                        {
+                                            "vendor_ref":  "v1",
+                                            "applies":  true,
+                                            "amount":  50000
+                                        },
+                                        {
+                                            "vendor_ref":  "v2",
+                                            "applies":  true,
+                                            "amount":  30000
+                                        }
+                                    ]
+                    },
+    "loan_redemptions":  {
+                             "entries":  [
+                                             {
+                                                 "facility_type":  "housing_loan",
+                                                 "amount":  180000,
+                                                 "mortgagee_name":  "Example Bank Ltd"
+                                             },
+                                             {
+                                                 "facility_type":  "overdraft",
+                                                 "amount":  20000,
+                                                 "mortgagee_name":  "Example Bank Ltd"
+                                             }
+                                         ]
+                         },
+    "agent":  {
+                  "name":  "Example Agency Pte Ltd",
+                  "commission_amount":  10000
+              },
+    "stakeholder_monies":  {
+                               "held_by_vendor_solicitors":  true
+                           }
+}

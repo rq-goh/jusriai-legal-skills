@@ -1,0 +1,20 @@
+{
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "name":  "a06-apportionment-year-boundary",
+    "purpose":  "December to January: the year rollover term in M.",
+    "fixture":  "a06-apportionment-year-boundary.json",
+    "expect_paths":  {
+                         "apportionments.start_date":  "2026-12-21",
+                         "apportionments.property_tax.whole_months":  1,
+                         "apportionments.property_tax.first_partial_numerator":  11,
+                         "apportionments.property_tax.first_partial_denominator":  31,
+                         "apportionments.property_tax.final_partial_numerator":  0,
+                         "apportionments.property_tax.final_partial_denominator":  1
+                     },
+    "expected":  "valid",
+    "document":  "F050",
+    "gates":  {
+                  "VAL-S08":  "passed",
+                  "VAL-S15":  "passed"
+              }
+}

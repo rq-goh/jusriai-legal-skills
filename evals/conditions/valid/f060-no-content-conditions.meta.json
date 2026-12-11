@@ -1,0 +1,9 @@
+{
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "name":  "F060 has zero content conditions",
+    "purpose":  "F060 contains no IF directive anywhere, so the registry defines no condition and no chain for it. Generation completes without evaluating anything, and without any banking or payment value: those blanks are intentional manual output, never conditions.",
+    "expect_document_condition_count":  0,
+    "expected":  "valid",
+    "document":  "F060",
+    "fixture":  "f060-no-content-conditions.json"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "F050 maintenance parent condition off",
+  "fixture": "f050-maintenance-parent-off.json",
+  "document": "F050",
+  "expected": "valid",
+  "purpose": "When there is no MCST the maintenance row is excluded by COND-F050-004. The child month-fragment condition is not evaluated, so its missing derived value is not an error.",
+  "expect_conditions": {
+    "COND-F050-004": "FALSE",
+    "INL-F050-001": "TRUE"
+  },
+  "data": "Synthetic only. No real client, address or identification data."
+}

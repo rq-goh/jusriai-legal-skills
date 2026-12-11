@@ -1,0 +1,24 @@
+{
+  "name": "F010 repeated signature party-type branches",
+  "fixture": "f010-signature-party-types.json",
+  "document": "F010",
+  "expected": "valid",
+  "purpose": "Each repeated vendor/purchaser signature block resolves its corporate-vs-individual wording from that item's canonical party_type.",
+  "expect_item_conditions": [
+    {
+      "condition_id": "INL-F010-015",
+      "statuses": [
+        "FALSE",
+        "TRUE"
+      ]
+    },
+    {
+      "condition_id": "INL-F010-016",
+      "statuses": [
+        "FALSE",
+        "TRUE"
+      ]
+    }
+  ],
+  "data": "Synthetic only. No real client, address or identification data."
+}

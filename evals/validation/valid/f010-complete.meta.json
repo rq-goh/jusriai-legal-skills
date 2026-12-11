@@ -1,0 +1,9 @@
+﻿{
+    "name":  "F010 complete and valid",
+    "fixture":  "f010-complete.json",
+    "document":  "F010",
+    "phase":  "PRE_CALC",
+    "expected":  "valid",
+    "purpose":  "Baseline F010: workflow, parties with types, both input-side markers with their entered sides, a reconciling deposit, ordered dates, vacant occupancy and an explicit no-MCST answer. Every PRE_CALC rule applicable to F010 passes.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

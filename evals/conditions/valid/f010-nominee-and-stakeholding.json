@@ -1,0 +1,15 @@
+{
+    "schema_version":  "1.0.0",
+    "stakeholder_monies":  {
+                               "held_by_vendor_solicitors":  true
+                           },
+    "property":  {
+                     "use_type":  "residential",
+                     "building_type":  "landed",
+                     "occupancy":  "vacant"
+                 },
+    "option":  {
+                   "nominee_permitted":  true,
+                   "furniture_included":  false
+               }
+}

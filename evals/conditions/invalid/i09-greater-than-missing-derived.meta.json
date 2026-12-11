@@ -1,0 +1,14 @@
+{
+  "name": "greater_than missing derived operand",
+  "fixture": "i09-greater-than-missing-derived.json",
+  "document": "F050",
+  "expected": "invalid",
+  "purpose": "The parent maintenance row is included but CALC-012's maintenance whole_months output is absent. The inline presentation condition must error, not suppress the month fragment silently.",
+  "expect_conditions": {
+    "COND-F050-004": "TRUE"
+  },
+  "expect_condition_errors": [
+    "INL-F050-002"
+  ],
+  "data": "Synthetic only. No real client, address or identification data."
+}

@@ -1,0 +1,9 @@
+﻿{
+    "name":  "CPF and loan together",
+    "fixture":  "f055-cpf-and-loan.json",
+    "document":  "F055",
+    "phase":  "PRE_CALC",
+    "expected":  "valid",
+    "purpose":  "Both values present in the enum_set. They are not alternatives (AMR-014): both rows print and both totals deduct. Guards against the legacy equality test being reintroduced.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

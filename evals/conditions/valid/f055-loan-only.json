@@ -1,0 +1,22 @@
+{
+    "schema_version":  "1.0.0",
+    "redemption":  {
+                       "types":  [
+                                     "loan"
+                                 ]
+                   },
+    "property":  {
+                     "use_type":  "residential",
+                     "building_type":  "landed",
+                     "occupancy":  "vacant"
+                 },
+    "mcst":  {
+                 "subject_to_mcst":  false
+             },
+    "stakeholder_monies":  {
+                               "held_by_vendor_solicitors":  false
+                           },
+    "loan_redemptions":  {
+                             "total_amount":  200000
+                         }
+}

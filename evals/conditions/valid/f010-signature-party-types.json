@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "vendors": {
+    "entries": [
+      {
+        "name": "Example Vendor Individual",
+        "party_type": "individual"
+      },
+      {
+        "name": "Example Vendor Company",
+        "party_type": "company"
+      }
+    ]
+  },
+  "purchasers": {
+    "entries": [
+      {
+        "name": "Example Purchaser Individual",
+        "party_type": "individual",
+        "id_type": "nric",
+        "id_number": "S0000001A"
+      },
+      {
+        "name": "Example Purchaser Company",
+        "party_type": "company",
+        "id_type": "rcb",
+        "id_number": "200000001A"
+      }
+    ]
+  }
+}

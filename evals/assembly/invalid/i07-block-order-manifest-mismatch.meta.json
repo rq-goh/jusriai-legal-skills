@@ -1,0 +1,12 @@
+{
+  "fixture": "i07-block-order-manifest-mismatch.json",
+  "expected": "invalid",
+  "purpose": "Flattened block order must match the builder-supplied manifest.",
+  "matter": {
+    "schema_version": "1.0.0"
+  },
+  "order_manifest": [
+    "SYN-WRONG"
+  ],
+  "expected_check": "ASM-07"
+}

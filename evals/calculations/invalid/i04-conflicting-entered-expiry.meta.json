@@ -1,0 +1,21 @@
+{
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "document":  "F010",
+    "fixture":  "i04-conflicting-entered-expiry.json",
+    "purpose":  "The period is the entered side, so CALC-001 derives 2026-08-15, but an expiry date of 2026-08-20 is also present. The entered value must stand, the computed value must NOT be written, and the disagreement must be reported as a conflict rather than resolved by overwriting.",
+    "expected":  "invalid",
+    "name":  "Forbidden overwrite: entered expiry conflicts with the derived one",
+    "expect_availability":  {
+                                "option.expiry_date":  "AUTHORITATIVE_INPUT_PRESENT"
+                            },
+    "gates":  {
+                  "VAL-S08":  "passed",
+                  "VAL-S15":  "passed"
+              },
+    "expect_conflicts":  [
+                             "option.expiry_date"
+                         ],
+    "expect_paths":  {
+                         "option.expiry_date":  "2026-08-20"
+                     }
+}

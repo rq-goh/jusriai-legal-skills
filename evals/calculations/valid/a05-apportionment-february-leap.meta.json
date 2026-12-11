@@ -1,0 +1,20 @@
+{
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "name":  "a05-apportionment-february-leap",
+    "purpose":  "February in a leap year: 29-day denominator.",
+    "fixture":  "a05-apportionment-february-leap.json",
+    "expect_paths":  {
+                         "apportionments.start_date":  "2028-02-10",
+                         "apportionments.property_tax.whole_months":  0,
+                         "apportionments.property_tax.first_partial_numerator":  20,
+                         "apportionments.property_tax.first_partial_denominator":  29,
+                         "apportionments.property_tax.final_partial_numerator":  0,
+                         "apportionments.property_tax.final_partial_denominator":  1
+                     },
+    "expected":  "valid",
+    "document":  "F050",
+    "gates":  {
+                  "VAL-S08":  "passed",
+                  "VAL-S15":  "passed"
+              }
+}

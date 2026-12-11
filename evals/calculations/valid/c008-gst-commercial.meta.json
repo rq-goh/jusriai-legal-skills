@@ -1,0 +1,17 @@
+{
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "name":  "CALC-008 commercial GST",
+    "purpose":  "Commercial: 500,000.00 at 9.00% = 45,000.00, the documented example. No default rate is ever substituted.",
+    "fixture":  "c008-gst-commercial.json",
+    "expect_paths":  {
+                         "gst.applicable":  true,
+                         "gst.base_amount":  500000,
+                         "gst.amount":  45000
+                     },
+    "expected":  "valid",
+    "document":  "F055",
+    "gates":  {
+                  "VAL-S08":  "passed",
+                  "VAL-S15":  "passed"
+              }
+}

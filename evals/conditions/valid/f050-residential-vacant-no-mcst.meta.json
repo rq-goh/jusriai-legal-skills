@@ -1,0 +1,14 @@
+{
+    "expect_conditions":  {
+                              "COND-F050-001":  "FALSE",
+                              "COND-F050-002":  "FALSE",
+                              "COND-F050-003":  "FALSE",
+                              "COND-F050-004":  "FALSE"
+                          },
+    "name":  "F050 residential, vacant, no MCST",
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "purpose":  "All four F050 row conditions FALSE. No GST row, no tenancy rows, no maintenance row. The property-tax row is ungated and carries no condition at all.",
+    "fixture":  "f050-residential-vacant-no-mcst.json",
+    "expected":  "valid",
+    "document":  "F050"
+}

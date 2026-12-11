@@ -1,0 +1,11 @@
+{
+  "name": "greater_than rejects wrong matter type",
+  "fixture": "i10-greater-than-wrong-type.json",
+  "document": "F050",
+  "expected": "invalid",
+  "purpose": "whole_months is a string rather than integer. The evaluator must fail closed rather than numerically coercing it.",
+  "expect_condition_errors": [
+    "INL-F050-001"
+  ],
+  "data": "Synthetic only. No real client, address or identification data."
+}

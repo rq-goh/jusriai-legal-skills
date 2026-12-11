@@ -1,0 +1,27 @@
+{
+    "expected":  "valid",
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "name":  "F055 vendor account, documented worked example",
+    "purpose":  "CALC-016/017/019/020/021 end to end. 500,000.00 + 0.00 - 25,000.00 - 80,000.00 - 200,000.00 - 0.00 - 10,000.00 - 0.00 - 3,000.00 = 182,000.00; + 1,088.71 + 406.45 + 24,000.00 = 207,495.16. Verified independently against calculation-rules.md CALC-019 and CALC-021. Also proves CPF and loan coexist and that agent.commission_amount is used as entered, never derived.",
+    "expect_paths":  {
+                         "cpf_refunds.total_amount":  80000,
+                         "loan_redemptions.total_amount":  200000,
+                         "deposit.amount_payable_on_exercise":  24000,
+                         "stakeholder_monies.release_amount":  24000,
+                         "apportionments.property_tax.amount":  1088.71,
+                         "apportionments.maintenance.amount":  406.45,
+                         "completion_account.vendor.proceeds_before_apportionments":  182000,
+                         "completion_account.vendor.net_proceeds":  207495.16,
+                         "agent.commission_amount":  10000
+                     },
+    "fixture":  "f055-account-total-worked-example.json",
+    "expect_absent":  [
+                          "completion_account.purchaser.balance_payable",
+                          "agent.commission_rate_percent"
+                      ],
+    "document":  "F055",
+    "gates":  {
+                  "VAL-S08":  "passed",
+                  "VAL-S15":  "passed"
+              }
+}
