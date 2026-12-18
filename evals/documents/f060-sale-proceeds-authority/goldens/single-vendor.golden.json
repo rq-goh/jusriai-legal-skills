@@ -1,0 +1,1130 @@
+{
+  "kind": "document",
+  "trace": {
+    "document_id": "F060",
+    "spec_block_id": "F060-DOCUMENT",
+    "canonical_fields": [],
+    "calculation_ids": [],
+    "validation_ids": [],
+    "rendering_primitive_ids": [],
+    "wording_source": "document_spec"
+  },
+  "order": 0,
+  "document_key": "sale-proceeds-authority",
+  "title": "F060 - Client\u0027s Authority for payment of sale proceeds",
+  "base_styles": "legacy-f060-v1",
+  "spec_version": "1.0.0",
+  "matter_ref": "P6-F060-SINGLE",
+  "required_styles": [
+    "Normal",
+    "Heading2",
+    "Footer"
+  ],
+  "sections": [
+    {
+      "kind": "section",
+      "trace": {
+        "document_id": "F060",
+        "spec_block_id": "F060-SECTION-01",
+        "canonical_fields": [],
+        "calculation_ids": [],
+        "validation_ids": [],
+        "rendering_primitive_ids": [
+          "REN-040"
+        ],
+        "wording_source": "document_spec"
+      },
+      "order": 0,
+      "page_width": 11909,
+      "page_height": 16834,
+      "margin_top": 1440,
+      "margin_bottom": 1440,
+      "margin_left": 1728,
+      "margin_right": 1728,
+      "footer": {
+        "kind": "footer",
+        "trace": {
+          "document_id": "F060",
+          "spec_block_id": "F060-FOOTER",
+          "canonical_fields": [],
+          "calculation_ids": [],
+          "validation_ids": [],
+          "rendering_primitive_ids": [
+            "REN-040"
+          ],
+          "wording_source": "document_spec"
+        },
+        "order": 0,
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "order": 0,
+            "runs": [
+              {
+                "kind": "run",
+                "order": 0,
+                "text": "F060 – Letter of Authority to Vendors Solicitors (regarding payment of sale proceeds)",
+                "trace": {
+                  "calculation_ids": [],
+                  "canonical_fields": [],
+                  "document_id": "F060",
+                  "rendering_primitive_ids": [
+                    "REN-040"
+                  ],
+                  "spec_block_id": "F060-FOOTER",
+                  "validation_ids": [],
+                  "wording_source": "document_spec"
+                }
+              }
+            ],
+            "style": "Footer",
+            "trace": {
+              "calculation_ids": [],
+              "canonical_fields": [],
+              "document_id": "F060",
+              "rendering_primitive_ids": [
+                "REN-040"
+              ],
+              "spec_block_id": "F060-FOOTER",
+              "validation_ids": [],
+              "wording_source": "document_spec"
+            }
+          }
+        ],
+        "is_empty": false
+      },
+      "blocks": [
+        {
+          "alignment": "center",
+          "borders": {
+            "bottom": {
+              "color": "auto",
+              "size": 24,
+              "space": 0,
+              "style": "thickThinSmallGap"
+            },
+            "top": {
+              "color": "auto",
+              "size": 24,
+              "space": 1,
+              "style": "thinThickSmallGap"
+            }
+          },
+          "kind": "paragraph",
+          "order": 0,
+          "runs": [
+            {
+              "bold": true,
+              "kind": "run",
+              "order": 0,
+              "text": "Alex Example",
+              "trace": {
+                "calculation_ids": [
+                  "CALC-024"
+                ],
+                "canonical_fields": [
+                  "vendors.names_joined"
+                ],
+                "document_id": "F060",
+                "rendering_primitive_ids": [
+                  "REN-016",
+                  "REN-028",
+                  "REN-039"
+                ],
+                "spec_block_id": "F060-H-01",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "trace": {
+            "calculation_ids": [
+              "CALC-024"
+            ],
+            "canonical_fields": [
+              "vendors.names_joined"
+            ],
+            "document_id": "F060",
+            "rendering_primitive_ids": [
+              "REN-016",
+              "REN-028",
+              "REN-039"
+            ],
+            "spec_block_id": "F060-H-01",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "alignment": "center",
+          "borders": {
+            "bottom": {
+              "color": "auto",
+              "size": 24,
+              "space": 0,
+              "style": "thickThinSmallGap"
+            },
+            "top": {
+              "color": "auto",
+              "size": 24,
+              "space": 1,
+              "style": "thinThickSmallGap"
+            }
+          },
+          "kind": "paragraph",
+          "order": 1,
+          "runs": [
+            {
+              "bold": true,
+              "kind": "run",
+              "order": 0,
+              "preserve_verbatim": true,
+              "text": "10 Example Street\nSingapore 111111",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [
+                  "vendors.entries[0].address"
+                ],
+                "document_id": "F060",
+                "rendering_primitive_ids": [
+                  "REN-020",
+                  "REN-022",
+                  "REN-024",
+                  "REN-028",
+                  "REN-039"
+                ],
+                "spec_block_id": "F060-H-02",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [
+              "vendors.entries[0].address"
+            ],
+            "document_id": "F060",
+            "rendering_primitive_ids": [
+              "REN-020",
+              "REN-022",
+              "REN-024",
+              "REN-028",
+              "REN-039"
+            ],
+            "spec_block_id": "F060-H-02",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "count": 2,
+          "kind": "spacer",
+          "order": 2,
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F060",
+            "rendering_primitive_ids": [
+              "REN-031"
+            ],
+            "spec_block_id": "F060-Z-01",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "blank_style": "open_space",
+          "kind": "manual_blank",
+          "label": "Date: ",
+          "order": 3,
+          "prohibited_to_populate": false,
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F060",
+            "rendering_primitive_ids": [
+              "REN-012"
+            ],
+            "spec_block_id": "F060-L-01",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "count": 1,
+          "kind": "spacer",
+          "order": 4,
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F060",
+            "rendering_primitive_ids": [
+              "REN-031"
+            ],
+            "spec_block_id": "F060-Z-02",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "alignment": "left",
+          "kind": "paragraph",
+          "order": 5,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "Example Vendor Solicitors LLP",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [
+                  "solicitors.vendor.firm"
+                ],
+                "document_id": "F060",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F060-L-03",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [
+              "solicitors.vendor.firm"
+            ],
+            "document_id": "F060",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F060-L-03",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "alignment": "left",
+          "kind": "paragraph",
+          "order": 6,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "preserve_verbatim": true,
+              "text": "30 Example Tower\nSingapore 222222",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [
+                  "solicitors.vendor.address"
+                ],
+                "document_id": "F060",
+                "rendering_primitive_ids": [
+                  "REN-020",
+                  "REN-022"
+                ],
+                "spec_block_id": "F060-L-04",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [
+              "solicitors.vendor.address"
+            ],
+            "document_id": "F060",
+            "rendering_primitive_ids": [
+              "REN-020",
+              "REN-022"
+            ],
+            "spec_block_id": "F060-L-04",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "count": 1,
+          "kind": "spacer",
+          "order": 7,
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F060",
+            "rendering_primitive_ids": [
+              "REN-031"
+            ],
+            "spec_block_id": "F060-Z-03",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "paragraph",
+          "order": 8,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "Attention To : JAMIE COUNSEL",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [
+                  "solicitors.vendor.contact_name"
+                ],
+                "document_id": "F060",
+                "rendering_primitive_ids": [
+                  "REN-015"
+                ],
+                "spec_block_id": "F060-L-06",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [
+              "solicitors.vendor.contact_name"
+            ],
+            "document_id": "F060",
+            "rendering_primitive_ids": [
+              "REN-015"
+            ],
+            "spec_block_id": "F060-L-06",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "count": 1,
+          "kind": "spacer",
+          "order": 9,
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F060",
+            "rendering_primitive_ids": [
+              "REN-031"
+            ],
+            "spec_block_id": "F060-Z-04",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "paragraph",
+          "order": 10,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "Dear Sirs",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F060",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F060-L-08",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F060",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F060-L-08",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "count": 1,
+          "kind": "spacer",
+          "order": 11,
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F060",
+            "rendering_primitive_ids": [
+              "REN-031"
+            ],
+            "spec_block_id": "F060-Z-05",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "paragraph",
+          "order": 12,
+          "runs": [
+            {
+              "bold": true,
+              "kind": "run",
+              "order": 0,
+              "preserve_verbatim": true,
+              "text": "AUTHORISATION FOR PAYMENT OF SALE PROCEEDS FROM ",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F060",
+                "rendering_primitive_ids": [
+                  "REN-028"
+                ],
+                "spec_block_id": "F060-S-01",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F060",
+            "rendering_primitive_ids": [
+              "REN-028"
+            ],
+            "spec_block_id": "F060-S-01",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "paragraph",
+          "order": 13,
+          "runs": [
+            {
+              "bold": true,
+              "kind": "run",
+              "order": 0,
+              "preserve_verbatim": true,
+              "text": "SALE OF 11 EXAMPLE LANE\nSINGAPORE 123456",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [
+                  "property.address"
+                ],
+                "document_id": "F060",
+                "rendering_primitive_ids": [
+                  "REN-015",
+                  "REN-022",
+                  "REN-028"
+                ],
+                "spec_block_id": "F060-S-02",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [
+              "property.address"
+            ],
+            "document_id": "F060",
+            "rendering_primitive_ids": [
+              "REN-015",
+              "REN-022",
+              "REN-028"
+            ],
+            "spec_block_id": "F060-S-02",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "count": 1,
+          "kind": "spacer",
+          "order": 14,
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F060",
+            "rendering_primitive_ids": [
+              "REN-031"
+            ],
+            "spec_block_id": "F060-Z-06",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "paragraph",
+          "order": 15,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "We refer to the completion of the sale of our Property scheduled to take place on 15 September 2026.",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [
+                  "completion.scheduled_date"
+                ],
+                "document_id": "F060",
+                "rendering_primitive_ids": [
+                  "REN-006",
+                  "REN-018"
+                ],
+                "spec_block_id": "F060-B-01",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [
+              "completion.scheduled_date"
+            ],
+            "document_id": "F060",
+            "rendering_primitive_ids": [
+              "REN-006",
+              "REN-018"
+            ],
+            "spec_block_id": "F060-B-01",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "count": 1,
+          "kind": "spacer",
+          "order": 16,
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F060",
+            "rendering_primitive_ids": [
+              "REN-031"
+            ],
+            "spec_block_id": "F060-Z-07",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "paragraph",
+          "order": 17,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "We hereby instruct and authorise you to pay the balance of the sale proceeds into the following bank account -",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F060",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F060-B-02",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F060",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F060-B-02",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "count": 1,
+          "kind": "spacer",
+          "order": 18,
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F060",
+            "rendering_primitive_ids": [
+              "REN-031"
+            ],
+            "spec_block_id": "F060-Z-08",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "blank_style": "underscore_run",
+          "kind": "manual_blank",
+          "label": "Name of Bank: ",
+          "length": 57,
+          "order": 19,
+          "prohibited_sources": [
+            "loan_redemptions.entries[].mortgagee_name"
+          ],
+          "prohibited_to_populate": true,
+          "reason": "F060 payment and banking details are completed manually and must never be populated by automation.",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F060",
+            "rendering_primitive_ids": [
+              "REN-014"
+            ],
+            "spec_block_id": "F060-P-01",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "count": 1,
+          "kind": "spacer",
+          "order": 20,
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F060",
+            "rendering_primitive_ids": [
+              "REN-031"
+            ],
+            "spec_block_id": "F060-Z-09",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "blank_style": "underscore_run",
+          "kind": "manual_blank",
+          "label": "Name of Account Holder: ",
+          "length": 48,
+          "order": 21,
+          "prohibited_sources": [
+            "vendors.entries[].name",
+            "vendors.names_joined"
+          ],
+          "prohibited_to_populate": true,
+          "reason": "F060 payment and banking details are completed manually and must never be populated by automation.",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F060",
+            "rendering_primitive_ids": [
+              "REN-014"
+            ],
+            "spec_block_id": "F060-P-02",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "count": 1,
+          "kind": "spacer",
+          "order": 22,
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F060",
+            "rendering_primitive_ids": [
+              "REN-031"
+            ],
+            "spec_block_id": "F060-Z-10",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "blank_style": "underscore_run",
+          "kind": "manual_blank",
+          "label": "Bank Account No: ",
+          "length": 54,
+          "order": 23,
+          "prohibited_sources": [
+            "loan_redemptions.entries[].mortgagee_rcb_no",
+            "loan_redemptions.entries[].mortgagee_file_reference"
+          ],
+          "prohibited_to_populate": true,
+          "reason": "F060 payment and banking details are completed manually and must never be populated by automation.",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F060",
+            "rendering_primitive_ids": [
+              "REN-014"
+            ],
+            "spec_block_id": "F060-P-03",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "count": 1,
+          "kind": "spacer",
+          "order": 24,
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F060",
+            "rendering_primitive_ids": [
+              "REN-031"
+            ],
+            "spec_block_id": "F060-Z-11",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "paragraph",
+          "order": 25,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "OR",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F060",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F060-B-03",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "Heading2",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F060",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F060-B-03",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "count": 1,
+          "kind": "spacer",
+          "order": 26,
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F060",
+            "rendering_primitive_ids": [
+              "REN-031"
+            ],
+            "spec_block_id": "F060-Z-12",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "paragraph",
+          "order": 27,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "We hereby instruct and authorise the payment of the balance sale proceeds by cheque made payable to -",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F060",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F060-B-04",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F060",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F060-B-04",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "count": 1,
+          "kind": "spacer",
+          "order": 28,
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F060",
+            "rendering_primitive_ids": [
+              "REN-031"
+            ],
+            "spec_block_id": "F060-Z-13",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "blank_style": "underscore_run",
+          "kind": "manual_blank",
+          "label": "Name on Cheque: ",
+          "length": 53,
+          "order": 29,
+          "prohibited_sources": [
+            "vendors.entries[].name",
+            "vendors.names_joined"
+          ],
+          "prohibited_to_populate": true,
+          "reason": "F060 payment and banking details are completed manually and must never be populated by automation.",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F060",
+            "rendering_primitive_ids": [
+              "REN-014"
+            ],
+            "spec_block_id": "F060-P-04",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "count": 1,
+          "kind": "spacer",
+          "order": 30,
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F060",
+            "rendering_primitive_ids": [
+              "REN-031"
+            ],
+            "spec_block_id": "F060-Z-14",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "paragraph",
+          "order": 31,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "preserve_verbatim": true,
+              "text": "And the person authorised to collect the cheque from your office is – ",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F060",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F060-B-05",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F060",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F060-B-05",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "count": 1,
+          "kind": "spacer",
+          "order": 32,
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F060",
+            "rendering_primitive_ids": [
+              "REN-031"
+            ],
+            "spec_block_id": "F060-Z-15",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "blank_style": "underscore_run",
+          "kind": "manual_blank",
+          "label": "Name of Person Collecting Cheque: ",
+          "length": 40,
+          "order": 33,
+          "prohibited_sources": [
+            "vendors.entries[].name",
+            "purchasers.entries[].name",
+            "solicitors.vendor.contact_name",
+            "solicitors.purchaser.contact_name",
+            "agent.name"
+          ],
+          "prohibited_to_populate": true,
+          "reason": "F060 payment and banking details are completed manually and must never be populated by automation.",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F060",
+            "rendering_primitive_ids": [
+              "REN-014"
+            ],
+            "spec_block_id": "F060-P-05",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "count": 2,
+          "kind": "spacer",
+          "order": 34,
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F060",
+            "rendering_primitive_ids": [
+              "REN-031"
+            ],
+            "spec_block_id": "F060-Z-16",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "paragraph",
+          "order": 35,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "Thank You,",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F060",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F060-B-06",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F060",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F060-B-06",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "count": 1,
+          "kind": "spacer",
+          "order": 36,
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F060",
+            "rendering_primitive_ids": [
+              "REN-031"
+            ],
+            "spec_block_id": "F060-Z-17",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "collection_source": "vendors.entries",
+          "iterations": [
+            {
+              "blocks": [
+                {
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [
+                        {
+                          "kind": "run",
+                          "order": 0,
+                          "text": "Alex Example",
+                          "trace": {
+                            "calculation_ids": [],
+                            "canonical_fields": [
+                              "vendors.entries[].name"
+                            ],
+                            "document_id": "F060",
+                            "rendering_primitive_ids": [
+                              "REN-023",
+                              "REN-025"
+                            ],
+                            "spec_block_id": "F060-X-01",
+                            "validation_ids": [],
+                            "wording_source": "document_spec"
+                          }
+                        }
+                      ],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [
+                          "vendors.entries[].name"
+                        ],
+                        "document_id": "F060",
+                        "rendering_primitive_ids": [
+                          "REN-023",
+                          "REN-025"
+                        ],
+                        "spec_block_id": "F060-X-01",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "form": "paragraphs",
+                  "kind": "signature_block",
+                  "order": 0,
+                  "signature_rule": false,
+                  "signer_index": 0,
+                  "signer_role": "vendor",
+                  "signing_space_lines": 3,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [
+                      "vendors.entries[].name"
+                    ],
+                    "document_id": "F060",
+                    "rendering_primitive_ids": [
+                      "REN-023",
+                      "REN-025"
+                    ],
+                    "spec_block_id": "F060-X-01",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  }
+                }
+              ],
+              "index": 0
+            }
+          ],
+          "kind": "resolved_repeat",
+          "order": 37,
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [
+              "vendors.entries"
+            ],
+            "document_id": "F060",
+            "rendering_primitive_ids": [
+              "REN-023",
+              "REN-025"
+            ],
+            "spec_block_id": "F060-X-01",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        }
+      ]
+    }
+  ]
+}

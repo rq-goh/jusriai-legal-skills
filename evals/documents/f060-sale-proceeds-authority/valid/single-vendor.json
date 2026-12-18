@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "matter": {
+    "reference": "P6-F060-SINGLE",
+    "workflow": "option_completed"
+  },
+  "property": {
+    "address": "11 Example Lane\nSingapore 123456"
+  },
+  "vendors": {
+    "entries": [
+      {
+        "name": "Alex Example",
+        "party_type": "individual",
+        "address": "10 Example Street\nSingapore 111111"
+      }
+    ],
+    "names_joined": "Alex Example"
+  },
+  "completion": {
+    "scheduled_date": "2026-09-15"
+  },
+  "solicitors": {
+    "vendor": {
+      "firm": "Example Vendor Solicitors LLP",
+      "address": "30 Example Tower\nSingapore 222222",
+      "contact_name": "Jamie Counsel"
+    }
+  }
+}

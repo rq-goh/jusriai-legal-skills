@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0.0",
+  "matter": {
+    "reference": "P6-F060-LEAK",
+    "workflow": "option_completed"
+  },
+  "property": {
+    "address": "55 Safe Property Road",
+    "use_type": "commercial",
+    "occupancy": "tenanted",
+    "annual_value": 60000,
+    "tax_rate_percent": 10,
+    "tax_billing_period": "annual",
+    "tax_period_start_date": "2026-01-01"
+  },
+  "vendors": {
+    "entries": [
+      {
+        "name": "Leak Test Vendor",
+        "party_type": "individual",
+        "address": "77 Safe Sender Street"
+      }
+    ],
+    "names_joined": "Leak Test Vendor"
+  },
+  "sale": {
+    "price_amount": 888888.88
+  },
+  "gst": {
+    "rate_percent": 9,
+    "base_amount": 888888.88,
+    "amount": 79999.99
+  },
+  "completion": {
+    "scheduled_date": "2026-10-20",
+    "vendor_solicitor_bills_amount": 4321.1
+  },
+  "redemption": {
+    "types": [
+      "cpf",
+      "loan"
+    ]
+  },
+  "cpf_refunds": {
+    "entries": [
+      {
+        "vendor_ref": "v1",
+        "applies": true,
+        "amount": 54321.09
+      }
+    ],
+    "total_amount": 54321.09
+  },
+  "loan_redemptions": {
+    "entries": [
+      {
+        "facility_type": "housing_loan",
+        "amount": 345678.9,
+        "mortgagee_name": "PLANTED BANK NAME",
+        "mortgagee_rcb_no": "PLANTED ACCOUNT 9988",
+        "mortgagee_file_reference": "PLANTED FILE REF"
+      }
+    ],
+    "total_amount": 345678.9
+  },
+  "agent": {
+    "name": "PLANTED COLLECTING PERSON",
+    "commission_rate_percent": 2,
+    "commission_amount": 17777.77
+  },
+  "stakeholder_monies": {
+    "held_by_vendor_solicitors": true,
+    "release_amount": 44444.44
+  },
+  "solicitors": {
+    "vendor": {
+      "firm": "Safety Test Legal LLP",
+      "address": "1 Safe Legal Centre",
+      "contact_name": "Safe Solicitor"
+    },
+    "purchaser": {
+      "firm": "Other Legal LLP",
+      "address": "2 Other Centre",
+      "contact_name": "PLANTED CHEQUE PAYEE",
+      "file_reference": "OTHER-123"
+    }
+  }
+}
