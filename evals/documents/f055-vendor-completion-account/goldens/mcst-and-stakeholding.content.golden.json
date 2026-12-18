@@ -1,0 +1,212 @@
+{
+    "reference_version":  "1.0.0",
+    "reference_type":  "independent_content_golden",
+    "document_id":  "F055",
+    "scenario":  "mcst-and-stakeholding",
+    "heading":  [
+                    "COMPLETION ACCOUNT RELATING TO SALE OF",
+                    "",
+                    "9 Example Way",
+                    ""
+                ],
+    "conditions":  {
+                       "COND-F055-001":  false,
+                       "COND-F055-002":  false,
+                       "COND-F055-003":  false,
+                       "COND-F055-004":  false,
+                       "COND-F055-005":  false,
+                       "COND-F055-006":  false,
+                       "COND-F055-007":  false,
+                       "COND-F055-008":  true,
+                       "COND-F055-009":  true
+                   },
+    "physical_rows":  20,
+    "rows":  [
+                 {
+                     "row_id":  "F055-R-01",
+                     "label_paragraphs":  [
+                                              "Sale Price"
+                                          ],
+                     "deduction":  "",
+                     "running_amount":  "$500,000.00",
+                     "merged_label":  false
+                 },
+                 {
+                     "row_id":  "F055-R-02",
+                     "label_paragraphs":  [
+
+                                          ],
+                     "deduction":  "",
+                     "running_amount":  "",
+                     "merged_label":  false
+                 },
+                 {
+                     "row_id":  "F055-R-03",
+                     "label_paragraphs":  [
+
+                                          ],
+                     "deduction":  "",
+                     "running_amount":  "",
+                     "merged_label":  false
+                 },
+                 {
+                     "row_id":  "F055-R-04",
+                     "label_paragraphs":  [
+                                              "LESS"
+                                          ],
+                     "deduction":  "",
+                     "running_amount":  "",
+                     "merged_label":  false
+                 },
+                 {
+                     "row_id":  "F055-R-05",
+                     "label_paragraphs":  [
+                                              "Deposit (Option fee + fee paid on exercise of option)"
+                                          ],
+                     "deduction":  "$25,000.00",
+                     "running_amount":  "",
+                     "merged_label":  false
+                 },
+                 {
+                     "row_id":  "F055-R-06",
+                     "label_paragraphs":  [
+
+                                          ],
+                     "deduction":  "",
+                     "running_amount":  "",
+                     "merged_label":  false
+                 },
+                 {
+                     "row_id":  "F055-R-07",
+                     "label_paragraphs":  [
+
+                                          ],
+                     "deduction":  "",
+                     "running_amount":  "",
+                     "merged_label":  false
+                 },
+                 {
+                     "row_id":  "F055-R-08",
+                     "label_paragraphs":  [
+
+                                          ],
+                     "deduction":  "",
+                     "running_amount":  "",
+                     "merged_label":  false
+                 },
+                 {
+                     "row_id":  "F055-R-09",
+                     "label_paragraphs":  [
+
+                                          ],
+                     "deduction":  "",
+                     "running_amount":  "",
+                     "merged_label":  false
+                 },
+                 {
+                     "row_id":  "F055-R-10",
+                     "label_paragraphs":  [
+
+                                          ],
+                     "deduction":  "",
+                     "running_amount":  "",
+                     "merged_label":  false
+                 },
+                 {
+                     "row_id":  "F055-R-11",
+                     "label_paragraphs":  [
+
+                                          ],
+                     "deduction":  "",
+                     "running_amount":  "",
+                     "merged_label":  false
+                 },
+                 {
+                     "row_id":  "F055-R-12",
+                     "label_paragraphs":  [
+
+                                          ],
+                     "deduction":  "",
+                     "running_amount":  "",
+                     "merged_label":  false
+                 },
+                 {
+                     "row_id":  "F055-R-13",
+                     "label_paragraphs":  [
+
+                                          ],
+                     "deduction":  "",
+                     "running_amount":  "$ 475,000.00",
+                     "merged_label":  false
+                 },
+                 {
+                     "row_id":  "F055-R-14",
+                     "label_paragraphs":  [
+
+                                          ],
+                     "deduction":  "",
+                     "running_amount":  "",
+                     "merged_label":  false
+                 },
+                 {
+                     "row_id":  "F055-R-15",
+                     "label_paragraphs":  [
+                                              "ADD"
+                                          ],
+                     "deduction":  "",
+                     "running_amount":  "",
+                     "merged_label":  false
+                 },
+                 {
+                     "row_id":  "F055-R-16",
+                     "label_paragraphs":  [
+                                              "Apportionment of Maintenance Charges (including Sinking Fund) from 21 August 2026 to 30 September 2026 @ $300.00 per month"
+                                          ],
+                     "deduction":  "",
+                     "running_amount":  "$ 406.45",
+                     "merged_label":  false
+                 },
+                 {
+                     "row_id":  "F055-R-17",
+                     "label_paragraphs":  [
+                                              "Apportionment of Property Tax",
+                                              "from 21 August 2026 to 31 December 2026 @ 10.00 % pa on IRAS Annual Value of $30,000.00"
+                                          ],
+                     "deduction":  "",
+                     "running_amount":  "$ 1,088.71",
+                     "merged_label":  false
+                 },
+                 {
+                     "row_id":  "F055-R-18",
+                     "label_paragraphs":  [
+                                              "Release of Option Monies held in Stakeholding"
+                                          ],
+                     "deduction":  "",
+                     "running_amount":  "$24,000.00",
+                     "merged_label":  false
+                 },
+                 {
+                     "row_id":  "F055-R-19",
+                     "label_paragraphs":  [
+
+                                          ],
+                     "deduction":  "",
+                     "running_amount":  "",
+                     "merged_label":  false
+                 },
+                 {
+                     "row_id":  "F055-R-20",
+                     "label_paragraphs":  [
+                                              "COMPLETION TOTAL"
+                                          ],
+                     "deduction":  "",
+                     "running_amount":  "$ 500,495.16",
+                     "merged_label":  true
+                 }
+             ],
+    "post_table_spacer_count":  1,
+    "closing_sentence":  "The total amount payable to the Vendor on Completion is $500,495.16",
+    "footer":  "F055 - Completion Account to Vendor Client",
+    "expected_subtotal":  475000,
+    "expected_completion_total":  500495.16
+}

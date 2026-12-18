@@ -1,0 +1,83 @@
+{
+    "profile_version": "1.0.0",
+    "profile_status": "draft",
+    "document_key": "completion-account-vendor",
+    "style_profile": "legacy-f055-v1",
+    "page": {
+        "width_twips": 11907,
+        "height_twips": 16840,
+        "margin_top_twips": 1152,
+        "margin_bottom_twips": 1152,
+        "margin_left_twips": 1440,
+        "margin_right_twips": 1440,
+        "header_distance_twips": 720,
+        "footer_distance_twips": 720
+    },
+    "typography": {
+        "font_family": "Arial",
+        "font_size_pt": 10,
+        "title_bold": true,
+        "title_alignment": "center",
+        "legacy_default_font_family": "Times New Roman"
+    },
+    "table": {
+        "count": 1,
+        "physical_rows": 20,
+        "columns": 3,
+        "column_widths_twips": [
+            4518,
+            2340,
+            2385
+        ],
+        "layout": "fixed",
+        "merged_label_rows": [
+            20
+        ],
+        "preserve_empty_rows": true,
+        "border_policy": "legacy_cell_overrides",
+        "decimal_tab_positions_twips": [
+            5040,
+            7020
+        ],
+        "visible_cell_borders": [
+            {
+                "row": 12,
+                "column": 3,
+                "edge": "bottom"
+            },
+            {
+                "row": 13,
+                "column": 2,
+                "edge": "right"
+            },
+            {
+                "row": 14,
+                "column": 3,
+                "edge": "top"
+            },
+            {
+                "row": 19,
+                "column": 3,
+                "edge": "bottom"
+            },
+            {
+                "row": 20,
+                "column": 1,
+                "edge": "right"
+            }
+        ],
+        "rule_below_final_total": false
+    },
+    "header": {
+        "present": false
+    },
+    "footer": {
+        "text": "F055 - Completion Account to Vendor Client"
+    },
+    "rendering": {
+        "preserve_address_case": true,
+        "preserve_assembly_text": true,
+        "recalculate_amounts": false,
+        "reevaluate_conditions": false
+    }
+}

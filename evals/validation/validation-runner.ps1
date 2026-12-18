@@ -421,6 +421,67 @@ function Get-MissingInputs {
 
     # 1. baseline: unconditional entries that are absent
     foreach ($e in $req.unconditional) {
+
+        # Step 29D.7D: honour the declared deposit alternative
+        # for completion accounts at the PRE_CALC input boundary.
+        if (
+            $Phase -eq 'PRE_CALC' -and
+            $Document -in @('F050', 'F055') -and
+            $e.path -eq 'deposit.total_amount' -and
+            $e.role -eq 'input-or-derived' -and
+            @($e.alternatives) -contains 'deposit.percentage'
+        ) {
+            $side = Resolve-CanonicalPath `
+                $Matter $ctx 'deposit.input_side' $known
+
+            $requiredPath = $null
+            $missingMessage = $null
+
+            if (-not $side.found) {
+                $requiredPath = 'deposit.input_side'
+                $missingMessage = 'Declare whether the contractual deposit was entered as an amount or percentage.'
+            }
+            else {
+                switch -CaseSensitive ($Matter.deposit.input_side) {
+                    'amount' {
+                        $requiredPath = 'deposit.total_amount'
+                    }
+                    'percentage' {
+                        $requiredPath = 'deposit.percentage'
+                    }
+                    default {
+                        $requiredPath = 'deposit.input_side'
+                        $missingMessage = 'Invalid deposit input side. Select amount or percentage.'
+                    }
+                }
+            }
+
+            if ($null -ne $missingMessage) {
+                $items.Add([pscustomobject]@{
+                    path = $requiredPath
+                    role = 'input'
+                    origin = 'baseline'
+                    validation_id = $null
+                    message = $missingMessage
+                })
+            }
+            else {
+                $answer = Resolve-CanonicalPath `
+                    $Matter $ctx $requiredPath $known
+
+                if (-not $answer.found) {
+                    $items.Add([pscustomobject]@{
+                        path = $requiredPath
+                        role = 'input'
+                        origin = 'baseline'
+                        validation_id = $null
+                        message = "$Document requires $requiredPath because it is the declared deposit input side."
+                    })
+                }
+            }
+
+            continue
+        }
         $r = Resolve-CanonicalPath $Matter $ctx $e.path $known
         $present = if ($r.kind -eq 'projection') { $r.found -and (@($r.items | Where-Object { -not $_.present }).Count -eq 0) } else { $r.found }
         if (-not $present) {

@@ -159,6 +159,30 @@ F060 is a degenerate case: it has no conditions at all, so every required field 
 
 The deposit is the **contractual** amount throughout; there is no "amount actually received" concept (`TA-7`).
 
+#### Approved deposit validation amendment — 18 December 2026
+
+Development approval: Step 29D.4.
+Implementation authorisation: Step 29D.6.
+Final legal acceptance remains pending.
+
+- VAL-S08.a1 remains unchanged: the contractual deposit must equal
+  the option fee plus the amount payable on exercise.
+- VAL-S08.a2: the amount payable on exercise must be non-negative.
+- A negative exercise fee blocks document generation. Report the
+  inconsistency and request review of the supplied amounts.
+- Never replace a negative amount with zero or automatically adjust
+  the option fee or contractual deposit.
+- An exercise fee of exactly zero requires review and confirmation,
+  rather than automatic rejection. Non-standard contractual
+  arrangements may exist. Final treatment is pending lawyer confirmation.
+- A positive exercise fee passes this additional constraint, subject
+  to all other applicable validation requirements.
+- The constraint applies on both deposit input paths and across
+  F010, F011, F050 and F055.
+
+The zero-value confirmation workflow is a separate implementation
+requirement. The non-negative assertion alone does not implement it.
+
 ### VAL-S09 — Party lists populated and typed
 
 | | |
