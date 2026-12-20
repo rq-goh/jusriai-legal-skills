@@ -1,0 +1,36 @@
+{
+    "expected":  "valid",
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "name":  "F050 purchaser account, documented worked example",
+    "purpose":  "CALC-022 end to end. 500,000.00 + 0.00 - 25,000.00 - 0.00 - 0.00 = 475,000.00; + 1,088.71 + 406.45 = 476,495.16. Verified independently against calculation-rules.md CALC-014, CALC-015 and CALC-022.",
+    "expect_paths":  {
+                         "apportionments.property_tax.monthly_amount":  250,
+                         "apportionments.property_tax.amount":  1088.71,
+                         "apportionments.maintenance.amount":  406.45,
+                         "apportionments.rent.amount":  0,
+                         "gst.amount":  0,
+                         "completion_account.purchaser.price_less_credits":  475000,
+                         "completion_account.purchaser.balance_payable":  476495.16
+                     },
+    "fixture":  "f050-account-total-worked-example.json",
+    "expect_absent":  [
+                          "completion_account.vendor.net_proceeds",
+                          "cpf_refunds.total_amount",
+                          "loan_redemptions.total_amount"
+                      ],
+    "document":  "F050",
+    "expect_availability":  {
+                                "completion.scheduled_date":  "AUTHORITATIVE_INPUT_PRESENT",
+                                "apportionments.start_date":  "DERIVED_BY_CALCULATION"
+                            },
+    "gates":  {
+                  "VAL-S08":  "passed",
+                  "VAL-S15":  "passed"
+              },
+    "expect_status":  {
+                          "CALC-003":  "SKIPPED_NOT_REQUIRED",
+                          "CALC-009":  "SUCCEEDED",
+                          "CALC-012":  "SUCCEEDED",
+                          "CALC-022":  "SUCCEEDED"
+                      }
+}

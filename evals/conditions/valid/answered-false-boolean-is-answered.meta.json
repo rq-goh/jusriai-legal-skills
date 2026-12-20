@@ -1,0 +1,13 @@
+{
+    "expect_conditions":  {
+                              "INL-F010-001":  "FALSE",
+                              "INL-F010-006":  "FALSE",
+                              "COND-F010-002":  "FALSE"
+                          },
+    "name":  "ANSWERED true: boolean false",
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "purpose":  "A boolean false is ANSWERED. Each equals-true condition therefore evaluates cleanly to FALSE rather than erroring or being treated as unanswered.",
+    "fixture":  "answered-false-boolean-is-answered.json",
+    "expected":  "valid",
+    "document":  "F010"
+}

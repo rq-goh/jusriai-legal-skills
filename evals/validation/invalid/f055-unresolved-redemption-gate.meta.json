@@ -1,0 +1,12 @@
+﻿{
+    "name":  "Unresolved redemption gate",
+    "fixture":  "f055-unresolved-redemption-gate.json",
+    "document":  "F055",
+    "phase":  "PRE_CALC",
+    "expected":  "invalid",
+    "expected_rules":  [
+                           "VAL-S02"
+                       ],
+    "purpose":  "redemption.types is unanswered, so whether CPF or loan data is required cannot be determined. Reported once as an unresolved gate.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

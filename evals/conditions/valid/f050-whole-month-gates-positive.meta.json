@@ -1,0 +1,13 @@
+{
+  "name": "F050 month-count presentation gates positive",
+  "fixture": "f050-whole-month-gates-positive.json",
+  "document": "F050",
+  "expected": "valid",
+  "purpose": "F050 §12 prints the '<N> months' fragment only when the CALC-012 whole_months value is greater than zero.",
+  "expect_conditions": {
+    "COND-F050-004": "TRUE",
+    "INL-F050-001": "TRUE",
+    "INL-F050-002": "TRUE"
+  },
+  "data": "Synthetic only. No real client, address or identification data."
+}

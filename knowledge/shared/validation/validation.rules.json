@@ -645,6 +645,24 @@
           "condition": { "op": "equals_sum", "path": "deposit.total_amount", "of": ["option.fee_amount", "deposit.amount_payable_on_exercise"] },
           "paths": ["deposit.total_amount", "option.fee_amount", "deposit.amount_payable_on_exercise"],
           "message": "The deposit does not reconcile: the total deposit must equal the option fee plus the amount payable on exercise. Report the three figures and the difference."
+        }        ,
+        {
+          "id": "VAL-S08.a2",
+          "when": {
+            "op": "exists",
+            "path": "deposit.amount_payable_on_exercise"
+          },
+          "condition": {
+            "op": "greater_than_or_equal",
+            "path": "deposit.amount_payable_on_exercise",
+            "value": 0
+          },
+          "paths": [
+            "deposit.total_amount",
+            "option.fee_amount",
+            "deposit.amount_payable_on_exercise"
+          ],
+          "message": "The amount payable on exercise is negative. Review the option fee and total contractual deposit before generating the document. No amounts have been changed."
         }
       ],
       "field_dependencies": ["deposit.total_amount", "option.fee_amount", "deposit.amount_payable_on_exercise"],

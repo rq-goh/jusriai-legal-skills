@@ -1,0 +1,9 @@
+﻿{
+    "name":  "Named agent with commission rate",
+    "fixture":  "f010-agent-with-rate.json",
+    "document":  "F010",
+    "phase":  "PRE_CALC",
+    "expected":  "valid",
+    "purpose":  "VAL-S19 for the Option documents: an agent is named and the commission rate the clause prints is supplied.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

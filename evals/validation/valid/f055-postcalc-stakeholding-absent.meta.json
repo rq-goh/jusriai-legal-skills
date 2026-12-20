@@ -1,0 +1,9 @@
+﻿{
+    "name":  "POST_CALC, no stakeholding held",
+    "fixture":  "f055-postcalc-stakeholding-absent.json",
+    "document":  "F055",
+    "phase":  "POST_CALC",
+    "expected":  "valid",
+    "purpose":  "held_by_vendor_solicitors is false, so the release is zero and the deposit row is unaffected.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

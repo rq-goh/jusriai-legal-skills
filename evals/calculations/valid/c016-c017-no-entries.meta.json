@@ -1,0 +1,16 @@
+{
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "name":  "Neither type selected, zero entries",
+    "purpose":  "An absent collection sums to 0.00 rather than blocking. ZERO() semantics for the account lines.",
+    "fixture":  "c016-c017-no-entries.json",
+    "expect_paths":  {
+                         "cpf_refunds.total_amount":  0,
+                         "loan_redemptions.total_amount":  0
+                     },
+    "expected":  "valid",
+    "document":  "F055",
+    "gates":  {
+                  "VAL-S08":  "passed",
+                  "VAL-S15":  "passed"
+              }
+}

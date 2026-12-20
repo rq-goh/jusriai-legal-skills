@@ -1,0 +1,22 @@
+{
+    "schema_version":  "1.0.0",
+    "gst":  {
+                "amount":  45000
+            },
+    "property":  {
+                     "use_type":  "commercial",
+                     "building_type":  "flat",
+                     "occupancy":  "tenanted"
+                 },
+    "mcst":  {
+                 "subject_to_mcst":  true
+             },
+    "apportionments":  {
+                           "rent":  {
+                                        "amount":  1064.52
+                                    },
+                           "maintenance":  {
+                                               "amount":  406.45
+                                           }
+                       }
+}

@@ -1,0 +1,9 @@
+﻿{
+    "name":  "Commercial with the required GST facts",
+    "fixture":  "f050-commercial-with-gst.json",
+    "document":  "F050",
+    "phase":  "PRE_CALC",
+    "expected":  "valid",
+    "purpose":  "The VAL-S11 trigger is active and the prevailing rate is supplied as an input.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

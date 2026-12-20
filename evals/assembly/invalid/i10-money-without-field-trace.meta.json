@@ -1,0 +1,12 @@
+{
+  "fixture": "i10-money-without-field-trace.json",
+  "expected": "invalid",
+  "purpose": "Money-bearing nodes require canonical field provenance.",
+  "matter": {
+    "schema_version": "1.0.0"
+  },
+  "order_manifest": [
+    "SYN-MONEY"
+  ],
+  "expected_check": "ASM-10"
+}

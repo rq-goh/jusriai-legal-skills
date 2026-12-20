@@ -1,0 +1,29 @@
+{
+    "schema_version":  "1.0.0",
+    "matter":  {
+                   "reference":  "SYN-V006",
+                   "workflow":  "option_completed"
+               },
+    "property":  {
+                     "address":  "11 Example Lane"
+                 },
+    "vendors":  {
+                    "entries":  [
+                                    {
+                                        "name":  "Example Vendor Six",
+                                        "party_type":  "individual",
+                                        "address":  "10 Example Street"
+                                    }
+                                ]
+                },
+    "completion":  {
+                       "scheduled_date":  "2026-06-02"
+                   },
+    "solicitors":  {
+                       "vendor":  {
+                                      "firm":  "Example Vendor Solicitors LLP",
+                                      "address":  "30 Example Tower",
+                                      "contact_name":  "Example Solicitor"
+                                  }
+                   }
+}

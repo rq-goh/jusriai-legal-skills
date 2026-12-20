@@ -1,0 +1,162 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<hd:componentLibrary xmlns:hd="http://www.hotdocs.com/schemas/component_library/2009" version="11">
+	<hd:preferences>
+		<hd:preference name="ENABLE_EDIT_ANSWER">True</hd:preference>
+		<hd:preference name="MARK_ANSWER_FIELDS">True</hd:preference>
+		<hd:preference name="ONLINE COMPATIBILITY MODE">True</hd:preference>
+		<hd:preference name="POINTED TO CMP"></hd:preference>
+		<hd:preference name="REGISTER">intelleigen_261403</hd:preference>
+		<hd:preference name="TEMPLATE DESCRIPTION"></hd:preference>
+		<hd:preference name="TEMPLATE TITLE">F060 - Client&apos;s Authority for payment of sale proceeds</hd:preference>
+		<hd:preference name="TEMPLATE_ID">2ffd0b05-d2c5-499c-8f32-76399baf0047</hd:preference>
+	</hd:preferences>
+	<hd:components>
+		<hd:text name="PropAdd">
+			<hd:defFormat>LIKE THIS</hd:defFormat>
+			<hd:prompt>Address of Property</hd:prompt>
+			<hd:multiLine height="2"/>
+		</hd:text>
+		<hd:text name="VenAdd">
+			<hd:prompt>Address of Vendor</hd:prompt>
+			<hd:multiLine height="3"/>
+		</hd:text>
+		<hd:text name="VenName">
+			<hd:prompt>Name of Vendor</hd:prompt>
+		</hd:text>
+		<hd:text name="VenSolAdd">
+			<hd:prompt>Address of Law Firm </hd:prompt>
+			<hd:multiLine height="2"/>
+		</hd:text>
+		<hd:text name="VenSolFirm">
+			<hd:prompt>Name of Law Firm acting for Vendor</hd:prompt>
+		</hd:text>
+		<hd:text name="VenSolName">
+			<hd:defFormat>LIKE THIS</hd:defFormat>
+			<hd:defMergeProps unansweredText=" "/>
+			<hd:prompt>Solicitor acting for the Vendor</hd:prompt>
+		</hd:text>
+		<hd:number name="VenNumber">
+			<hd:prompt>Number of Vendors</hd:prompt>
+		</hd:number>
+		<hd:date name="CompletionDateScheduled">
+			<hd:prompt>Date of Completion</hd:prompt>
+		</hd:date>
+		<hd:computation name="VENAMECOMP" resultType="text">
+			<hd:script>&quot;&quot;
+ASK VenNo
+REPEAT Vendor Details 
+FORMAT &quot;A, B and C&quot; 
+RESULT + &quot;«VenName»&quot;
+END REPEAT</hd:script>
+		</hd:computation>
+		<hd:dialog name="Property Details">
+			<hd:contents>
+				<hd:item name="PropAdd"/>
+				<hd:item name="CompletionDateScheduled"/>
+			</hd:contents>
+		</hd:dialog>
+		<hd:dialog name="VenNo">
+			<hd:contents>
+				<hd:item name="VenNumber"/>
+			</hd:contents>
+		</hd:dialog>
+		<hd:dialog name="Vendor Details">
+			<hd:style>
+				<hd:repeated/>
+			</hd:style>
+			<hd:contents>
+				<hd:item name="VenName"/>
+				<hd:item name="VenAdd"/>
+			</hd:contents>
+			<hd:script>IF COUNTER &gt; 1 GRAY VenAdd END IF
+
+LIMIT VenNumber</hd:script>
+		</hd:dialog>
+		<hd:dialog name="Vendor Solicitor Details">
+			<hd:contents>
+				<hd:item name="VenSolName"/>
+				<hd:item name="VenSolFirm"/>
+				<hd:item name="VenSolAdd"/>
+			</hd:contents>
+		</hd:dialog>
+		<hd:textFormat name="LIKE THIS" value="LIKE THIS"/>
+		<hd:textFormat name="Like This" value="Like This"/>
+		<hd:textFormat name="Like this" value="Like this"/>
+		<hd:textFormat name="like this" value="like this"/>
+		<hd:numberFormat name="09" value="09"/>
+		<hd:numberFormat name="9 1/8" value="9 1/8"/>
+		<hd:numberFormat name="9,999.00" value="9,999.00"/>
+		<hd:numberFormat name="9.9" value="9.9"/>
+		<hd:numberFormat name="9.9.a" value="9.9.a"/>
+		<hd:numberFormat name="9999" value="9999"/>
+		<hd:numberFormat name="9th" value="9th"/>
+		<hd:numberFormat name="IX" value="IX"/>
+		<hd:numberFormat name="NINE" value="NINE"/>
+		<hd:numberFormat name="NONE" value="NONE"/>
+		<hd:numberFormat name="Nine Dollars and Twelve Cents" value="Nine Dollars and Twelve Cents"/>
+		<hd:numberFormat name="ZERO" value="ZERO"/>
+		<hd:numberFormat name="abc" value="abc"/>
+		<hd:numberFormat name="ninth" value="ninth"/>
+		<hd:dateFormat name="15 JUN 90" value="15 JUN 90"/>
+		<hd:dateFormat name="15 June 1990" value="15 June 1990"/>
+		<hd:dateFormat name="15/06/90" value="15/06/90"/>
+		<hd:dateFormat name="15/6/90" value="15/6/90"/>
+		<hd:dateFormat name="15th day of June, 1990" value="15th day of June, 1990"/>
+		<hd:dateFormat name="Fifteenth day of June, 1990" value="Fifteenth day of June, 1990"/>
+		<hd:dateFormat name="Friday" value="Friday"/>
+		<hd:dateFormat name="Friday, June 15, 1990" value="Friday, June 15, 1990"/>
+		<hd:dateFormat name="June 15, 1990" value="June 15, 1990"/>
+		<hd:dateFormat name="June 15th" value="June 15th"/>
+		<hd:dateFormat name="June Fifteenth, One Thousand Nine Hundred And Nine" value="June Fifteenth, One Thousand Nine Hundred And Ninety"/>
+		<hd:trueFalseFormat name="/x" value="/x"/>
+		<hd:trueFalseFormat name="true/false" value="true/false"/>
+		<hd:trueFalseFormat name="x/" value="x/"/>
+		<hd:trueFalseFormat name="yes/no" value="yes/no"/>
+		<hd:multipleChoiceFormat name="he/she">
+			<hd:choice>he</hd:choice>
+			<hd:choice>she</hd:choice>
+		</hd:multipleChoiceFormat>
+		<hd:multipleChoiceFormat name="he/she/they">
+			<hd:choice>he</hd:choice>
+			<hd:choice>she</hd:choice>
+			<hd:choice>they</hd:choice>
+		</hd:multipleChoiceFormat>
+		<hd:multipleChoiceFormat name="him/her">
+			<hd:choice>him</hd:choice>
+			<hd:choice>her</hd:choice>
+		</hd:multipleChoiceFormat>
+		<hd:multipleChoiceFormat name="him/her/them">
+			<hd:choice>him</hd:choice>
+			<hd:choice>her</hd:choice>
+			<hd:choice>them</hd:choice>
+		</hd:multipleChoiceFormat>
+		<hd:multipleChoiceFormat name="his/her">
+			<hd:choice>his</hd:choice>
+			<hd:choice>her</hd:choice>
+		</hd:multipleChoiceFormat>
+		<hd:multipleChoiceFormat name="his/her/their">
+			<hd:choice>his</hd:choice>
+			<hd:choice>her</hd:choice>
+			<hd:choice>their</hd:choice>
+		</hd:multipleChoiceFormat>
+		<hd:multipleChoiceFormat name="his/hers">
+			<hd:choice>his</hd:choice>
+			<hd:choice>hers</hd:choice>
+		</hd:multipleChoiceFormat>
+		<hd:multipleChoiceFormat name="his/hers/theirs">
+			<hd:choice>his</hd:choice>
+			<hd:choice>hers</hd:choice>
+			<hd:choice>theirs</hd:choice>
+		</hd:multipleChoiceFormat>
+		<hd:listFormat name="A, B AND C" value="A, B AND C"/>
+		<hd:listFormat name="A, B and C" value="A, B and C"/>
+		<hd:listFormat name="A, b and c" value="A, b and c"/>
+		<hd:listFormat name="a, and b" value="a, and b"/>
+		<hd:listFormat name="a, b and c" value="a, b and c"/>
+		<hd:listFormat name="a, b or c" value="a, b or c"/>
+		<hd:listFormat name="a, b, and c" value="a, b, and c"/>
+		<hd:listFormat name="a; b; and c" value="a; b; and c"/>
+		<hd:textPattern name="(999) 999-9999"/>
+		<hd:textPattern name="999-99-9999"/>
+	</hd:components>
+</hd:componentLibrary>

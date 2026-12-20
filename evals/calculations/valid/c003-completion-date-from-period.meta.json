@@ -1,0 +1,19 @@
+{
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "name":  "CALC-003 completion date from period",
+    "purpose":  "8 weeks = 56 days from the EXERCISE date, never from option.expiry_date.",
+    "fixture":  "c003-completion-date-from-period.json",
+    "expect_paths":  {
+                         "completion.scheduled_date":  "2026-10-15"
+                     },
+    "expected":  "valid",
+    "document":  "F010",
+    "expect_status":  {
+                          "CALC-003":  "SUCCEEDED",
+                          "CALC-004":  "SKIPPED_NOT_REQUIRED"
+                      },
+    "gates":  {
+                  "VAL-S08":  "passed",
+                  "VAL-S15":  "passed"
+              }
+}

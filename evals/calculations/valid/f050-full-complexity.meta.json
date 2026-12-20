@@ -1,0 +1,27 @@
+{
+    "expected":  "valid",
+    "gates":  {
+                  "VAL-S08":  "passed",
+                  "VAL-S15":  "passed"
+              },
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "name":  "F050 full complexity",
+    "purpose":  "Commercial GST, tenanted, MCST, and all three apportioned lines active. F050 signs verified independently from calculation-rules.md CALC-022: + sale price + GST - deposit - tenancy security deposit - rent apportionment, then + property tax + maintenance. No vendor deduction appears.",
+    "expect_paths":  {
+                         "gst.amount":  72000,
+                         "tenancy.monthly_rent_amount":  3000,
+                         "apportionments.rent.amount":  7064.52,
+                         "apportionments.property_tax.amount":  2177.42,
+                         "apportionments.maintenance.amount":  541.94,
+                         "completion_account.purchaser.price_less_credits":  772935.48,
+                         "completion_account.purchaser.balance_payable":  775654.84
+                     },
+    "fixture":  "f050-full-complexity.json",
+    "expect_absent":  [
+                          "completion_account.vendor.net_proceeds",
+                          "cpf_refunds.total_amount",
+                          "loan_redemptions.total_amount",
+                          "stakeholder_monies.release_amount"
+                      ],
+    "document":  "F050"
+}

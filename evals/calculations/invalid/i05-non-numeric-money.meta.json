@@ -1,0 +1,13 @@
+{
+    "expected":  "invalid",
+    "gates":  {
+                  "VAL-S08":  "passed",
+                  "VAL-S15":  "passed"
+              },
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "name":  "Non-numeric money with schema validation bypassed",
+    "purpose":  "sale.price_amount is a string. matter.schema.json would reject this at Phase 1; if that check is bypassed the calculation engine must fail closed rather than coerce the value or silently produce a wrong total.",
+    "fixture":  "i05-non-numeric-money.json",
+    "expect_error":  true,
+    "document":  "F050"
+}

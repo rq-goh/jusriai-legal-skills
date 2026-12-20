@@ -1,0 +1,12 @@
+﻿{
+    "name":  "Loan entries naming different mortgagees",
+    "fixture":  "f055-different-mortgagees.json",
+    "document":  "F055",
+    "phase":  "PRE_CALC",
+    "expected":  "invalid",
+    "expected_rules":  [
+                           "VAL-D03"
+                       ],
+    "purpose":  "Blocked under TA-13: F055 supports only one mortgagee identity. The first is not chosen, names are not concatenated, none is omitted and the row is not redesigned.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

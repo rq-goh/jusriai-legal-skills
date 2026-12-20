@@ -1,0 +1,14 @@
+{
+    "schema_version":  "1.0.0",
+    "property":  {
+                     "use_type":  "residential",
+                     "building_type":  "landed",
+                     "occupancy":  "vacant"
+                 },
+    "vendors":  {
+                    "is_plural":  true
+                },
+    "purchasers":  {
+                       "is_plural":  true
+                   }
+}

@@ -1,0 +1,15 @@
+{
+  "fixture": "i13-inline-manual-blank-bad-source.json",
+  "expected": "invalid",
+  "expected_check": "ASM-06",
+  "matter": {
+    "schema_version": "1.0.0",
+    "property": {
+      "address": "1 Synthetic Road"
+    }
+  },
+  "order_manifest": [
+    "SYN-I-P"
+  ],
+  "purpose": "Proves inline_manual_blank prohibited_sources must be canonical matter paths."
+}

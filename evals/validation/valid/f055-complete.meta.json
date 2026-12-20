@@ -1,0 +1,9 @@
+﻿{
+    "name":  "F055 complete and valid",
+    "fixture":  "f055-complete.json",
+    "document":  "F055",
+    "phase":  "PRE_CALC",
+    "expected":  "valid",
+    "purpose":  "Baseline vendor completion account with CPF redemption selected and one CPF entry carrying an externally supplied amount.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

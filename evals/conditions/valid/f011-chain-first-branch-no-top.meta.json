@@ -1,0 +1,17 @@
+{
+    "expected":  "valid",
+    "expect_branch_statuses":  {
+                                   "CHAIN-F011-C-10":  "F011-C-10.no_top=TRUE"
+                               },
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "expect_conditions":  {
+                              "COND-F011-005":  "FALSE"
+                          },
+    "name":  "F011 chain, FIRST branch true",
+    "purpose":  "no_top selects the first branch of the only chained ELSE IF in the accepted set. Later branches must not be selected. COND-F011-005 is FALSE because occupancy IS no_top, so the pre-completion access clause is suppressed.",
+    "fixture":  "f011-chain-first-branch-no-top.json",
+    "document":  "F011",
+    "expect_chains":  {
+                          "CHAIN-F011-C-10":  "F011-C-10.no_top"
+                      }
+}

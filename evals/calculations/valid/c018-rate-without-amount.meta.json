@@ -1,0 +1,19 @@
+{
+    "expected":  "valid",
+    "gates":  {
+                  "VAL-S08":  "passed",
+                  "VAL-S15":  "passed"
+              },
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "name":  "CALC-018 rate present, amount absent",
+    "purpose":  "A rate without an amount yields a clause but no deduction, which is the legacy behaviour. No commission amount is invented, and the F055 deduction contributes 0.00 under ZERO() semantics. Absent and zero are not equivalent, but for the subtotal an absent term contributes nothing.",
+    "expect_paths":  {
+                         "agent.commission_rate_percent":  2,
+                         "completion_account.vendor.proceeds_before_apportionments":  475000
+                     },
+    "fixture":  "c018-rate-without-amount.json",
+    "expect_absent":  [
+                          "agent.commission_amount"
+                      ],
+    "document":  "F055"
+}

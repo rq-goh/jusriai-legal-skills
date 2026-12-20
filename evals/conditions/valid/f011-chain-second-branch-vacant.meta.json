@@ -1,0 +1,14 @@
+{
+    "expected":  "valid",
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "expect_conditions":  {
+                              "COND-F011-005":  "TRUE"
+                          },
+    "name":  "F011 chain, SECOND branch true",
+    "purpose":  "vacant falls through the first branch and selects the second. First-true-wins is order dependent, so this proves the first branch was evaluated FALSE rather than skipped.",
+    "fixture":  "f011-chain-second-branch-vacant.json",
+    "document":  "F011",
+    "expect_chains":  {
+                          "CHAIN-F011-C-10":  "F011-C-10.vacant"
+                      }
+}

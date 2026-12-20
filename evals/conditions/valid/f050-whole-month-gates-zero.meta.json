@@ -1,0 +1,13 @@
+{
+  "name": "F050 month-count presentation gates zero",
+  "fixture": "f050-whole-month-gates-zero.json",
+  "document": "F050",
+  "expected": "valid",
+  "purpose": "A zero whole-month count cleanly suppresses the gated month fragment while the day fragment remains outside this condition.",
+  "expect_conditions": {
+    "COND-F050-004": "TRUE",
+    "INL-F050-001": "FALSE",
+    "INL-F050-002": "FALSE"
+  },
+  "data": "Synthetic only. No real client, address or identification data."
+}

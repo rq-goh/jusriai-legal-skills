@@ -1,0 +1,12 @@
+﻿{
+    "name":  "Commercial missing the GST prerequisite",
+    "fixture":  "f050-commercial-missing-gst.json",
+    "document":  "F050",
+    "phase":  "PRE_CALC",
+    "expected":  "invalid",
+    "expected_rules":  [
+                           "VAL-S11"
+                       ],
+    "purpose":  "The property is commercial and gst.rate_percent is unanswered. Blocks; 7%, 9% and any legacy value are never substituted.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

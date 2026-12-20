@@ -1,0 +1,15 @@
+{
+    "expect_conditions":  {
+                              "COND-F055-002":  "FALSE",
+                              "COND-F055-003":  "FALSE",
+                              "COND-F055-006":  "FALSE",
+                              "COND-F055-007":  "FALSE",
+                              "COND-F055-009":  "FALSE"
+                          },
+    "name":  "F055 nothing optional present",
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "purpose":  "An empty enum_set contains nothing. Absent agent commission and absent solicitor bills exclude their deduction rows.",
+    "fixture":  "f055-no-redemption-no-agent-no-bills.json",
+    "expected":  "valid",
+    "document":  "F055"
+}

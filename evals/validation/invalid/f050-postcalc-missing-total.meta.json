@@ -1,0 +1,12 @@
+﻿{
+    "name":  "POST_CALC with a missing purchaser total",
+    "fixture":  "f050-postcalc-missing-total.json",
+    "document":  "F050",
+    "phase":  "POST_CALC",
+    "expected":  "invalid",
+    "expected_rules":  [
+                           "VAL-S17"
+                       ],
+    "purpose":  "The subtotal exists but the final total does not, so the printed rows cannot be reconciled to it.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

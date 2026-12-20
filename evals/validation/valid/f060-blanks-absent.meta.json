@@ -1,0 +1,9 @@
+﻿{
+    "name":  "F060 generates with every payment blank absent",
+    "fixture":  "f060-blanks-absent.json",
+    "document":  "F060",
+    "phase":  "PRE_CALC",
+    "expected":  "valid",
+    "purpose":  "The inverted rule VAL-D10. Bank name, account holder, account number, cheque payee, collecting person, letter date, route selection and signatures are all expected to be blank. A generated F060 with them blank is complete and correct, and their absence is never an error, a warning, or a reason to withhold the document.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

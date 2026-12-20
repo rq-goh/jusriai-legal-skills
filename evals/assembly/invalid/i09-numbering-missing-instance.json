@@ -1,0 +1,103 @@
+{
+  "kind": "document",
+  "trace": {
+    "document_id": "SYNTHETIC",
+    "spec_block_id": "ROOT",
+    "canonical_fields": [],
+    "calculation_ids": [],
+    "validation_ids": [],
+    "rendering_primitive_ids": [],
+    "wording_source": "document_spec"
+  },
+  "order": 0,
+  "document_key": "synthetic-assembly",
+  "title": "Synthetic assembly test",
+  "base_styles": "test-base",
+  "spec_version": "phase5-test",
+  "matter_ref": "SYN-001",
+  "required_styles": [
+    "Normal"
+  ],
+  "sections": [
+    {
+      "kind": "section",
+      "trace": {
+        "document_id": "SYNTHETIC",
+        "spec_block_id": "SEC-01",
+        "canonical_fields": [],
+        "calculation_ids": [],
+        "validation_ids": [],
+        "rendering_primitive_ids": [],
+        "wording_source": "document_spec"
+      },
+      "order": 0,
+      "page_width": 11907,
+      "page_height": 16840,
+      "margin_top": 1440,
+      "margin_bottom": 1440,
+      "margin_left": 1440,
+      "margin_right": 1440,
+      "blocks": [
+        {
+          "kind": "numbered_paragraph",
+          "trace": {
+            "document_id": "SYNTHETIC",
+            "spec_block_id": "SYN-C-01",
+            "canonical_fields": [],
+            "calculation_ids": [],
+            "validation_ids": [],
+            "rendering_primitive_ids": [],
+            "wording_source": "document_spec"
+          },
+          "order": 0,
+          "runs": [
+            {
+              "kind": "run",
+              "trace": {
+                "document_id": "SYNTHETIC",
+                "spec_block_id": "SYN-C-01",
+                "canonical_fields": [],
+                "calculation_ids": [],
+                "validation_ids": [],
+                "rendering_primitive_ids": [],
+                "wording_source": "document_spec"
+              },
+              "order": 0,
+              "text": "Numbered"
+            }
+          ],
+          "numbering_instance_id": "missing",
+          "numbering_level": 0
+        }
+      ]
+    }
+  ],
+  "numbering_definitions": [
+    {
+      "kind": "numbering_definition",
+      "trace": {
+        "document_id": "SYNTHETIC",
+        "spec_block_id": "SYN-NUMDEF",
+        "canonical_fields": [],
+        "calculation_ids": [],
+        "validation_ids": [],
+        "rendering_primitive_ids": [],
+        "wording_source": "document_spec"
+      },
+      "order": 0,
+      "definition_id": "main",
+      "levels": [
+        {
+          "level": 0,
+          "format": "decimal",
+          "text_pattern": "%1.",
+          "start_at": 1,
+          "indent": 720,
+          "hanging_indent": 360,
+          "alignment": "left"
+        }
+      ]
+    }
+  ],
+  "numbering_instances": []
+}

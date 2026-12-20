@@ -1,0 +1,90 @@
+{
+  "renderer": "render_f011_docx.py",
+  "renderer_step": "Step 30",
+  "assembly": "C:\\Projects\\jusriai-legal-skills\\outputs\\drafts\\f011-step29-assembly\\04-commercial-with-agent.assembly.json",
+  "assembly_sha256": "b149a3be719cdb0d22001d8e087fd2d49a023b2ef413670d5fbffb13c2f82a0d",
+  "template": "C:\\Projects\\jusriai-legal-skills\\legacy\\document-families\\f011-option-under-development\\docx\\f011.docx",
+  "template_sha256": "0d537527312fee7f423dee3140113f274bbb64ba32033c12382171a5b69c2d23",
+  "profile": "f011-step28-layout-v1",
+  "matter_ref": "F011-PREFLIGHT-04-COMMERCIAL",
+  "output": "C:\\Projects\\jusriai-legal-skills\\outputs\\drafts\\f011-step30\\F011-COMMERCIAL-AGENT-DRAFT.docx",
+  "output_sha256": "ae24aff904585d6682889200c0343b3603d3e3524ce4f3daac8bc23b22cc6df8",
+  "draft_label": true,
+  "schema_validation": "PASS",
+  "counts": {
+    "paragraph": 80,
+    "numbered_paragraph": 41,
+    "table": 3,
+    "signature_block": 2,
+    "inline_manual_blank": 15,
+    "field": 1,
+    "run": 81,
+    "blank_separator": 41,
+    "layout_override": 4,
+    "page_break": 0,
+    "spacer": 0,
+    "keep_together_blocks": 2,
+    "keep_together_lead_in": 2
+  },
+  "numbering_numids": {
+    "F011-NUM-EARLY": 12,
+    "F011-NUM-GST": 13,
+    "F011-NUM-LATE": 14
+  },
+  "open_space_blanks": [
+    {
+      "block": "F011-X-01",
+      "reason": "manual execution day",
+      "spaces": 10
+    },
+    {
+      "block": "F011-X-01",
+      "reason": "manual execution month",
+      "spaces": 24
+    },
+    {
+      "block": "F011-X-02",
+      "reason": "manual identity number",
+      "spaces": 14
+    },
+    {
+      "block": "F011-A-06",
+      "reason": "manual acceptance day",
+      "spaces": 10
+    },
+    {
+      "block": "F011-A-06",
+      "reason": "manual acceptance month",
+      "spaces": 24
+    },
+    {
+      "block": "F011-A-06",
+      "reason": "manual acceptance year",
+      "spaces": 8
+    },
+    {
+      "block": "F011-A-07",
+      "reason": "manual identity number",
+      "spaces": 14
+    }
+  ],
+  "overrides_applied": [
+    {
+      "block": "F011-C-01",
+      "prefix": "(a)"
+    },
+    {
+      "block": "F011-C-01",
+      "prefix": "(b)"
+    },
+    {
+      "block": "F011-C-01",
+      "prefix": "GST on the balance"
+    },
+    {
+      "block": "F011-C-07",
+      "prefix": "PROVIDED ALWAYS that"
+    }
+  ],
+  "status": "SYNTHETIC DEVELOPMENT DRAFT - NOT AN APPROVED LEGAL INSTRUMENT"
+}

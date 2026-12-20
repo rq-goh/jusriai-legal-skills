@@ -1,0 +1,11 @@
+{
+    "data": "Synthetic only. No real client, address or identification data.",
+    "name": "F011 completion N-weeks branch",
+    "purpose": "The ELSE branch prints \"N weeks from the date of the exercise of the Option\" for F011.",
+    "expect_chains": {
+        "CHAIN-F011-C-05": "F011-C-05.n_weeks"
+    },
+    "fixture": "f011-completion-n-weeks.json",
+    "expected": "valid",
+    "document": "F011"
+}

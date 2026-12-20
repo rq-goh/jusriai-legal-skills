@@ -1,0 +1,15 @@
+{
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "name":  "CALC-001 option expiry from period",
+    "purpose":  "The documented example: 2026-08-01 + 14 days. Exclusive day count; F010 legacy +1 is not migrated.",
+    "fixture":  "c001-option-expiry-from-period.json",
+    "expect_paths":  {
+                         "option.expiry_date":  "2026-08-15"
+                     },
+    "expected":  "valid",
+    "document":  "F010",
+    "gates":  {
+                  "VAL-S08":  "passed",
+                  "VAL-S15":  "passed"
+              }
+}

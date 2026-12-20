@@ -1,0 +1,11 @@
+{
+  "name": "F011 earlier branch type error aborts chain",
+  "fixture": "i07-chain-earlier-type-error.json",
+  "document": "F011",
+  "expected": "invalid",
+  "purpose": "occupancy is boolean instead of the canonical enum string. The first branch errors and the chain aborts; it must not fall through.",
+  "expect_chain_errors": [
+    "CHAIN-F011-C-10"
+  ],
+  "data": "Synthetic only. No real client, address or identification data."
+}

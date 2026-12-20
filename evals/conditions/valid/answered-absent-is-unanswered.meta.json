@@ -1,0 +1,11 @@
+{
+    "expect_conditions":  {
+                              "COND-F055-006":  "FALSE"
+                          },
+    "name":  "ANSWERED false: property absent",
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "purpose":  "An absent agent.commission_amount is UNANSWERED, so the deduction row is excluded.",
+    "fixture":  "answered-absent-is-unanswered.json",
+    "expected":  "valid",
+    "document":  "F055"
+}

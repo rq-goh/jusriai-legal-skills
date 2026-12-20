@@ -1,0 +1,9 @@
+﻿{
+    "name":  "Subject to MCST with the required facts",
+    "fixture":  "f050-mcst-complete.json",
+    "document":  "F050",
+    "phase":  "PRE_CALC",
+    "expected":  "valid",
+    "purpose":  "mcst.subject_to_mcst is true and all three maintenance inputs are answered.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

@@ -1,0 +1,13 @@
+{
+    "name":  "Apportionment boundary [B] = [A]",
+    "fixture":  "f050-apportionment-boundary-equal.json",
+    "document":  "F050",
+    "phase":  "CALC_DEPENDENT",
+    "expected":  "valid",
+    "purpose":  "The exact edge. VAL-S15 asserts [B] \u003e= [A], so an equal pair must pass. Scheduled after CALC-009 and CALC-010, and before CALC-012.",
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "available_calculations":  [
+                                   "CALC-009",
+                                   "CALC-010"
+                               ]
+}

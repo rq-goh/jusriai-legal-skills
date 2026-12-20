@@ -1,0 +1,11 @@
+{
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "name":  "F011 completion fixed-date branch",
+    "purpose":  "F011 carries its own copy of the inline completion branch; F010 and F011 are not reconciled.",
+    "expect_chains":  {
+                          "CHAIN-F011-C-05":  "F011-C-05.fixed_date"
+                      },
+    "fixture":  "f011-completion-fixed-date.json",
+    "expected":  "valid",
+    "document":  "F011"
+}

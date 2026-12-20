@@ -1,0 +1,11 @@
+{
+    "schema_version":  "1.0.0",
+    "mcst":  {
+                 "subject_to_mcst":  false
+             },
+    "property":  {
+                     "use_type":  "residential",
+                     "building_type":  "landed",
+                     "occupancy":  "vacant"
+                 }
+}

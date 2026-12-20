@@ -1,0 +1,20 @@
+{
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "name":  "a09-apportionment-first-day-to-month-end",
+    "purpose":  "First day to month end: firstA and lastB, so X = M + 1 and both fractions are zero.",
+    "fixture":  "a09-apportionment-first-day-to-month-end.json",
+    "expect_paths":  {
+                         "apportionments.start_date":  "2026-08-01",
+                         "apportionments.property_tax.whole_months":  1,
+                         "apportionments.property_tax.first_partial_numerator":  0,
+                         "apportionments.property_tax.first_partial_denominator":  1,
+                         "apportionments.property_tax.final_partial_numerator":  0,
+                         "apportionments.property_tax.final_partial_denominator":  1
+                     },
+    "expected":  "valid",
+    "document":  "F050",
+    "gates":  {
+                  "VAL-S08":  "passed",
+                  "VAL-S15":  "passed"
+              }
+}

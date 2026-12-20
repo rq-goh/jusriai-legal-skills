@@ -1,0 +1,257 @@
+{
+  "step": "F011 Step 30 regenerated drafts (renderer pagination fix; Step 29 assemblies unchanged)",
+  "generated_at": "2026-11-23T18:39:29",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "status": "SYNTHETIC DEVELOPMENT DRAFT - NOT AN APPROVED LEGAL INSTRUMENT",
+  "documents_generated": 5,
+  "documents_requested": 5,
+  "validation_checks_pass_total": 313,
+  "validation_checks_fail_total": 0,
+  "not_performed": [
+    "Microsoft Word visual check (LibreOffice render only)",
+    "legal review by a Singapore conveyancing lawyer",
+    "Word display of numbering (modelled only)",
+    "pagination checked in LibreOffice, not in Word"
+  ],
+  "scenarios": [
+    {
+      "scenario": "01-residential-no-top-single",
+      "docx": "outputs/drafts/f011-step30/F011-NO-TOP-DRAFT.docx",
+      "render": {
+        "status": "RENDER_OK",
+        "counts": {
+          "paragraph": 74,
+          "numbered_paragraph": 38,
+          "table": 3,
+          "signature_block": 2,
+          "inline_manual_blank": 15,
+          "field": 1,
+          "run": 75,
+          "blank_separator": 38,
+          "layout_override": 1,
+          "page_break": 0,
+          "spacer": 0,
+          "keep_together_blocks": 2,
+          "keep_together_lead_in": 2
+        },
+        "open_space_blanks": 7,
+        "output_sha256": "94b28812d3a68f97b2a8b74a090a4518f9926945e919a32aec78914dc1bf47e5"
+      },
+      "validation": {
+        "summary": {
+          "pass": 61,
+          "fail": 0,
+          "info": 3,
+          "total_checks": 61
+        },
+        "meta": {
+          "scenario": "01-residential-no-top-single.json",
+          "occupancy": "no_top",
+          "parties": {
+            "vendors": 1,
+            "purchasers": 1
+          },
+          "omitted_conditional_clauses": [
+            "C-14",
+            "C-19",
+            "C-20",
+            "C-25"
+          ],
+          "modelled_last_clause": 22
+        },
+        "failures": []
+      },
+      "status": "GENERATED_ALL_CHECKS_PASS"
+    },
+    {
+      "scenario": "02-residential-vacant-single",
+      "docx": "outputs/drafts/f011-step30/F011-RESIDENTIAL-VACANT-DRAFT.docx",
+      "render": {
+        "status": "RENDER_OK",
+        "counts": {
+          "paragraph": 75,
+          "numbered_paragraph": 39,
+          "table": 3,
+          "signature_block": 2,
+          "inline_manual_blank": 14,
+          "field": 1,
+          "run": 75,
+          "blank_separator": 39,
+          "layout_override": 1,
+          "page_break": 0,
+          "spacer": 0,
+          "keep_together_blocks": 2,
+          "keep_together_lead_in": 2
+        },
+        "open_space_blanks": 7,
+        "output_sha256": "e76a19d631bd75f9e74790cba043dd92668a1462c39770c1349da28f47afa5ad"
+      },
+      "validation": {
+        "summary": {
+          "pass": 62,
+          "fail": 0,
+          "info": 3,
+          "total_checks": 62
+        },
+        "meta": {
+          "scenario": "02-residential-vacant-single.json",
+          "occupancy": "vacant",
+          "parties": {
+            "vendors": 1,
+            "purchasers": 1
+          },
+          "omitted_conditional_clauses": [
+            "C-14",
+            "C-19",
+            "C-20"
+          ],
+          "modelled_last_clause": 23
+        },
+        "failures": []
+      },
+      "status": "GENERATED_ALL_CHECKS_PASS"
+    },
+    {
+      "scenario": "03-residential-tenanted-single",
+      "docx": "outputs/drafts/f011-step30/F011-RESIDENTIAL-TENANTED-DRAFT.docx",
+      "render": {
+        "status": "RENDER_OK",
+        "counts": {
+          "paragraph": 75,
+          "numbered_paragraph": 39,
+          "table": 3,
+          "signature_block": 2,
+          "inline_manual_blank": 15,
+          "field": 1,
+          "run": 76,
+          "blank_separator": 39,
+          "layout_override": 1,
+          "page_break": 0,
+          "spacer": 0,
+          "keep_together_blocks": 2,
+          "keep_together_lead_in": 2
+        },
+        "open_space_blanks": 7,
+        "output_sha256": "99d0961aa820bfe63fb3130b85382eb4ba58bf251b851cb9766f8ddeb55dd23f"
+      },
+      "validation": {
+        "summary": {
+          "pass": 62,
+          "fail": 0,
+          "info": 3,
+          "total_checks": 62
+        },
+        "meta": {
+          "scenario": "03-residential-tenanted-single.json",
+          "occupancy": "tenanted",
+          "parties": {
+            "vendors": 1,
+            "purchasers": 1
+          },
+          "omitted_conditional_clauses": [
+            "C-14",
+            "C-19",
+            "C-20"
+          ],
+          "modelled_last_clause": 23
+        },
+        "failures": []
+      },
+      "status": "GENERATED_ALL_CHECKS_PASS"
+    },
+    {
+      "scenario": "04-commercial-with-agent",
+      "docx": "outputs/drafts/f011-step30/F011-COMMERCIAL-AGENT-DRAFT.docx",
+      "render": {
+        "status": "RENDER_OK",
+        "counts": {
+          "paragraph": 80,
+          "numbered_paragraph": 41,
+          "table": 3,
+          "signature_block": 2,
+          "inline_manual_blank": 15,
+          "field": 1,
+          "run": 81,
+          "blank_separator": 41,
+          "layout_override": 4,
+          "page_break": 0,
+          "spacer": 0,
+          "keep_together_blocks": 2,
+          "keep_together_lead_in": 2
+        },
+        "open_space_blanks": 7,
+        "output_sha256": "ae24aff904585d6682889200c0343b3603d3e3524ce4f3daac8bc23b22cc6df8"
+      },
+      "validation": {
+        "summary": {
+          "pass": 63,
+          "fail": 0,
+          "info": 4,
+          "total_checks": 63
+        },
+        "meta": {
+          "scenario": "04-commercial-with-agent.json",
+          "occupancy": "vacant",
+          "parties": {
+            "vendors": 1,
+            "purchasers": 1
+          },
+          "omitted_conditional_clauses": [
+            "C-19",
+            "C-20"
+          ],
+          "modelled_last_clause": 24
+        },
+        "failures": []
+      },
+      "status": "GENERATED_ALL_CHECKS_PASS"
+    },
+    {
+      "scenario": "05-landed-multiple-parties-zero-tax-hold",
+      "docx": "outputs/drafts/f011-step30/F011-LANDED-MULTIPARTY-DRAFT.docx",
+      "render": {
+        "status": "RENDER_OK",
+        "counts": {
+          "paragraph": 95,
+          "numbered_paragraph": 42,
+          "table": 6,
+          "signature_block": 4,
+          "inline_manual_blank": 22,
+          "field": 1,
+          "run": 91,
+          "blank_separator": 42,
+          "layout_override": 1,
+          "page_break": 0,
+          "spacer": 0,
+          "keep_together_blocks": 4,
+          "keep_together_lead_in": 2
+        },
+        "open_space_blanks": 9,
+        "output_sha256": "7706477b6b862b5f118914689377b57688620f0fb8a74c8fcc58c5571e1d71f5"
+      },
+      "validation": {
+        "summary": {
+          "pass": 65,
+          "fail": 0,
+          "info": 4,
+          "total_checks": 65
+        },
+        "meta": {
+          "scenario": "05-landed-multiple-parties-zero-tax-hold.json",
+          "occupancy": "vacant",
+          "parties": {
+            "vendors": 2,
+            "purchasers": 2
+          },
+          "omitted_conditional_clauses": [],
+          "modelled_last_clause": 26
+        },
+        "failures": []
+      },
+      "status": "GENERATED_ALL_CHECKS_PASS"
+    }
+  ]
+}

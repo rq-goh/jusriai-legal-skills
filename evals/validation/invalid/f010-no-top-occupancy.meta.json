@@ -1,0 +1,12 @@
+﻿{
+    "name":  "no_top occupancy on F010",
+    "fixture":  "f010-no-top-occupancy.json",
+    "document":  "F010",
+    "phase":  "PRE_CALC",
+    "expected":  "invalid",
+    "expected_rules":  [
+                           "VAL-S10"
+                       ],
+    "purpose":  "F010 accepts vacant or tenanted only. no_top additionally indicates the wrong document.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

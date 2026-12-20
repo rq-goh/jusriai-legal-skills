@@ -1,0 +1,9 @@
+﻿{
+    "name":  "Tenanted account with the required figures",
+    "fixture":  "f050-tenanted-complete.json",
+    "document":  "F050",
+    "phase":  "PRE_CALC",
+    "expected":  "valid",
+    "purpose":  "The VAL-S13 gate is active and the account field set (deposit, rent, billing period, period start) is answered. Tenant identity is not demanded of an account.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

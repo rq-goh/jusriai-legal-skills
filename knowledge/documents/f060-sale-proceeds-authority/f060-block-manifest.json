@@ -1,0 +1,242 @@
+{
+  "manifest_version": "1.0.0",
+  "document_id": "F060",
+  "document_key": "sale-proceeds-authority",
+  "title": "F060 - Client's Authority for payment of sale proceeds",
+  "source_spec": "knowledge/documents/f060-sale-proceeds-authority/document-spec.md",
+  "source_docx": "legacy/document-families/f060-sale-proceeds-authority/docx/f060.docx",
+  "source_cmp": "legacy/document-families/f060-sale-proceeds-authority/cmp/f060.cmp",
+  "production_builder_strategy": "per-document builder; this manifest is audit/test data, not an executable template",
+  "source_paragraph_count": 45,
+  "top_level_block_count": 38,
+  "top_level_block_order": [
+    "F060-H-01",
+    "F060-H-02",
+    "F060-Z-01",
+    "F060-L-01",
+    "F060-Z-02",
+    "F060-L-03",
+    "F060-L-04",
+    "F060-Z-03",
+    "F060-L-06",
+    "F060-Z-04",
+    "F060-L-08",
+    "F060-Z-05",
+    "F060-S-01",
+    "F060-S-02",
+    "F060-Z-06",
+    "F060-B-01",
+    "F060-Z-07",
+    "F060-B-02",
+    "F060-Z-08",
+    "F060-P-01",
+    "F060-Z-09",
+    "F060-P-02",
+    "F060-Z-10",
+    "F060-P-03",
+    "F060-Z-11",
+    "F060-B-03",
+    "F060-Z-12",
+    "F060-B-04",
+    "F060-Z-13",
+    "F060-P-04",
+    "F060-Z-14",
+    "F060-B-05",
+    "F060-Z-15",
+    "F060-P-05",
+    "F060-Z-16",
+    "F060-B-06",
+    "F060-Z-17",
+    "F060-X-01"
+  ],
+  "spacer_counts": {
+    "F060-Z-01": 2,
+    "F060-Z-02": 1,
+    "F060-Z-03": 1,
+    "F060-Z-04": 1,
+    "F060-Z-05": 1,
+    "F060-Z-06": 1,
+    "F060-Z-07": 1,
+    "F060-Z-08": 1,
+    "F060-Z-09": 1,
+    "F060-Z-10": 1,
+    "F060-Z-11": 1,
+    "F060-Z-12": 1,
+    "F060-Z-13": 1,
+    "F060-Z-14": 1,
+    "F060-Z-15": 1,
+    "F060-Z-16": 2,
+    "F060-Z-17": 1
+  },
+  "page_setup": {
+    "page_width": 11909,
+    "page_height": 16834,
+    "margin_top": 1440,
+    "margin_bottom": 1440,
+    "margin_left": 1728,
+    "margin_right": 1728,
+    "header_present": false,
+    "footer_present": true
+  },
+  "style_contract": {
+    "base_styles": "legacy-f060-v1",
+    "required_styles": [
+      "Normal",
+      "Heading2",
+      "Footer"
+    ]
+  },
+  "footer": {
+    "text": "F060 – Letter of Authority to Vendors Solicitors (regarding payment of sale proceeds)",
+    "style": "Footer"
+  },
+  "automatic_inputs": [
+    "vendors.entries[].name",
+    "vendors.entries[].address",
+    "property.address",
+    "completion.scheduled_date",
+    "solicitors.vendor.firm",
+    "solicitors.vendor.address",
+    "solicitors.vendor.contact_name"
+  ],
+  "derived_inputs": [
+    {
+      "path": "vendors.names_joined",
+      "calculation_id": "CALC-024"
+    }
+  ],
+  "condition_count": 0,
+  "calculation_ids_allowed_in_output": [
+    "CALC-024"
+  ],
+  "calculation_ids_prohibited_in_output": [
+    "CALC-016",
+    "CALC-017",
+    "CALC-018",
+    "CALC-019",
+    "CALC-020",
+    "CALC-021",
+    "CALC-022"
+  ],
+  "first_entry_binding": {
+    "spec_block_id": "F060-H-02",
+    "source_path": "vendors.entries[0].address",
+    "schema_path": "vendors.entries[].address",
+    "basis": "TA-10 and F060 document-spec §10"
+  },
+  "signature_repeat": {
+    "spec_block_id": "F060-X-01",
+    "collection_source": "vendors.entries",
+    "item_trace_path": "vendors.entries[].name",
+    "form": "paragraphs",
+    "signing_space_lines": 3,
+    "signature_rule": false,
+    "signer_role": "vendor",
+    "printed_name_format": "as entered"
+  },
+  "manual_completion_inventory": [
+    {
+      "item": "letter_date",
+      "spec_block_id": "F060-L-01",
+      "assembly_kind": "manual_blank",
+      "label": "Date: ",
+      "blank_style": "open_space",
+      "prohibited_to_populate": false,
+      "conceptual_manual_completion": true
+    },
+    {
+      "item": "bank_name",
+      "spec_block_id": "F060-P-01",
+      "assembly_kind": "manual_blank",
+      "label": "Name of Bank: ",
+      "blank_style": "underscore_run",
+      "length": 57,
+      "prohibited_to_populate": true,
+      "prohibited_sources": [
+        "loan_redemptions.entries[].mortgagee_name"
+      ]
+    },
+    {
+      "item": "account_holder",
+      "spec_block_id": "F060-P-02",
+      "assembly_kind": "manual_blank",
+      "label": "Name of Account Holder: ",
+      "blank_style": "underscore_run",
+      "length": 48,
+      "prohibited_to_populate": true,
+      "prohibited_sources": [
+        "vendors.entries[].name",
+        "vendors.names_joined"
+      ]
+    },
+    {
+      "item": "account_number",
+      "spec_block_id": "F060-P-03",
+      "assembly_kind": "manual_blank",
+      "label": "Bank Account No: ",
+      "blank_style": "underscore_run",
+      "length": 54,
+      "prohibited_to_populate": true,
+      "prohibited_sources": [
+        "loan_redemptions.entries[].mortgagee_rcb_no",
+        "loan_redemptions.entries[].mortgagee_file_reference"
+      ]
+    },
+    {
+      "item": "cheque_payee",
+      "spec_block_id": "F060-P-04",
+      "assembly_kind": "manual_blank",
+      "label": "Name on Cheque: ",
+      "blank_style": "underscore_run",
+      "length": 53,
+      "prohibited_to_populate": true,
+      "prohibited_sources": [
+        "vendors.entries[].name",
+        "vendors.names_joined"
+      ]
+    },
+    {
+      "item": "collecting_person",
+      "spec_block_id": "F060-P-05",
+      "assembly_kind": "manual_blank",
+      "label": "Name of Person Collecting Cheque: ",
+      "blank_style": "underscore_run",
+      "length": 40,
+      "prohibited_to_populate": true,
+      "prohibited_sources": [
+        "vendors.entries[].name",
+        "purchasers.entries[].name",
+        "solicitors.vendor.contact_name",
+        "solicitors.purchaser.contact_name",
+        "agent.name"
+      ]
+    },
+    {
+      "item": "route_selection",
+      "spec_block_id": "F060-B-03",
+      "assembly_kind": "paragraph",
+      "printed_literal": "OR",
+      "conceptual_manual_completion": true,
+      "note": "Both routes print. The vendor chooses by hand; this is not a bound field."
+    },
+    {
+      "item": "vendor_signatures",
+      "spec_block_id": "F060-X-01",
+      "assembly_kind": "resolved_repeat",
+      "conceptual_manual_completion": true,
+      "note": "One wet signature per vendor; no signature value is bound."
+    }
+  ],
+  "manual_completion_count": 8,
+  "prohibited_manual_blank_count": 5,
+  "safety_guards": {
+    "no_amount_slot": true,
+    "no_payment_allocation_slot": true,
+    "both_payment_routes_always_print": true,
+    "no_number_agreement": true,
+    "no_shared_i_yf_fragment": true,
+    "no_tables": true,
+    "no_numbering": true,
+    "no_content_conditions": true
+  }
+}

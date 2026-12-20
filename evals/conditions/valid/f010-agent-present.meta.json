@@ -1,0 +1,11 @@
+{
+    "expect_conditions":  {
+                              "COND-F010-004":  "TRUE"
+                          },
+    "name":  "F010 agent present",
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "purpose":  "The PRESENCE of agent.name gates the commission clause. The rate is not consulted.",
+    "fixture":  "f010-agent-present.json",
+    "expected":  "valid",
+    "document":  "F010"
+}

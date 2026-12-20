@@ -1,0 +1,12 @@
+{
+  "fixture": "i03-hotdocs-token.json",
+  "expected": "invalid",
+  "purpose": "Printed HotDocs merge tokens are unresolved legacy fields.",
+  "matter": {
+    "schema_version": "1.0.0"
+  },
+  "order_manifest": [
+    "SYN-P-01"
+  ],
+  "expected_check": "ASM-03"
+}

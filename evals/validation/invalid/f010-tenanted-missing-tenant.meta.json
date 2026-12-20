@@ -1,0 +1,12 @@
+﻿{
+    "name":  "Tenanted but no tenant identity",
+    "fixture":  "f010-tenanted-missing-tenant.json",
+    "document":  "F010",
+    "phase":  "PRE_CALC",
+    "expected":  "invalid",
+    "expected_rules":  [
+                           "VAL-S13"
+                       ],
+    "purpose":  "The VAL-S13 gate is active for an Option document, so tenant name and agreement date are required. The account field set is still not demanded.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

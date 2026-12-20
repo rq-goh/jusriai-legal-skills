@@ -1,0 +1,11 @@
+{
+    "expect_conditions":  {
+                              "COND-F010-004":  "FALSE"
+                          },
+    "name":  "F010 agent absent",
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "purpose":  "No agent named, so the commission clause is excluded.",
+    "fixture":  "f010-agent-absent.json",
+    "expected":  "valid",
+    "document":  "F010"
+}

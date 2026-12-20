@@ -1,0 +1,19 @@
+{
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "name":  "CALC-023/024 two parties",
+    "purpose":  "Two parties join with \" and \" and no comma. The documented example. is_plural becomes true.",
+    "fixture":  "c023-c024-two-parties.json",
+    "expect_paths":  {
+                         "vendors.count":  2,
+                         "vendors.is_plural":  true,
+                         "vendors.names_joined":  "Tan Ah Kow and Lim Bee Choo",
+                         "purchasers.count":  2,
+                         "purchasers.is_plural":  true
+                     },
+    "expected":  "valid",
+    "document":  "F010",
+    "gates":  {
+                  "VAL-S08":  "passed",
+                  "VAL-S15":  "passed"
+              }
+}

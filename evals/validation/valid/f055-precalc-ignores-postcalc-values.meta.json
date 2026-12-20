@@ -1,0 +1,9 @@
+﻿{
+    "name":  "PRE_CALC does not demand post-calculation values",
+    "fixture":  "f055-precalc-ignores-postcalc-values.json",
+    "document":  "F055",
+    "phase":  "PRE_CALC",
+    "expected":  "valid",
+    "purpose":  "The matter carries no calculated values at all and still passes PRE_CALC. Proves post-calculation validation is not pulled earlier: VAL-D07, VAL-D08 and VAL-S17 do not fire in this phase.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

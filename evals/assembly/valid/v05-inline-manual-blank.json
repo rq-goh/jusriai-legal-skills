@@ -1,0 +1,111 @@
+{
+  "kind": "document",
+  "trace": {
+    "document_id": "SYNTHETIC",
+    "spec_block_id": "SYN-I-01",
+    "canonical_fields": [],
+    "calculation_ids": [],
+    "validation_ids": [],
+    "rendering_primitive_ids": [],
+    "wording_source": "document_spec"
+  },
+  "order": 0,
+  "document_key": "synthetic-assembly",
+  "title": "Inline manual blank synthetic",
+  "base_styles": "synthetic-v1",
+  "spec_version": "phase9-test",
+  "matter_ref": "SYN-INLINE-001",
+  "required_styles": [
+    "BodyText"
+  ],
+  "sections": [
+    {
+      "kind": "section",
+      "trace": {
+        "document_id": "SYNTHETIC",
+        "spec_block_id": "SYN-I-SEC",
+        "canonical_fields": [],
+        "calculation_ids": [],
+        "validation_ids": [],
+        "rendering_primitive_ids": [],
+        "wording_source": "document_spec"
+      },
+      "order": 0,
+      "page_width": 11907,
+      "page_height": 16840,
+      "margin_top": 1440,
+      "margin_bottom": 1440,
+      "margin_left": 1440,
+      "margin_right": 1440,
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "trace": {
+            "document_id": "SYNTHETIC",
+            "spec_block_id": "SYN-I-P",
+            "canonical_fields": [],
+            "calculation_ids": [],
+            "validation_ids": [],
+            "rendering_primitive_ids": [
+              "REN-051"
+            ],
+            "wording_source": "document_spec"
+          },
+          "order": 0,
+          "runs": [
+            {
+              "kind": "run",
+              "trace": {
+                "document_id": "SYNTHETIC",
+                "spec_block_id": "SYN-I-P",
+                "canonical_fields": [],
+                "calculation_ids": [],
+                "validation_ids": [],
+                "rendering_primitive_ids": [],
+                "wording_source": "document_spec"
+              },
+              "order": 0,
+              "text": "Dated this "
+            },
+            {
+              "kind": "inline_manual_blank",
+              "trace": {
+                "document_id": "SYNTHETIC",
+                "spec_block_id": "SYN-I-P",
+                "canonical_fields": [],
+                "calculation_ids": [],
+                "validation_ids": [],
+                "rendering_primitive_ids": [
+                  "REN-051"
+                ],
+                "wording_source": "document_spec"
+              },
+              "order": 1,
+              "blank_style": "underscore_run",
+              "length": 8,
+              "prohibited_to_populate": true,
+              "prohibited_sources": [
+                "property.address"
+              ],
+              "reason": "synthetic inline handwriting blank"
+            },
+            {
+              "kind": "run",
+              "trace": {
+                "document_id": "SYNTHETIC",
+                "spec_block_id": "SYN-I-P",
+                "canonical_fields": [],
+                "calculation_ids": [],
+                "validation_ids": [],
+                "rendering_primitive_ids": [],
+                "wording_source": "document_spec"
+              },
+              "order": 2,
+              "text": " day"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

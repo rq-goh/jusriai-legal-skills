@@ -1,0 +1,11 @@
+{
+  "name": "equals on an unanswered canonical gate",
+  "fixture": "i05-equals-unanswered.json",
+  "document": "F010",
+  "expected": "invalid",
+  "purpose": "property.use_type is absent. equals must return CONDITION_UNRESOLVED/ERROR rather than FALSE.",
+  "expect_condition_errors": [
+    "COND-F010-001"
+  ],
+  "data": "Synthetic only. No real client, address or identification data."
+}

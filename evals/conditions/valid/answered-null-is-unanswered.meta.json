@@ -1,0 +1,11 @@
+{
+    "expect_conditions":  {
+                              "COND-F055-006":  "FALSE"
+                          },
+    "name":  "ANSWERED false: JSON null",
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "purpose":  "A null value is UNANSWERED. matter-schema-contract.md permits null nowhere, so this is a defensive case rather than a supported representation.",
+    "fixture":  "answered-null-is-unanswered.json",
+    "expected":  "valid",
+    "document":  "F055"
+}

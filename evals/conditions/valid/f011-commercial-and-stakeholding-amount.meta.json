@@ -1,0 +1,14 @@
+{
+    "expect_conditions":  {
+                              "COND-F011-001":  "TRUE",
+                              "COND-F011-003":  "TRUE",
+                              "COND-F011-002":  "TRUE",
+                              "COND-F011-004":  "FALSE"
+                          },
+    "name":  "F011 commercial, stakeholding amount zero, agent named",
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "purpose":  "Commercial opens the GST schedule. The property-tax stakeholding amount is ZERO and still ANSWERED, so the clause is included: absence and zero are different.",
+    "fixture":  "f011-commercial-and-stakeholding-amount.json",
+    "expected":  "valid",
+    "document":  "F011"
+}

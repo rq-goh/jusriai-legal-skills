@@ -1,0 +1,3504 @@
+{
+  "kind": "document",
+  "trace": {
+    "document_id": "F011",
+    "spec_block_id": "F011-DOCUMENT",
+    "canonical_fields": [],
+    "calculation_ids": [],
+    "validation_ids": [],
+    "rendering_primitive_ids": [],
+    "wording_source": "document_spec"
+  },
+  "order": 0,
+  "document_key": "option-under-development",
+  "title": "F011 Option for Property under Development",
+  "base_styles": "legacy-f011-v1",
+  "spec_version": "1.0.0",
+  "matter_ref": "F011-PREFLIGHT-01-NO-TOP",
+  "required_styles": [
+    "Title",
+    "BodyText",
+    "BodyText2",
+    "BodyTextIndent2",
+    "BodyTextIndent3",
+    "ListNumber",
+    "Heading2",
+    "Header",
+    "Footer"
+  ],
+  "numbering_definitions": [
+    {
+      "kind": "numbering_definition",
+      "trace": {
+        "document_id": "F011",
+        "spec_block_id": "F011-NDEF-EARLY",
+        "canonical_fields": [],
+        "calculation_ids": [],
+        "validation_ids": [],
+        "rendering_primitive_ids": [],
+        "wording_source": "document_spec"
+      },
+      "order": 0,
+      "definition_id": "F011-NDEF-EARLY",
+      "levels": [
+        {
+          "level": 0,
+          "format": "decimal",
+          "text_pattern": "%1.",
+          "start_at": 1,
+          "indent": 567,
+          "hanging_indent": 567,
+          "alignment": "left"
+        },
+        {
+          "level": 1,
+          "format": "decimal",
+          "text_pattern": "%1.%2.",
+          "start_at": 1,
+          "indent": 792,
+          "hanging_indent": 225,
+          "alignment": "left"
+        }
+      ]
+    },
+    {
+      "kind": "numbering_definition",
+      "trace": {
+        "document_id": "F011",
+        "spec_block_id": "F011-NDEF-GST",
+        "canonical_fields": [],
+        "calculation_ids": [],
+        "validation_ids": [],
+        "rendering_primitive_ids": [],
+        "wording_source": "document_spec"
+      },
+      "order": 1,
+      "definition_id": "F011-NDEF-GST",
+      "levels": [
+        {
+          "level": 0,
+          "format": "lower_letter",
+          "text_pattern": "(%1)",
+          "start_at": 3,
+          "indent": 1444,
+          "hanging_indent": 735,
+          "alignment": "left"
+        },
+        {
+          "level": 1,
+          "format": "lower_letter",
+          "text_pattern": "%2.",
+          "start_at": 1,
+          "indent": 1789,
+          "hanging_indent": 360,
+          "alignment": "left"
+        }
+      ]
+    },
+    {
+      "kind": "numbering_definition",
+      "trace": {
+        "document_id": "F011",
+        "spec_block_id": "F011-NDEF-LATE",
+        "canonical_fields": [],
+        "calculation_ids": [],
+        "validation_ids": [],
+        "rendering_primitive_ids": [],
+        "wording_source": "document_spec"
+      },
+      "order": 2,
+      "definition_id": "F011-NDEF-LATE",
+      "levels": [
+        {
+          "level": 0,
+          "format": "decimal",
+          "text_pattern": "%1",
+          "start_at": 7,
+          "indent": 360,
+          "hanging_indent": 360,
+          "alignment": "left"
+        },
+        {
+          "level": 1,
+          "format": "decimal",
+          "text_pattern": "%1.%2",
+          "start_at": 1,
+          "indent": 1080,
+          "hanging_indent": 360,
+          "alignment": "left"
+        }
+      ]
+    }
+  ],
+  "numbering_instances": [
+    {
+      "kind": "numbering_instance",
+      "trace": {
+        "document_id": "F011",
+        "spec_block_id": "F011-NUM-EARLY",
+        "canonical_fields": [],
+        "calculation_ids": [],
+        "validation_ids": [],
+        "rendering_primitive_ids": [],
+        "wording_source": "document_spec"
+      },
+      "order": 0,
+      "instance_id": "F011-NUM-EARLY",
+      "definition_id": "F011-NDEF-EARLY",
+      "level_overrides": []
+    },
+    {
+      "kind": "numbering_instance",
+      "trace": {
+        "document_id": "F011",
+        "spec_block_id": "F011-NUM-GST",
+        "canonical_fields": [],
+        "calculation_ids": [],
+        "validation_ids": [],
+        "rendering_primitive_ids": [],
+        "wording_source": "document_spec"
+      },
+      "order": 1,
+      "instance_id": "F011-NUM-GST",
+      "definition_id": "F011-NDEF-GST",
+      "level_overrides": []
+    },
+    {
+      "kind": "numbering_instance",
+      "trace": {
+        "document_id": "F011",
+        "spec_block_id": "F011-NUM-LATE",
+        "canonical_fields": [],
+        "calculation_ids": [],
+        "validation_ids": [],
+        "rendering_primitive_ids": [],
+        "wording_source": "document_spec"
+      },
+      "order": 2,
+      "instance_id": "F011-NUM-LATE",
+      "definition_id": "F011-NDEF-LATE",
+      "level_overrides": []
+    }
+  ],
+  "sections": [
+    {
+      "kind": "section",
+      "trace": {
+        "document_id": "F011",
+        "spec_block_id": "F011-SECTION-01",
+        "canonical_fields": [],
+        "calculation_ids": [],
+        "validation_ids": [],
+        "rendering_primitive_ids": [],
+        "wording_source": "document_spec"
+      },
+      "order": 0,
+      "page_width": 11907,
+      "page_height": 16840,
+      "margin_top": 1440,
+      "margin_bottom": 1440,
+      "margin_left": 1440,
+      "margin_right": 1440,
+      "header": {
+        "kind": "header",
+        "trace": {
+          "document_id": "F011",
+          "spec_block_id": "F011-HEADER",
+          "canonical_fields": [],
+          "calculation_ids": [],
+          "validation_ids": [],
+          "rendering_primitive_ids": [],
+          "wording_source": "document_spec"
+        },
+        "order": 0,
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "trace": {
+              "document_id": "F011",
+              "spec_block_id": "F011-HEADER",
+              "canonical_fields": [],
+              "calculation_ids": [],
+              "validation_ids": [],
+              "rendering_primitive_ids": [],
+              "wording_source": "document_spec"
+            },
+            "order": 0,
+            "runs": [
+              {
+                "kind": "field",
+                "trace": {
+                  "document_id": "F011",
+                  "spec_block_id": "F011-HEADER",
+                  "canonical_fields": [],
+                  "calculation_ids": [],
+                  "validation_ids": [],
+                  "rendering_primitive_ids": [],
+                  "wording_source": "document_spec"
+                },
+                "order": 0,
+                "field_type": "PAGE",
+                "instruction": "PAGE"
+              }
+            ],
+            "style": "Header"
+          }
+        ],
+        "is_empty": false
+      },
+      "footer": {
+        "kind": "footer",
+        "trace": {
+          "document_id": "F011",
+          "spec_block_id": "F011-FOOTER",
+          "canonical_fields": [],
+          "calculation_ids": [],
+          "validation_ids": [],
+          "rendering_primitive_ids": [],
+          "wording_source": "document_spec"
+        },
+        "order": 0,
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "order": 0,
+            "runs": [
+              {
+                "kind": "run",
+                "order": 0,
+                "text": "F011 Option for Property under Development ",
+                "trace": {
+                  "calculation_ids": [],
+                  "canonical_fields": [],
+                  "document_id": "F011",
+                  "rendering_primitive_ids": [],
+                  "spec_block_id": "F011-FOOTER",
+                  "validation_ids": [],
+                  "wording_source": "document_spec"
+                }
+              }
+            ],
+            "style": "Footer",
+            "trace": {
+              "calculation_ids": [],
+              "canonical_fields": [],
+              "document_id": "F011",
+              "rendering_primitive_ids": [],
+              "spec_block_id": "F011-FOOTER",
+              "validation_ids": [],
+              "wording_source": "document_spec"
+            }
+          }
+        ],
+        "is_empty": false
+      },
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "order": 0,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "O P T I O N",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-S-01",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "Title",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-S-01",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "paragraph",
+          "order": 1,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "TO:",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-S-02",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "BodyText",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-S-02",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "collection_source": "purchasers.entries",
+          "iterations": [
+            {
+              "blocks": [
+                {
+                  "column_widths": [
+                    6723
+                  ],
+                  "kind": "table",
+                  "layout": "fixed",
+                  "order": 0,
+                  "rows": [
+                    {
+                      "cells": [
+                        {
+                          "blocks": [
+                            {
+                              "kind": "paragraph",
+                              "order": 0,
+                              "runs": [
+                                {
+                                  "kind": "run",
+                                  "order": 0,
+                                  "text": "EXAMPLE PURCHASER TWO (nric No. S0000002B)",
+                                  "trace": {
+                                    "calculation_ids": [],
+                                    "canonical_fields": [],
+                                    "document_id": "F011",
+                                    "rendering_primitive_ids": [],
+                                    "spec_block_id": "F011-S-03",
+                                    "validation_ids": [],
+                                    "wording_source": "document_spec"
+                                  }
+                                }
+                              ],
+                              "trace": {
+                                "calculation_ids": [],
+                                "canonical_fields": [],
+                                "document_id": "F011",
+                                "rendering_primitive_ids": [],
+                                "spec_block_id": "F011-S-03",
+                                "validation_ids": [],
+                                "wording_source": "document_spec"
+                              }
+                            }
+                          ],
+                          "borders": {
+                            "bottom": "nil",
+                            "left": "nil",
+                            "right": "nil",
+                            "top": "nil"
+                          },
+                          "kind": "cell",
+                          "order": 0,
+                          "trace": {
+                            "calculation_ids": [],
+                            "canonical_fields": [],
+                            "document_id": "F011",
+                            "rendering_primitive_ids": [],
+                            "spec_block_id": "F011-S-03",
+                            "validation_ids": [],
+                            "wording_source": "document_spec"
+                          },
+                          "width": 6723
+                        }
+                      ],
+                      "kind": "row",
+                      "order": 0,
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F011",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F011-S-03",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F011",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F011-S-03",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  }
+                }
+              ],
+              "index": 0
+            }
+          ],
+          "kind": "resolved_repeat",
+          "order": 2,
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-S-03",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "paragraph",
+          "order": 3,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "of 20 Example Avenue ",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-S-04",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "BodyText",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-S-04",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "paragraph",
+          "order": 4,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "AND / OR NOMINEE (hereinafter called \"the Purchaser\")",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-S-05",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "BodyText",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-S-05",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "paragraph",
+          "order": 5,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "Property : 5 EXAMPLE BOULEVARD",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-S-06",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "BodyText",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-S-06",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "paragraph",
+          "order": 6,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "(hereinafter called \"the Property\")",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-S-07",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "BodyText",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-S-07",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "paragraph",
+          "order": 7,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "IN CONSIDERATION of the sum of Singapore Dollars Eight Thousand Dollars ($8,000.00) only received by me from you this day, I, Example Vendor Two (hereinafter  called \"the Vendor\") of 10 Example Street hereby make the following offer which remains open for acceptance in the matter hereinafter stated.",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-S-09",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "BodyText",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-S-09",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "paragraph",
+          "order": 8,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "I HEREBY offer to sell to you the Property upon the terms set out below.  The offer may be accepted by you signing at the portion of this Option marked \"ACCEPTANCE COPY\" and delivering the same duly signed together with 5% of the purchase price (“the Deposit”) less the Option money to my solicitor, Example Vendor Solicitors LLP of 30 Example Tower who are authorised to acknowledge receipt of the deposit if paid within FOURTEEN (14) days from the date of this Option which amount will be held by my solicitors as stakeholders pending completion of the sale and purchase herein.",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-S-11",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "BodyText",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-S-11",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "paragraph",
+          "order": 9,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "TERMS OF SALE",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-S-12",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "BodyText",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-S-12",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-EARLY",
+          "numbering_level": 0,
+          "order": 10,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "The sale price shall be Singapore Dollars Eight Hundred Thousand Dollars ($800,000.00)  ",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-01",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-01",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-EARLY",
+          "numbering_level": 0,
+          "order": 11,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "The sale is subject to the \"Singapore Law Society\u0027s Conditions of Sale 1999\" insofar as the same are applicable to the sale by private treaty and are not varied by or inconsistent with the terms and conditions herein.",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-02",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-02",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-EARLY",
+          "numbering_level": 0,
+          "order": 12,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "The title will be in order and free from encumbrances on completion but the Purchaser shall not require the delivery or production of any deeds title or documents not in the Vendor’s possession nor shall the Purchaser investigate or may any requisition or objection in respect thereof.",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-03",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-03",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-EARLY",
+          "numbering_level": 0,
+          "order": 13,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "The sale and purchase herein is by way of an assignment of all the Vendor’s rights, title, estate and interest in and arising from the Sale and Purchase Agreement dated 15 January 2024 (hereinafter called “the Original Agreement”) entered into between Example Developer Pte Ltd (hereinafter called “the Developer”) and the Vendor; and all the Vendor’s rights title estate and interest of and in the Property; and all other benefits of the Original Agreement.  The Vendor shall, upon the Purchaser’s request, obtain a fresh Sale and Purchase Agreement for the Property to be entered into between the Developer and the Purchaser.  All administrative fees and legal costs, including GST, for the fresh Sale and Purchase Agreement shall be borne by the Purchaser.  ",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-04",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-04",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-EARLY",
+          "numbering_level": 0,
+          "order": 14,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "The purchase shall be completed at the office of the Vendor’s solicitors or at such place as directed by the Vendor’s solicitors on 1 July 2026; and the balance of the purchase price, less the amount that is remaining unpaid to the Developer under the Original Agreement, shall be paid to the Vendor’s solicitors or as directed by the Vendor’s solicitors on completion.",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-05",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-05",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-EARLY",
+          "numbering_level": 0,
+          "order": 15,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "Any delay in the delivery or procurement of the fresh Sale and Purchase Agreement by the Developer or the Vendor which is caused by the Purchaser’s refusal or failure to comply with the requirements imposed by the Developer for issuing the fresh Sale and Purchase Agreement or failure to return the fresh Sale and Purchase Agreement duly executed by the Purchaser at least seven (7) days before the date of completion shall not be a ground of delay or refusal to complete the sale and purchase herein PROVIDED THAT the fresh Sale and Purchase Agreement shall be forwarded to the Purchaser’s Solicitors at least fourteen (14) days before the date of completion.",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-06",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-06",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-EARLY",
+          "numbering_level": 0,
+          "order": 16,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "The sale is subject to satisfactory replies being received by the Purchaser\u0027s solicitors to the legal requisitions sent to the Government departments (including the Land Transport Authority – Rapid Transit System) and to satisfactory Road and Drainage Interpretation Plans. In the event any reply to these requisitions and/or the Road and Drainage Interpretation Pans are unsatisfactory, the Purchaser shall have the option to rescind the purchase herein; in which event all monies paid shall be refunded to the Purchaser free of interest. The Purchaser shall return to the Vendor all documents of title relating to the Property and shall withdraw or procure the withdrawal of all caveats (if any) registered against the Property by the Purchaser or by any other party in connection with the sale and purchase herein. Whereupon this Agreement and the sale and purchase herein shall be deemed to be cancelled and of no effect whatsoever; and save as aforesaid, neither party shall have any claim or demand against the other for costs, damages, compensation or otherwise whatsoever.",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-07",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-07",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "paragraph",
+          "order": 17,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "PROVIDED ALWAYS that, and without prejudice to the generality of the aforesaid:-",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-07",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "BodyText",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-07",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-LATE",
+          "numbering_level": 1,
+          "order": 18,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "no reply to any legal requisition shall be deemed to be unsatisfactory unless the Vendor has refused or is not able to comply with the same;",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-07",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-07",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-LATE",
+          "numbering_level": 1,
+          "order": 19,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "any reply from the Chief Planner, Planning Department and/or any other relevant authority which discloses that any part of the common property of the estate/development which the Property is comprised and/or any part the building in which the Property is comprised, and/or any part of the Property is affected by a government gazette notification or intended government gazette notification or any approved road, back lane, drainage or other proposal or scheme and/or any other order or notice, whether in part or in whole, shall be deemed unsatisfactory UNLESS the reply or plan indicates that the Property will be affected by a road or drainage proposal or Government acquisition or scheme arising from a redevelopment of the Property and which has been incorporated in the current development; OR UNLESS the Road Interpretation Plan shows that the Property is affected by or marked with a line of road reserve classified as a Category 5 road;",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-07",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-07",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-LATE",
+          "numbering_level": 1,
+          "order": 20,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "any reply showing that a notice or an order under Section 13, 23 and 24 of the Building Control Act and/or other similar provision has been served in respect of the Property or that the Property is under investigation for structural defects or problems shall be deemed unsatisfactory.",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-07",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-07",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-LATE",
+          "numbering_level": 1,
+          "order": 21,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "any reply which discloses that the Property is affected by a notice or order which has not been complied with and which is incapable of being complied with by the Vendor or which the Vendor is unable or unwilling to comply with shall be deemed unsatisfactory.",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-07",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-07",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-LATE",
+          "numbering_level": 1,
+          "order": 22,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "any reply from the Land Transport Authority – Rapid Transit System indicating that the Property and/or the building in which the Property is comprised is affected by any MRT proposal scheme or safeguarded zone and which has not been incorporated in the current development shall be deemed unsatisfactory.",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-07",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-07",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-LATE",
+          "numbering_level": 1,
+          "order": 23,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "any reply to legal requisitions not received by the date fixed for completion shall be deemed satisfactory.",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-07",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-07",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-LATE",
+          "numbering_level": 0,
+          "order": 24,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "The option money of Singapore Dollars Eight Thousand Dollars only (8,000.00) shall be treated as part payment towards the Deposit if validly exercised by the Purchaser within the stipulated period.",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-08",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-08",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-LATE",
+          "numbering_level": 0,
+          "order": 25,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "If the Option is not validly exercised on or before the expiry date as hereby stipulated, the offer herein contained shall lapse and the Vendor shall be entitled to forfeit the option money paid hereunder; and neither party shall have any claim against the other whatsoever.",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-09",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-09",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-LATE",
+          "numbering_level": 0,
+          "order": 26,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "The Property will be delivered in accordance with, and is sold subject to, the terms contained in the Original Agreement entered into between the Vendor and the Developers. ",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-10",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-10",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-LATE",
+          "numbering_level": 0,
+          "order": 27,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "This Option will expire within FOURTEEN (14) days from the date of the Option and will be null and void if not exercised within the said period.",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-11",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-11",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-LATE",
+          "numbering_level": 0,
+          "order": 28,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "The sale and purchase of the Property is subject only to the terms and conditions herein expressly set out or incorporated and the Vendor shall not be bound by any other statement or representation made by or on behalf of the Vendor.",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-12",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-12",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-LATE",
+          "numbering_level": 0,
+          "order": 29,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "The Vendor hereby confirms that the Vendor’s solicitors, Messrs Example Vendor Solicitors LLP have been appointed as the Vendor’s agent for the collection of the balance of the purchase price and any other moneys due under this Option.  The Vendor acknowledges that payment to any mortgagee or chargee of the Property and payment to the Vendor’s solicitors or payment as directed by the Vendor’s solicitors shall constitute a full discharge of the payment obligations of the Purchaser.",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-13",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-13",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "condition_source": "COND-F011-002",
+          "kind": "resolved_conditional",
+          "order": 30,
+          "outcome": "omitted",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "condition_source": "COND-F011-002",
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-14",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-LATE",
+          "numbering_level": 0,
+          "order": 31,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "The Vendor or his solicitors shall deliver to the Purchasers\u0027 solicitors the following on completion:-",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-15",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-15",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-LATE",
+          "numbering_level": 1,
+          "order": 32,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "this Option (original);",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-15",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-15",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-LATE",
+          "numbering_level": 1,
+          "order": 33,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "Statutory Declarations in the prescribed form duly sworn by the Vendor;",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-15",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-15",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-LATE",
+          "numbering_level": 1,
+          "order": 34,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "Letter confirming that the Purchaser is the original purchaser of the Property;",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-15",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-15",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-LATE",
+          "numbering_level": 1,
+          "order": 35,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "Contract or other evidence of acquisition of the Property by the Vendor;",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-15",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-15",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-LATE",
+          "numbering_level": 1,
+          "order": 36,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "Deed of Assignment in favour of the Purchaser in respect of the Vendor’s estate rights title interest and benefit in and relating to the Property under the Original Agreement;",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-15",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-15",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-LATE",
+          "numbering_level": 1,
+          "order": 37,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "Letter of Authorisation to the Developer to credit to the Purchaser’s account all monies paid to account of the original purchase price of the Property under the Original Agreement;",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-15",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-15",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-LATE",
+          "numbering_level": 1,
+          "order": 38,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "Developer’s confirmation that all progress payments that have fallen due under the Original Agreement have been paid by the Vendor and that there are no arrears of payment or interest due and owing to the Developer;",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-15",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-15",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-LATE",
+          "numbering_level": 1,
+          "order": 39,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "Fresh Agreement for Sale and Purchase in favour of the Purchaser duly signed by the Developer;",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-15",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-15",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-LATE",
+          "numbering_level": 1,
+          "order": 40,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "Withdrawal(s) of the Caveats notified against the Property by the Vendor and the Vendor’s mortgagees / chargees (or any other party claiming under the Vendor);",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-15",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-15",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-LATE",
+          "numbering_level": 1,
+          "order": 41,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "Discharge of the paramount mortgage (if applicable) together with the lodgement fees or the paramount mortgagee’s agreement to execute a partial discharge of mortgage upon payment of the progress payment up to and including the progress payment due upon the issuance of the Temporary Occupation Licence.",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-15",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-15",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-LATE",
+          "numbering_level": 0,
+          "order": 42,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "There shall be no adjustment in the purchase price herein in the event that the area of the Property is found to be different on final survey.",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-16",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-16",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-LATE",
+          "numbering_level": 0,
+          "order": 43,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "Copies of all architect\u0027s certificates of completion of work under the Original Agreement, and receipts of payment of progress payments issued by the Developer will be furnished to the Purchaser\u0027s solicitors at least three weeks before the date fixed for completion herein.",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-17",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-17",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-LATE",
+          "numbering_level": 0,
+          "order": 44,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "The Vendor shall be liable for progress installments due to the Developer pursuant to notices issued by the Developer\u0027s solicitors, if any, before the date fixed for completion herein.",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-18",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-18",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "condition_source": "COND-F011-003",
+          "kind": "resolved_conditional",
+          "order": 45,
+          "outcome": "omitted",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "condition_source": "COND-F011-003",
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-19",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "condition_source": "COND-F011-004",
+          "kind": "resolved_conditional",
+          "order": 46,
+          "outcome": "omitted",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "condition_source": "COND-F011-004",
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-20",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-LATE",
+          "numbering_level": 0,
+          "order": 47,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "Each party shall bear the stamp duty required to be paid by that party under the prevailing law in Singapore.",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-21",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-21",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-LATE",
+          "numbering_level": 0,
+          "order": 48,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "In the event that the Vendor is not a resident for the purposes of the Income Tax Act (Cap 134), the Purchaser’s solicitors shall be entitled to deduct a sum equivalent to fifteen per cent (15%) of the purchase price or any part thereof as may be payable by the Vendor for payment to the Comptroller of Income Tax.  For this purpose, the Vendor shall furnish the Purchaser with such information as may be reasonably necessary for the preparation and submission of the relevant forms to the Comptroller of income Tax.  Any amount deducted and paid to the Comptroller of Income Tax shall be treated as having discharged the Purchaser’s obligations to pay such amount to the Vendor.",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-22",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-22",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-LATE",
+          "numbering_level": 0,
+          "order": 49,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "The Vendor hereby acknowledges that any withholding tax on the deposit paid to the Comptroller of Income Tax is for the settlement of the tax liabilities of the Vendor.  Accordingly in the event the deposit is required to be refunded to the Purchaser consequent to the termination or rescission of this Agreement or otherwise, the Vendor’s liability shall be to refund the deposit in full taking into account the withholding tax so paid to the Comptroller of Income Tax.",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-23",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-23",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-LATE",
+          "numbering_level": 0,
+          "order": 50,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "The Vendor hereby warrants that no additions, alterations, extensions and/or renovation works were carried out on the Property that would put them in breach of their obligations under the Original Agreement; and if any works were undertaken, these were carried out with the approval of the Developer and the relevant authorities and all their terms and conditions have been or will be complied with by and at the Vendor’s expense before the date of completion. The Vendor hereby agrees that in the event of any breach of this Warranty, the Purchaser may elect to rescind this Agreement by giving notice in writing thereof to the Vendor’s solicitors whereupon the sale and purchase shall become null and void and the Vendor shall refund all moneys paid by the Purchaser hereunder but without any interest compensation or deduction whatsoever PROVIDED THAT such notice shall be given by the Purchaser before the date of completion.  Each party shall bear their own solicitors’ costs in the matter and neither party shall have any claims whatsoever against the other for costs, damages or otherwise",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-24",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-24",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "condition_source": "COND-F011-005",
+          "kind": "resolved_conditional",
+          "order": 51,
+          "outcome": "omitted",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "condition_source": "COND-F011-005",
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-25",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "numbered_paragraph",
+          "numbering_instance_id": "F011-NUM-LATE",
+          "numbering_level": 0,
+          "order": 52,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "Notwithstanding the completion of the sale and purchase herein the terms and conditions of this Agreement shall remain in full force and effect as between the Vendor and the Purchaser insofar as the same are not fulfilled and are capable of taking effect. The terms and conditions of this Agreement shall not merge in the Deed of Assignment of the Vendor’s interest in the Property by the Vendor to the Purchaser on completion of the sale and purchase herein.",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-C-26",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "ListNumber",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-C-26",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "paragraph",
+          "order": 53,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "IN WITNESS  I hereunto set my hands this ",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-X-01",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            },
+            {
+              "blank_style": "open_space",
+              "kind": "inline_manual_blank",
+              "order": 1,
+              "prohibited_sources": [
+                "option.date",
+                "completion.scheduled_date"
+              ],
+              "prohibited_to_populate": true,
+              "reason": "manual execution day",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [
+                  "REN-051"
+                ],
+                "spec_block_id": "F011-X-01",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            },
+            {
+              "kind": "run",
+              "order": 2,
+              "text": " day of ",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-X-01",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            },
+            {
+              "blank_style": "open_space",
+              "kind": "inline_manual_blank",
+              "order": 3,
+              "prohibited_sources": [
+                "option.date",
+                "completion.scheduled_date"
+              ],
+              "prohibited_to_populate": true,
+              "reason": "manual execution month",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [
+                  "REN-051"
+                ],
+                "spec_block_id": "F011-X-01",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            },
+            {
+              "kind": "run",
+              "order": 4,
+              "text": ".",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-X-01",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-X-01",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "collection_source": "vendors.entries",
+          "iterations": [
+            {
+              "blocks": [
+                {
+                  "blocks": [
+                    {
+                      "column_widths": [
+                        4361,
+                        4678
+                      ],
+                      "kind": "table",
+                      "layout": "fixed",
+                      "order": 0,
+                      "rows": [
+                        {
+                          "cells": [
+                            {
+                              "blocks": [
+                                {
+                                  "kind": "paragraph",
+                                  "order": 0,
+                                  "runs": [
+                                    {
+                                      "blank_style": "underscore_run",
+                                      "kind": "inline_manual_blank",
+                                      "length": 23,
+                                      "order": 0,
+                                      "prohibited_sources": [
+                                        "vendors.entries[].name"
+                                      ],
+                                      "prohibited_to_populate": true,
+                                      "reason": "manual witness signature",
+                                      "trace": {
+                                        "calculation_ids": [],
+                                        "canonical_fields": [],
+                                        "document_id": "F011",
+                                        "rendering_primitive_ids": [
+                                          "REN-051"
+                                        ],
+                                        "spec_block_id": "F011-X-02",
+                                        "validation_ids": [],
+                                        "wording_source": "document_spec"
+                                      }
+                                    }
+                                  ],
+                                  "trace": {
+                                    "calculation_ids": [],
+                                    "canonical_fields": [],
+                                    "document_id": "F011",
+                                    "rendering_primitive_ids": [],
+                                    "spec_block_id": "F011-X-02",
+                                    "validation_ids": [],
+                                    "wording_source": "document_spec"
+                                  }
+                                },
+                                {
+                                  "kind": "paragraph",
+                                  "order": 1,
+                                  "runs": [
+                                    {
+                                      "kind": "run",
+                                      "order": 0,
+                                      "text": "Signature of Witness",
+                                      "trace": {
+                                        "calculation_ids": [],
+                                        "canonical_fields": [],
+                                        "document_id": "F011",
+                                        "rendering_primitive_ids": [],
+                                        "spec_block_id": "F011-X-02",
+                                        "validation_ids": [],
+                                        "wording_source": "document_spec"
+                                      }
+                                    }
+                                  ],
+                                  "trace": {
+                                    "calculation_ids": [],
+                                    "canonical_fields": [],
+                                    "document_id": "F011",
+                                    "rendering_primitive_ids": [],
+                                    "spec_block_id": "F011-X-02",
+                                    "validation_ids": [],
+                                    "wording_source": "document_spec"
+                                  }
+                                }
+                              ],
+                              "borders": {
+                                "bottom": "nil",
+                                "left": "nil",
+                                "right": "nil",
+                                "top": "nil"
+                              },
+                              "kind": "cell",
+                              "order": 0,
+                              "trace": {
+                                "calculation_ids": [],
+                                "canonical_fields": [],
+                                "document_id": "F011",
+                                "rendering_primitive_ids": [],
+                                "spec_block_id": "F011-X-02",
+                                "validation_ids": [],
+                                "wording_source": "document_spec"
+                              },
+                              "width": 4361
+                            },
+                            {
+                              "blocks": [
+                                {
+                                  "kind": "paragraph",
+                                  "order": 0,
+                                  "runs": [
+                                    {
+                                      "blank_style": "underscore_run",
+                                      "kind": "inline_manual_blank",
+                                      "length": 22,
+                                      "order": 0,
+                                      "prohibited_sources": [
+                                        "vendors.entries[].name"
+                                      ],
+                                      "prohibited_to_populate": true,
+                                      "reason": "manual party signature",
+                                      "trace": {
+                                        "calculation_ids": [],
+                                        "canonical_fields": [],
+                                        "document_id": "F011",
+                                        "rendering_primitive_ids": [
+                                          "REN-051"
+                                        ],
+                                        "spec_block_id": "F011-X-02",
+                                        "validation_ids": [],
+                                        "wording_source": "document_spec"
+                                      }
+                                    }
+                                  ],
+                                  "trace": {
+                                    "calculation_ids": [],
+                                    "canonical_fields": [],
+                                    "document_id": "F011",
+                                    "rendering_primitive_ids": [],
+                                    "spec_block_id": "F011-X-02",
+                                    "validation_ids": [],
+                                    "wording_source": "document_spec"
+                                  }
+                                },
+                                {
+                                  "kind": "paragraph",
+                                  "order": 1,
+                                  "runs": [
+                                    {
+                                      "kind": "run",
+                                      "order": 0,
+                                      "text": "Signature of Vendor",
+                                      "trace": {
+                                        "calculation_ids": [],
+                                        "canonical_fields": [],
+                                        "document_id": "F011",
+                                        "rendering_primitive_ids": [],
+                                        "spec_block_id": "F011-X-02",
+                                        "validation_ids": [],
+                                        "wording_source": "document_spec"
+                                      }
+                                    }
+                                  ],
+                                  "trace": {
+                                    "calculation_ids": [],
+                                    "canonical_fields": [],
+                                    "document_id": "F011",
+                                    "rendering_primitive_ids": [],
+                                    "spec_block_id": "F011-X-02",
+                                    "validation_ids": [],
+                                    "wording_source": "document_spec"
+                                  }
+                                }
+                              ],
+                              "borders": {
+                                "bottom": "nil",
+                                "left": "nil",
+                                "right": "nil",
+                                "top": "nil"
+                              },
+                              "kind": "cell",
+                              "order": 1,
+                              "trace": {
+                                "calculation_ids": [],
+                                "canonical_fields": [],
+                                "document_id": "F011",
+                                "rendering_primitive_ids": [],
+                                "spec_block_id": "F011-X-02",
+                                "validation_ids": [],
+                                "wording_source": "document_spec"
+                              },
+                              "width": 4678
+                            }
+                          ],
+                          "kind": "row",
+                          "order": 0,
+                          "trace": {
+                            "calculation_ids": [],
+                            "canonical_fields": [],
+                            "document_id": "F011",
+                            "rendering_primitive_ids": [],
+                            "spec_block_id": "F011-X-02",
+                            "validation_ids": [],
+                            "wording_source": "document_spec"
+                          }
+                        },
+                        {
+                          "cells": [
+                            {
+                              "blocks": [
+                                {
+                                  "kind": "paragraph",
+                                  "order": 0,
+                                  "runs": [
+                                    {
+                                      "kind": "run",
+                                      "order": 0,
+                                      "text": "Name:",
+                                      "trace": {
+                                        "calculation_ids": [],
+                                        "canonical_fields": [],
+                                        "document_id": "F011",
+                                        "rendering_primitive_ids": [],
+                                        "spec_block_id": "F011-X-02",
+                                        "validation_ids": [],
+                                        "wording_source": "document_spec"
+                                      }
+                                    }
+                                  ],
+                                  "trace": {
+                                    "calculation_ids": [],
+                                    "canonical_fields": [],
+                                    "document_id": "F011",
+                                    "rendering_primitive_ids": [],
+                                    "spec_block_id": "F011-X-02",
+                                    "validation_ids": [],
+                                    "wording_source": "document_spec"
+                                  }
+                                }
+                              ],
+                              "borders": {
+                                "bottom": "nil",
+                                "left": "nil",
+                                "right": "nil",
+                                "top": "nil"
+                              },
+                              "kind": "cell",
+                              "order": 0,
+                              "trace": {
+                                "calculation_ids": [],
+                                "canonical_fields": [],
+                                "document_id": "F011",
+                                "rendering_primitive_ids": [],
+                                "spec_block_id": "F011-X-02",
+                                "validation_ids": [],
+                                "wording_source": "document_spec"
+                              },
+                              "width": 4361
+                            },
+                            {
+                              "blocks": [
+                                {
+                                  "kind": "paragraph",
+                                  "order": 0,
+                                  "runs": [
+                                    {
+                                      "kind": "run",
+                                      "order": 0,
+                                      "text": "SIGNED By ",
+                                      "trace": {
+                                        "calculation_ids": [],
+                                        "canonical_fields": [],
+                                        "document_id": "F011",
+                                        "rendering_primitive_ids": [],
+                                        "spec_block_id": "F011-X-02",
+                                        "validation_ids": [],
+                                        "wording_source": "document_spec"
+                                      }
+                                    },
+                                    {
+                                      "blank_style": "underscore_run",
+                                      "kind": "inline_manual_blank",
+                                      "length": 22,
+                                      "order": 1,
+                                      "prohibited_sources": [
+                                        "vendors.entries[].name"
+                                      ],
+                                      "prohibited_to_populate": true,
+                                      "reason": "manual corporate signatory",
+                                      "trace": {
+                                        "calculation_ids": [],
+                                        "canonical_fields": [],
+                                        "document_id": "F011",
+                                        "rendering_primitive_ids": [
+                                          "REN-051"
+                                        ],
+                                        "spec_block_id": "F011-X-02",
+                                        "validation_ids": [],
+                                        "wording_source": "document_spec"
+                                      }
+                                    },
+                                    {
+                                      "kind": "run",
+                                      "order": 2,
+                                      "text": " who is duly authorized to enter into this agreement on behalf of EXAMPLE VENDOR TWO",
+                                      "trace": {
+                                        "calculation_ids": [],
+                                        "canonical_fields": [],
+                                        "document_id": "F011",
+                                        "rendering_primitive_ids": [],
+                                        "spec_block_id": "F011-X-02",
+                                        "validation_ids": [],
+                                        "wording_source": "document_spec"
+                                      }
+                                    }
+                                  ],
+                                  "trace": {
+                                    "calculation_ids": [],
+                                    "canonical_fields": [],
+                                    "document_id": "F011",
+                                    "rendering_primitive_ids": [],
+                                    "spec_block_id": "F011-X-02",
+                                    "validation_ids": [],
+                                    "wording_source": "document_spec"
+                                  }
+                                }
+                              ],
+                              "borders": {
+                                "bottom": "nil",
+                                "left": "nil",
+                                "right": "nil",
+                                "top": "nil"
+                              },
+                              "kind": "cell",
+                              "order": 1,
+                              "trace": {
+                                "calculation_ids": [],
+                                "canonical_fields": [],
+                                "document_id": "F011",
+                                "rendering_primitive_ids": [],
+                                "spec_block_id": "F011-X-02",
+                                "validation_ids": [],
+                                "wording_source": "document_spec"
+                              },
+                              "width": 4678
+                            }
+                          ],
+                          "kind": "row",
+                          "order": 1,
+                          "trace": {
+                            "calculation_ids": [],
+                            "canonical_fields": [],
+                            "document_id": "F011",
+                            "rendering_primitive_ids": [],
+                            "spec_block_id": "F011-X-02",
+                            "validation_ids": [],
+                            "wording_source": "document_spec"
+                          }
+                        },
+                        {
+                          "cells": [
+                            {
+                              "blocks": [
+                                {
+                                  "kind": "paragraph",
+                                  "order": 0,
+                                  "runs": [
+                                    {
+                                      "kind": "run",
+                                      "order": 0,
+                                      "text": "NRIC / Passport No: ",
+                                      "trace": {
+                                        "calculation_ids": [],
+                                        "canonical_fields": [],
+                                        "document_id": "F011",
+                                        "rendering_primitive_ids": [],
+                                        "spec_block_id": "F011-X-02",
+                                        "validation_ids": [],
+                                        "wording_source": "document_spec"
+                                      }
+                                    }
+                                  ],
+                                  "trace": {
+                                    "calculation_ids": [],
+                                    "canonical_fields": [],
+                                    "document_id": "F011",
+                                    "rendering_primitive_ids": [],
+                                    "spec_block_id": "F011-X-02",
+                                    "validation_ids": [],
+                                    "wording_source": "document_spec"
+                                  }
+                                }
+                              ],
+                              "borders": {
+                                "bottom": "nil",
+                                "left": "nil",
+                                "right": "nil",
+                                "top": "nil"
+                              },
+                              "kind": "cell",
+                              "order": 0,
+                              "trace": {
+                                "calculation_ids": [],
+                                "canonical_fields": [],
+                                "document_id": "F011",
+                                "rendering_primitive_ids": [],
+                                "spec_block_id": "F011-X-02",
+                                "validation_ids": [],
+                                "wording_source": "document_spec"
+                              },
+                              "width": 4361
+                            },
+                            {
+                              "blocks": [
+                                {
+                                  "kind": "paragraph",
+                                  "order": 0,
+                                  "runs": [
+                                    {
+                                      "blank_style": "open_space",
+                                      "kind": "inline_manual_blank",
+                                      "order": 0,
+                                      "prohibited_sources": [
+                                        "vendors.entries[].id_number"
+                                      ],
+                                      "prohibited_to_populate": true,
+                                      "reason": "manual identity number",
+                                      "trace": {
+                                        "calculation_ids": [],
+                                        "canonical_fields": [],
+                                        "document_id": "F011",
+                                        "rendering_primitive_ids": [
+                                          "REN-051"
+                                        ],
+                                        "spec_block_id": "F011-X-02",
+                                        "validation_ids": [],
+                                        "wording_source": "document_spec"
+                                      }
+                                    }
+                                  ],
+                                  "trace": {
+                                    "calculation_ids": [],
+                                    "canonical_fields": [],
+                                    "document_id": "F011",
+                                    "rendering_primitive_ids": [],
+                                    "spec_block_id": "F011-X-02",
+                                    "validation_ids": [],
+                                    "wording_source": "document_spec"
+                                  }
+                                }
+                              ],
+                              "borders": {
+                                "bottom": "nil",
+                                "left": "nil",
+                                "right": "nil",
+                                "top": "nil"
+                              },
+                              "kind": "cell",
+                              "order": 1,
+                              "trace": {
+                                "calculation_ids": [],
+                                "canonical_fields": [],
+                                "document_id": "F011",
+                                "rendering_primitive_ids": [],
+                                "spec_block_id": "F011-X-02",
+                                "validation_ids": [],
+                                "wording_source": "document_spec"
+                              },
+                              "width": 4678
+                            }
+                          ],
+                          "kind": "row",
+                          "order": 2,
+                          "trace": {
+                            "calculation_ids": [],
+                            "canonical_fields": [],
+                            "document_id": "F011",
+                            "rendering_primitive_ids": [],
+                            "spec_block_id": "F011-X-02",
+                            "validation_ids": [],
+                            "wording_source": "document_spec"
+                          }
+                        }
+                      ],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F011",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F011-X-02",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "form": "table",
+                  "keep_together": true,
+                  "kind": "signature_block",
+                  "order": 0,
+                  "signature_rule": false,
+                  "signer_index": 0,
+                  "signer_role": "vendor",
+                  "signing_space_lines": 0,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "condition_source": "INL-F011-011",
+                    "document_id": "F011",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F011-X-02",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  }
+                }
+              ],
+              "index": 0
+            }
+          ],
+          "kind": "resolved_repeat",
+          "order": 54,
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-X-02",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "paragraph",
+          "order": 55,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "ACCEPTANCE COPY",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-A-01",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "Heading2",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-A-01",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "paragraph",
+          "order": 56,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "PuRCHASE OF Property AT : 5 EXAMPLE BOULEVARD",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-A-02",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "BodyText",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-A-02",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "paragraph",
+          "order": 57,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "I Example Purchaser Two of 20 Example Avenue as Purchaser HEREBY ACCEPT your offer and agree to purchase the Property on the terms and conditions contained in this Option to Purchase.  ",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-A-03",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "BodyText",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-A-03",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "paragraph",
+          "order": 58,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "We enclose our cheque for the balance of the Deposit amounting to $ 32,000.00 in favour of ",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-A-04",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            },
+            {
+              "blank_style": "underscore_run",
+              "kind": "inline_manual_blank",
+              "length": 25,
+              "order": 1,
+              "prohibited_sources": [
+                "solicitors.vendor.firm"
+              ],
+              "prohibited_to_populate": true,
+              "reason": "manual cheque payee",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [
+                  "REN-051"
+                ],
+                "spec_block_id": "F011-A-04",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            },
+            {
+              "kind": "run",
+              "order": 2,
+              "text": ".",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-A-04",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-A-04",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "paragraph",
+          "order": 59,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "The solicitor acting for me in the purchase of the Property is ",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-A-05",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            },
+            {
+              "blank_style": "underscore_run",
+              "kind": "inline_manual_blank",
+              "length": 16,
+              "order": 1,
+              "prohibited_sources": [
+                "solicitors.purchaser.firm"
+              ],
+              "prohibited_to_populate": true,
+              "reason": "manual purchaser solicitor name",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [
+                  "REN-051"
+                ],
+                "spec_block_id": "F011-A-05",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            },
+            {
+              "kind": "run",
+              "order": 2,
+              "text": " of ",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-A-05",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            },
+            {
+              "blank_style": "underscore_run",
+              "kind": "inline_manual_blank",
+              "length": 46,
+              "order": 3,
+              "prohibited_sources": [
+                "solicitors.purchaser.address"
+              ],
+              "prohibited_to_populate": true,
+              "reason": "manual purchaser solicitor address",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [
+                  "REN-051"
+                ],
+                "spec_block_id": "F011-A-05",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            },
+            {
+              "kind": "run",
+              "order": 4,
+              "text": ".",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-A-05",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-A-05",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "paragraph",
+          "order": 60,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "Dated this ",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-A-06",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            },
+            {
+              "blank_style": "open_space",
+              "kind": "inline_manual_blank",
+              "order": 1,
+              "prohibited_sources": [
+                "option.date"
+              ],
+              "prohibited_to_populate": true,
+              "reason": "manual acceptance day",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [
+                  "REN-051"
+                ],
+                "spec_block_id": "F011-A-06",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            },
+            {
+              "kind": "run",
+              "order": 2,
+              "text": " day of ",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-A-06",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            },
+            {
+              "blank_style": "open_space",
+              "kind": "inline_manual_blank",
+              "order": 3,
+              "prohibited_sources": [
+                "option.date"
+              ],
+              "prohibited_to_populate": true,
+              "reason": "manual acceptance month",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [
+                  "REN-051"
+                ],
+                "spec_block_id": "F011-A-06",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            },
+            {
+              "kind": "run",
+              "order": 4,
+              "text": " ",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-A-06",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            },
+            {
+              "blank_style": "open_space",
+              "kind": "inline_manual_blank",
+              "order": 5,
+              "prohibited_sources": [
+                "option.date"
+              ],
+              "prohibited_to_populate": true,
+              "reason": "manual acceptance year",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [
+                  "REN-051"
+                ],
+                "spec_block_id": "F011-A-06",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            },
+            {
+              "kind": "run",
+              "order": 6,
+              "text": ".",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F011",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F011-A-06",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-A-06",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "collection_source": "purchasers.entries",
+          "iterations": [
+            {
+              "blocks": [
+                {
+                  "blocks": [
+                    {
+                      "column_widths": [
+                        4361,
+                        4252
+                      ],
+                      "kind": "table",
+                      "layout": "fixed",
+                      "order": 0,
+                      "rows": [
+                        {
+                          "cells": [
+                            {
+                              "blocks": [
+                                {
+                                  "kind": "paragraph",
+                                  "order": 0,
+                                  "runs": [
+                                    {
+                                      "blank_style": "underscore_run",
+                                      "kind": "inline_manual_blank",
+                                      "length": 23,
+                                      "order": 0,
+                                      "prohibited_sources": [
+                                        "purchasers.entries[].name"
+                                      ],
+                                      "prohibited_to_populate": true,
+                                      "reason": "manual witness signature",
+                                      "trace": {
+                                        "calculation_ids": [],
+                                        "canonical_fields": [],
+                                        "document_id": "F011",
+                                        "rendering_primitive_ids": [
+                                          "REN-051"
+                                        ],
+                                        "spec_block_id": "F011-A-07",
+                                        "validation_ids": [],
+                                        "wording_source": "document_spec"
+                                      }
+                                    }
+                                  ],
+                                  "trace": {
+                                    "calculation_ids": [],
+                                    "canonical_fields": [],
+                                    "document_id": "F011",
+                                    "rendering_primitive_ids": [],
+                                    "spec_block_id": "F011-A-07",
+                                    "validation_ids": [],
+                                    "wording_source": "document_spec"
+                                  }
+                                },
+                                {
+                                  "kind": "paragraph",
+                                  "order": 1,
+                                  "runs": [
+                                    {
+                                      "kind": "run",
+                                      "order": 0,
+                                      "text": "Signature of Witness",
+                                      "trace": {
+                                        "calculation_ids": [],
+                                        "canonical_fields": [],
+                                        "document_id": "F011",
+                                        "rendering_primitive_ids": [],
+                                        "spec_block_id": "F011-A-07",
+                                        "validation_ids": [],
+                                        "wording_source": "document_spec"
+                                      }
+                                    }
+                                  ],
+                                  "trace": {
+                                    "calculation_ids": [],
+                                    "canonical_fields": [],
+                                    "document_id": "F011",
+                                    "rendering_primitive_ids": [],
+                                    "spec_block_id": "F011-A-07",
+                                    "validation_ids": [],
+                                    "wording_source": "document_spec"
+                                  }
+                                }
+                              ],
+                              "borders": {
+                                "bottom": "nil",
+                                "left": "nil",
+                                "right": "nil",
+                                "top": "nil"
+                              },
+                              "kind": "cell",
+                              "order": 0,
+                              "trace": {
+                                "calculation_ids": [],
+                                "canonical_fields": [],
+                                "document_id": "F011",
+                                "rendering_primitive_ids": [],
+                                "spec_block_id": "F011-A-07",
+                                "validation_ids": [],
+                                "wording_source": "document_spec"
+                              },
+                              "width": 4361
+                            },
+                            {
+                              "blocks": [
+                                {
+                                  "kind": "paragraph",
+                                  "order": 0,
+                                  "runs": [
+                                    {
+                                      "blank_style": "underscore_run",
+                                      "kind": "inline_manual_blank",
+                                      "length": 22,
+                                      "order": 0,
+                                      "prohibited_sources": [
+                                        "purchasers.entries[].name"
+                                      ],
+                                      "prohibited_to_populate": true,
+                                      "reason": "manual party signature",
+                                      "trace": {
+                                        "calculation_ids": [],
+                                        "canonical_fields": [],
+                                        "document_id": "F011",
+                                        "rendering_primitive_ids": [
+                                          "REN-051"
+                                        ],
+                                        "spec_block_id": "F011-A-07",
+                                        "validation_ids": [],
+                                        "wording_source": "document_spec"
+                                      }
+                                    }
+                                  ],
+                                  "trace": {
+                                    "calculation_ids": [],
+                                    "canonical_fields": [],
+                                    "document_id": "F011",
+                                    "rendering_primitive_ids": [],
+                                    "spec_block_id": "F011-A-07",
+                                    "validation_ids": [],
+                                    "wording_source": "document_spec"
+                                  }
+                                },
+                                {
+                                  "kind": "paragraph",
+                                  "order": 1,
+                                  "runs": [
+                                    {
+                                      "kind": "run",
+                                      "order": 0,
+                                      "text": "Signature of Purchaser",
+                                      "trace": {
+                                        "calculation_ids": [],
+                                        "canonical_fields": [],
+                                        "document_id": "F011",
+                                        "rendering_primitive_ids": [],
+                                        "spec_block_id": "F011-A-07",
+                                        "validation_ids": [],
+                                        "wording_source": "document_spec"
+                                      }
+                                    }
+                                  ],
+                                  "trace": {
+                                    "calculation_ids": [],
+                                    "canonical_fields": [],
+                                    "document_id": "F011",
+                                    "rendering_primitive_ids": [],
+                                    "spec_block_id": "F011-A-07",
+                                    "validation_ids": [],
+                                    "wording_source": "document_spec"
+                                  }
+                                }
+                              ],
+                              "borders": {
+                                "bottom": "nil",
+                                "left": "nil",
+                                "right": "nil",
+                                "top": "nil"
+                              },
+                              "kind": "cell",
+                              "order": 1,
+                              "trace": {
+                                "calculation_ids": [],
+                                "canonical_fields": [],
+                                "document_id": "F011",
+                                "rendering_primitive_ids": [],
+                                "spec_block_id": "F011-A-07",
+                                "validation_ids": [],
+                                "wording_source": "document_spec"
+                              },
+                              "width": 4252
+                            }
+                          ],
+                          "kind": "row",
+                          "order": 0,
+                          "trace": {
+                            "calculation_ids": [],
+                            "canonical_fields": [],
+                            "document_id": "F011",
+                            "rendering_primitive_ids": [],
+                            "spec_block_id": "F011-A-07",
+                            "validation_ids": [],
+                            "wording_source": "document_spec"
+                          }
+                        },
+                        {
+                          "cells": [
+                            {
+                              "blocks": [
+                                {
+                                  "kind": "paragraph",
+                                  "order": 0,
+                                  "runs": [
+                                    {
+                                      "kind": "run",
+                                      "order": 0,
+                                      "text": "Name:",
+                                      "trace": {
+                                        "calculation_ids": [],
+                                        "canonical_fields": [],
+                                        "document_id": "F011",
+                                        "rendering_primitive_ids": [],
+                                        "spec_block_id": "F011-A-07",
+                                        "validation_ids": [],
+                                        "wording_source": "document_spec"
+                                      }
+                                    }
+                                  ],
+                                  "trace": {
+                                    "calculation_ids": [],
+                                    "canonical_fields": [],
+                                    "document_id": "F011",
+                                    "rendering_primitive_ids": [],
+                                    "spec_block_id": "F011-A-07",
+                                    "validation_ids": [],
+                                    "wording_source": "document_spec"
+                                  }
+                                }
+                              ],
+                              "borders": {
+                                "bottom": "nil",
+                                "left": "nil",
+                                "right": "nil",
+                                "top": "nil"
+                              },
+                              "kind": "cell",
+                              "order": 0,
+                              "trace": {
+                                "calculation_ids": [],
+                                "canonical_fields": [],
+                                "document_id": "F011",
+                                "rendering_primitive_ids": [],
+                                "spec_block_id": "F011-A-07",
+                                "validation_ids": [],
+                                "wording_source": "document_spec"
+                              },
+                              "width": 4361
+                            },
+                            {
+                              "blocks": [
+                                {
+                                  "kind": "paragraph",
+                                  "order": 0,
+                                  "runs": [
+                                    {
+                                      "kind": "run",
+                                      "order": 0,
+                                      "text": "Name:EXAMPLE PURCHASER TWO",
+                                      "trace": {
+                                        "calculation_ids": [],
+                                        "canonical_fields": [],
+                                        "document_id": "F011",
+                                        "rendering_primitive_ids": [],
+                                        "spec_block_id": "F011-A-07",
+                                        "validation_ids": [],
+                                        "wording_source": "document_spec"
+                                      }
+                                    }
+                                  ],
+                                  "trace": {
+                                    "calculation_ids": [],
+                                    "canonical_fields": [],
+                                    "document_id": "F011",
+                                    "rendering_primitive_ids": [],
+                                    "spec_block_id": "F011-A-07",
+                                    "validation_ids": [],
+                                    "wording_source": "document_spec"
+                                  }
+                                }
+                              ],
+                              "borders": {
+                                "bottom": "nil",
+                                "left": "nil",
+                                "right": "nil",
+                                "top": "nil"
+                              },
+                              "kind": "cell",
+                              "order": 1,
+                              "trace": {
+                                "calculation_ids": [],
+                                "canonical_fields": [],
+                                "document_id": "F011",
+                                "rendering_primitive_ids": [],
+                                "spec_block_id": "F011-A-07",
+                                "validation_ids": [],
+                                "wording_source": "document_spec"
+                              },
+                              "width": 4252
+                            }
+                          ],
+                          "kind": "row",
+                          "order": 1,
+                          "trace": {
+                            "calculation_ids": [],
+                            "canonical_fields": [],
+                            "document_id": "F011",
+                            "rendering_primitive_ids": [],
+                            "spec_block_id": "F011-A-07",
+                            "validation_ids": [],
+                            "wording_source": "document_spec"
+                          }
+                        },
+                        {
+                          "cells": [
+                            {
+                              "blocks": [
+                                {
+                                  "kind": "paragraph",
+                                  "order": 0,
+                                  "runs": [
+                                    {
+                                      "kind": "run",
+                                      "order": 0,
+                                      "text": "NRIC / Passport No: ",
+                                      "trace": {
+                                        "calculation_ids": [],
+                                        "canonical_fields": [],
+                                        "document_id": "F011",
+                                        "rendering_primitive_ids": [],
+                                        "spec_block_id": "F011-A-07",
+                                        "validation_ids": [],
+                                        "wording_source": "document_spec"
+                                      }
+                                    }
+                                  ],
+                                  "trace": {
+                                    "calculation_ids": [],
+                                    "canonical_fields": [],
+                                    "document_id": "F011",
+                                    "rendering_primitive_ids": [],
+                                    "spec_block_id": "F011-A-07",
+                                    "validation_ids": [],
+                                    "wording_source": "document_spec"
+                                  }
+                                }
+                              ],
+                              "borders": {
+                                "bottom": "nil",
+                                "left": "nil",
+                                "right": "nil",
+                                "top": "nil"
+                              },
+                              "kind": "cell",
+                              "order": 0,
+                              "trace": {
+                                "calculation_ids": [],
+                                "canonical_fields": [],
+                                "document_id": "F011",
+                                "rendering_primitive_ids": [],
+                                "spec_block_id": "F011-A-07",
+                                "validation_ids": [],
+                                "wording_source": "document_spec"
+                              },
+                              "width": 4361
+                            },
+                            {
+                              "blocks": [
+                                {
+                                  "kind": "paragraph",
+                                  "order": 0,
+                                  "runs": [
+                                    {
+                                      "blank_style": "open_space",
+                                      "kind": "inline_manual_blank",
+                                      "order": 0,
+                                      "prohibited_sources": [
+                                        "purchasers.entries[].id_number"
+                                      ],
+                                      "prohibited_to_populate": true,
+                                      "reason": "manual identity number",
+                                      "trace": {
+                                        "calculation_ids": [],
+                                        "canonical_fields": [],
+                                        "document_id": "F011",
+                                        "rendering_primitive_ids": [
+                                          "REN-051"
+                                        ],
+                                        "spec_block_id": "F011-A-07",
+                                        "validation_ids": [],
+                                        "wording_source": "document_spec"
+                                      }
+                                    }
+                                  ],
+                                  "trace": {
+                                    "calculation_ids": [],
+                                    "canonical_fields": [],
+                                    "document_id": "F011",
+                                    "rendering_primitive_ids": [],
+                                    "spec_block_id": "F011-A-07",
+                                    "validation_ids": [],
+                                    "wording_source": "document_spec"
+                                  }
+                                }
+                              ],
+                              "borders": {
+                                "bottom": "nil",
+                                "left": "nil",
+                                "right": "nil",
+                                "top": "nil"
+                              },
+                              "kind": "cell",
+                              "order": 1,
+                              "trace": {
+                                "calculation_ids": [],
+                                "canonical_fields": [],
+                                "document_id": "F011",
+                                "rendering_primitive_ids": [],
+                                "spec_block_id": "F011-A-07",
+                                "validation_ids": [],
+                                "wording_source": "document_spec"
+                              },
+                              "width": 4252
+                            }
+                          ],
+                          "kind": "row",
+                          "order": 2,
+                          "trace": {
+                            "calculation_ids": [],
+                            "canonical_fields": [],
+                            "document_id": "F011",
+                            "rendering_primitive_ids": [],
+                            "spec_block_id": "F011-A-07",
+                            "validation_ids": [],
+                            "wording_source": "document_spec"
+                          }
+                        }
+                      ],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F011",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F011-A-07",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "form": "table",
+                  "keep_together": true,
+                  "kind": "signature_block",
+                  "order": 0,
+                  "signature_rule": false,
+                  "signer_index": 0,
+                  "signer_role": "purchaser",
+                  "signing_space_lines": 0,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "condition_source": "INL-F011-012",
+                    "document_id": "F011",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F011-A-07",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  }
+                }
+              ],
+              "index": 0
+            }
+          ],
+          "kind": "resolved_repeat",
+          "order": 61,
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F011",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F011-A-07",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        }
+      ],
+      "header_distance": 720,
+      "footer_distance": 720
+    }
+  ]
+}

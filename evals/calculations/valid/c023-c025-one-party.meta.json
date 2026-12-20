@@ -1,0 +1,20 @@
+{
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "name":  "CALC-023/024/025 one party",
+    "purpose":  "Single party: count 1, is_plural false, the joined name is the name alone, and the multi-line address flattens exactly as the documented example.",
+    "fixture":  "c023-c025-one-party.json",
+    "expect_paths":  {
+                         "vendors.count":  1,
+                         "vendors.is_plural":  false,
+                         "vendors.names_joined":  "Example Vendor One",
+                         "purchasers.count":  1,
+                         "purchasers.is_plural":  false,
+                         "vendors.addresses_joined":  "12 Example Road, #05-01, Example City 238888"
+                     },
+    "expected":  "valid",
+    "document":  "F010",
+    "gates":  {
+                  "VAL-S08":  "passed",
+                  "VAL-S15":  "passed"
+              }
+}

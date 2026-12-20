@@ -1,0 +1,9 @@
+﻿{
+    "name":  "F011 complete and valid",
+    "fixture":  "f011-complete.json",
+    "document":  "F011",
+    "phase":  "PRE_CALC",
+    "expected":  "valid",
+    "purpose":  "Baseline F011 on the under-development workflow, exercising no_top occupancy (accepted only here) and the developer particulars VAL-D01 requires.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

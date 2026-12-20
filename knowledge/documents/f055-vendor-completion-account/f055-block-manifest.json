@@ -1,0 +1,749 @@
+{
+    "manifest_version":  "1.0.0",
+    "document_id":  "F055",
+    "document_key":  "completion-account-vendor",
+    "title":  "Completion Account to Vendor Client",
+    "source_spec":  "knowledge/documents/f055-vendor-completion-account/document-spec.md",
+    "source_docx":  "legacy/document-families/f055-vendor-completion-account/docx/f055.docx",
+    "source_cmp":  "legacy/document-families/f055-vendor-completion-account/cmp/f055.cmp",
+    "excluded_source_families":  [
+                                     "f050a",
+                                     "f010v2"
+                                 ],
+    "production_builder_strategy":  "per-document builder; this manifest is audit/test data, not an executable legal template",
+    "source_body_paragraph_count":  6,
+    "source_table_count":  1,
+    "source_table_row_count":  20,
+    "top_level_assembly_order":  [
+                                     "F055-H-01",
+                                     "F055-H-02",
+                                     "F055-H-03",
+                                     "F055-H-04",
+                                     "F055-T-01",
+                                     "F055-Z-POSTTABLE",
+                                     "F055-F-01"
+                                 ],
+    "page_setup":  {
+                       "page_width":  11907,
+                       "page_height":  16840,
+                       "margin_top":  1152,
+                       "margin_bottom":  1152,
+                       "margin_left":  1440,
+                       "margin_right":  1440,
+                       "header_distance":  720,
+                       "footer_distance":  720,
+                       "header_present":  false,
+                       "footer_present":  true
+                   },
+    "header":  {
+                   "present":  false
+               },
+    "footer":  {
+                   "text":  "F055 - Completion Account to Vendor Client",
+                   "style":  "Footer"
+               },
+    "style_contract":  {
+                           "base_styles":  "legacy-f055-v1",
+                           "required_styles":  [
+                                                   "Title",
+                                                   "Header",
+                                                   "Heading2",
+                                                   "Footer"
+                                               ]
+                       },
+    "heading_blocks":  [
+                           {
+                               "id":  "F055-H-01",
+                               "kind":  "paragraph",
+                               "style":  "Title",
+                               "text":  "COMPLETION ACCOUNT RELATING TO SALE OF"
+                           },
+                           {
+                               "id":  "F055-H-02",
+                               "kind":  "paragraph",
+                               "text":  "",
+                               "legacy_marker":  "ASK Property Details",
+                               "prints_text":  false
+                           },
+                           {
+                               "id":  "F055-H-03",
+                               "kind":  "paragraph",
+                               "source_path":  "property.address",
+                               "uppercase":  false
+                           },
+                           {
+                               "id":  "F055-H-04",
+                               "kind":  "spacer",
+                               "count":  1
+                           }
+                       ],
+    "table":  {
+                  "id":  "F055-T-01",
+                  "layout":  "fixed",
+                  "width_mode":  "auto",
+                  "column_widths":  [
+                                        4518,
+                                        2340,
+                                        2385
+                                    ],
+                  "default_border":  {
+                                         "style":  "nil"
+                                     },
+                  "physical_rows":  [
+                                        {
+                                            "physical_row":  1,
+                                            "logical_ids":  [
+                                                                "F055-R-01"
+                                                            ],
+                                            "cells":  3,
+                                            "grid_spans":  [
+                                                               1,
+                                                               1,
+                                                               1
+                                                           ],
+                                            "condition_ids":  [
+
+                                                              ]
+                                        },
+                                        {
+                                            "physical_row":  2,
+                                            "logical_ids":  [
+                                                                "F055-R-02"
+                                                            ],
+                                            "cells":  3,
+                                            "grid_spans":  [
+                                                               1,
+                                                               1,
+                                                               1
+                                                           ],
+                                            "condition_ids":  [
+
+                                                              ]
+                                        },
+                                        {
+                                            "physical_row":  3,
+                                            "logical_ids":  [
+                                                                "F055-R-03"
+                                                            ],
+                                            "cells":  3,
+                                            "grid_spans":  [
+                                                               1,
+                                                               1,
+                                                               1
+                                                           ],
+                                            "condition_ids":  [
+                                                                  "COND-F055-001"
+                                                              ]
+                                        },
+                                        {
+                                            "physical_row":  4,
+                                            "logical_ids":  [
+                                                                "F055-R-04"
+                                                            ],
+                                            "cells":  3,
+                                            "grid_spans":  [
+                                                               1,
+                                                               1,
+                                                               1
+                                                           ],
+                                            "condition_ids":  [
+
+                                                              ]
+                                        },
+                                        {
+                                            "physical_row":  5,
+                                            "logical_ids":  [
+                                                                "F055-R-05"
+                                                            ],
+                                            "cells":  3,
+                                            "grid_spans":  [
+                                                               1,
+                                                               1,
+                                                               1
+                                                           ],
+                                            "condition_ids":  [
+
+                                                              ]
+                                        },
+                                        {
+                                            "physical_row":  6,
+                                            "logical_ids":  [
+                                                                "F055-R-06"
+                                                            ],
+                                            "cells":  3,
+                                            "grid_spans":  [
+                                                               1,
+                                                               1,
+                                                               1
+                                                           ],
+                                            "condition_ids":  [
+                                                                  "COND-F055-002"
+                                                              ]
+                                        },
+                                        {
+                                            "physical_row":  7,
+                                            "logical_ids":  [
+                                                                "F055-R-07"
+                                                            ],
+                                            "cells":  3,
+                                            "grid_spans":  [
+                                                               1,
+                                                               1,
+                                                               1
+                                                           ],
+                                            "condition_ids":  [
+                                                                  "COND-F055-003"
+                                                              ]
+                                        },
+                                        {
+                                            "physical_row":  8,
+                                            "logical_ids":  [
+                                                                "F055-R-08"
+                                                            ],
+                                            "cells":  3,
+                                            "grid_spans":  [
+                                                               1,
+                                                               1,
+                                                               1
+                                                           ],
+                                            "condition_ids":  [
+                                                                  "COND-F055-004"
+                                                              ]
+                                        },
+                                        {
+                                            "physical_row":  9,
+                                            "logical_ids":  [
+                                                                "F055-R-09"
+                                                            ],
+                                            "cells":  3,
+                                            "grid_spans":  [
+                                                               1,
+                                                               1,
+                                                               1
+                                                           ],
+                                            "condition_ids":  [
+                                                                  "COND-F055-005"
+                                                              ]
+                                        },
+                                        {
+                                            "physical_row":  10,
+                                            "logical_ids":  [
+                                                                "F055-R-10"
+                                                            ],
+                                            "cells":  3,
+                                            "grid_spans":  [
+                                                               1,
+                                                               1,
+                                                               1
+                                                           ],
+                                            "condition_ids":  [
+                                                                  "COND-F055-006"
+                                                              ]
+                                        },
+                                        {
+                                            "physical_row":  11,
+                                            "logical_ids":  [
+                                                                "F055-R-11"
+                                                            ],
+                                            "cells":  3,
+                                            "grid_spans":  [
+                                                               1,
+                                                               1,
+                                                               1
+                                                           ],
+                                            "condition_ids":  [
+                                                                  "COND-F055-007"
+                                                              ]
+                                        },
+                                        {
+                                            "physical_row":  12,
+                                            "logical_ids":  [
+                                                                "F055-R-12"
+                                                            ],
+                                            "cells":  3,
+                                            "grid_spans":  [
+                                                               1,
+                                                               1,
+                                                               1
+                                                           ],
+                                            "condition_ids":  [
+
+                                                              ]
+                                        },
+                                        {
+                                            "physical_row":  13,
+                                            "logical_ids":  [
+                                                                "F055-R-13"
+                                                            ],
+                                            "cells":  3,
+                                            "grid_spans":  [
+                                                               1,
+                                                               1,
+                                                               1
+                                                           ],
+                                            "condition_ids":  [
+
+                                                              ]
+                                        },
+                                        {
+                                            "physical_row":  14,
+                                            "logical_ids":  [
+                                                                "F055-R-14"
+                                                            ],
+                                            "cells":  3,
+                                            "grid_spans":  [
+                                                               1,
+                                                               1,
+                                                               1
+                                                           ],
+                                            "condition_ids":  [
+
+                                                              ]
+                                        },
+                                        {
+                                            "physical_row":  15,
+                                            "logical_ids":  [
+                                                                "F055-R-15"
+                                                            ],
+                                            "cells":  3,
+                                            "grid_spans":  [
+                                                               1,
+                                                               1,
+                                                               1
+                                                           ],
+                                            "condition_ids":  [
+
+                                                              ]
+                                        },
+                                        {
+                                            "physical_row":  16,
+                                            "logical_ids":  [
+                                                                "F055-R-16"
+                                                            ],
+                                            "cells":  3,
+                                            "grid_spans":  [
+                                                               1,
+                                                               1,
+                                                               1
+                                                           ],
+                                            "condition_ids":  [
+                                                                  "COND-F055-008"
+                                                              ]
+                                        },
+                                        {
+                                            "physical_row":  17,
+                                            "logical_ids":  [
+                                                                "F055-R-17"
+                                                            ],
+                                            "cells":  3,
+                                            "grid_spans":  [
+                                                               1,
+                                                               1,
+                                                               1
+                                                           ],
+                                            "condition_ids":  [
+
+                                                              ]
+                                        },
+                                        {
+                                            "physical_row":  18,
+                                            "logical_ids":  [
+                                                                "F055-R-18"
+                                                            ],
+                                            "cells":  3,
+                                            "grid_spans":  [
+                                                               1,
+                                                               1,
+                                                               1
+                                                           ],
+                                            "condition_ids":  [
+                                                                  "COND-F055-009"
+                                                              ]
+                                        },
+                                        {
+                                            "physical_row":  19,
+                                            "logical_ids":  [
+                                                                "F055-R-19"
+                                                            ],
+                                            "cells":  3,
+                                            "grid_spans":  [
+                                                               1,
+                                                               1,
+                                                               1
+                                                           ],
+                                            "condition_ids":  [
+
+                                                              ]
+                                        },
+                                        {
+                                            "physical_row":  20,
+                                            "logical_ids":  [
+                                                                "F055-R-20"
+                                                            ],
+                                            "cells":  2,
+                                            "grid_spans":  [
+                                                               2,
+                                                               1
+                                                           ],
+                                            "condition_ids":  [
+
+                                                              ]
+                                        }
+                                    ],
+                  "deduction_amount_column":  2,
+                  "running_amount_column":  3,
+                  "merged_label_rows":  [
+                                            20
+                                        ],
+                  "visible_cell_borders":  [
+                                               {
+                                                   "row":  12,
+                                                   "column":  3,
+                                                   "edge":  "bottom"
+                                               },
+                                               {
+                                                   "row":  13,
+                                                   "column":  2,
+                                                   "edge":  "right"
+                                               },
+                                               {
+                                                   "row":  14,
+                                                   "column":  3,
+                                                   "edge":  "top"
+                                               },
+                                               {
+                                                   "row":  19,
+                                                   "column":  3,
+                                                   "edge":  "bottom"
+                                               },
+                                               {
+                                                   "row":  20,
+                                                   "column":  1,
+                                                   "edge":  "right"
+                                               }
+                                           ],
+                  "visible_border_style":  {
+                                               "color":  "auto",
+                                               "style":  "single",
+                                               "size":  4,
+                                               "space":  0
+                                           },
+                  "rule_below_final_total":  false,
+                  "decimal_tab_positions":  [
+                                                5040,
+                                                7020
+                                            ]
+              },
+    "row_semantics":  [
+                          {
+                              "id":  "F055-R-01",
+                              "type":  "addition",
+                              "sign":  1,
+                              "amount_column":  3,
+                              "condition":  null,
+                              "source_path":  "sale.price_amount"
+                          },
+                          {
+                              "id":  "F055-R-02",
+                              "type":  "informational",
+                              "sign":  0,
+                              "amount_column":  null,
+                              "condition":  null
+                          },
+                          {
+                              "id":  "F055-R-03",
+                              "type":  "addition",
+                              "sign":  1,
+                              "amount_column":  3,
+                              "condition":  "COND-F055-001",
+                              "source_path":  "gst.amount",
+                              "calc_ids":  [
+                                               "CALC-008"
+                                           ]
+                          },
+                          {
+                              "id":  "F055-R-04",
+                              "type":  "informational",
+                              "sign":  0,
+                              "amount_column":  null,
+                              "condition":  null
+                          },
+                          {
+                              "id":  "F055-R-05",
+                              "type":  "deduction",
+                              "sign":  "-1",
+                              "amount_column":  2,
+                              "condition":  null,
+                              "source_path":  "deposit.total_amount",
+                              "calc_ids":  [
+                                               "CALC-007"
+                                           ]
+                          },
+                          {
+                              "id":  "F055-R-06",
+                              "type":  "deduction",
+                              "sign":  "-1",
+                              "amount_column":  2,
+                              "condition":  "COND-F055-002",
+                              "source_path":  "cpf_refunds.total_amount",
+                              "calc_ids":  [
+                                               "CALC-016"
+                                           ]
+                          },
+                          {
+                              "id":  "F055-R-07",
+                              "type":  "deduction",
+                              "sign":  "-1",
+                              "amount_column":  2,
+                              "condition":  "COND-F055-003",
+                              "source_path":  "loan_redemptions.total_amount",
+                              "calc_ids":  [
+                                               "CALC-017"
+                                           ]
+                          },
+                          {
+                              "id":  "F055-R-08",
+                              "type":  "deduction",
+                              "sign":  "-1",
+                              "amount_column":  2,
+                              "condition":  "COND-F055-004",
+                              "source_path":  "tenancy.security_deposit_amount"
+                          },
+                          {
+                              "id":  "F055-R-09",
+                              "type":  "deduction",
+                              "sign":  "-1",
+                              "amount_column":  2,
+                              "condition":  "COND-F055-005",
+                              "source_path":  "apportionments.rent.amount",
+                              "calc_ids":  [
+                                               "CALC-009",
+                                               "CALC-010",
+                                               "CALC-011",
+                                               "CALC-012",
+                                               "CALC-013"
+                                           ]
+                          },
+                          {
+                              "id":  "F055-R-10",
+                              "type":  "deduction",
+                              "sign":  "-1",
+                              "amount_column":  2,
+                              "condition":  "COND-F055-006",
+                              "source_path":  "agent.commission_amount"
+                          },
+                          {
+                              "id":  "F055-R-11",
+                              "type":  "deduction",
+                              "sign":  "-1",
+                              "amount_column":  2,
+                              "condition":  "COND-F055-007",
+                              "source_path":  "completion.vendor_solicitor_bills_amount"
+                          },
+                          {
+                              "id":  "F055-R-12",
+                              "type":  "informational",
+                              "sign":  0,
+                              "amount_column":  null,
+                              "condition":  null
+                          },
+                          {
+                              "id":  "F055-R-13",
+                              "type":  "subtotal",
+                              "sign":  null,
+                              "amount_column":  3,
+                              "condition":  null,
+                              "source_path":  "completion_account.vendor.proceeds_before_apportionments",
+                              "calc_ids":  [
+                                               "CALC-019"
+                                           ]
+                          },
+                          {
+                              "id":  "F055-R-14",
+                              "type":  "informational",
+                              "sign":  0,
+                              "amount_column":  null,
+                              "condition":  null
+                          },
+                          {
+                              "id":  "F055-R-15",
+                              "type":  "informational",
+                              "sign":  0,
+                              "amount_column":  null,
+                              "condition":  null
+                          },
+                          {
+                              "id":  "F055-R-16",
+                              "type":  "addition",
+                              "sign":  1,
+                              "amount_column":  3,
+                              "condition":  "COND-F055-008",
+                              "source_path":  "apportionments.maintenance.amount",
+                              "calc_ids":  [
+                                               "CALC-009",
+                                               "CALC-010",
+                                               "CALC-011",
+                                               "CALC-012",
+                                               "CALC-015"
+                                           ]
+                          },
+                          {
+                              "id":  "F055-R-17",
+                              "type":  "addition",
+                              "sign":  1,
+                              "amount_column":  3,
+                              "condition":  null,
+                              "source_path":  "apportionments.property_tax.amount",
+                              "calc_ids":  [
+                                               "CALC-009",
+                                               "CALC-010",
+                                               "CALC-011",
+                                               "CALC-012",
+                                               "CALC-014"
+                                           ]
+                          },
+                          {
+                              "id":  "F055-R-18",
+                              "type":  "add-back",
+                              "sign":  1,
+                              "amount_column":  3,
+                              "condition":  "COND-F055-009",
+                              "source_path":  "stakeholder_monies.release_amount",
+                              "calc_ids":  [
+                                               "CALC-020"
+                                           ]
+                          },
+                          {
+                              "id":  "F055-R-19",
+                              "type":  "informational",
+                              "sign":  0,
+                              "amount_column":  null,
+                              "condition":  null
+                          },
+                          {
+                              "id":  "F055-R-20",
+                              "type":  "final",
+                              "sign":  null,
+                              "amount_column":  3,
+                              "condition":  null,
+                              "source_path":  "completion_account.vendor.net_proceeds",
+                              "calc_ids":  [
+                                               "CALC-021"
+                                           ]
+                          }
+                      ],
+    "post_table_blocks":  [
+                              {
+                                  "id":  "F055-Z-POSTTABLE",
+                                  "kind":  "spacer",
+                                  "count":  1
+                              },
+                              {
+                                  "id":  "F055-F-01",
+                                  "kind":  "paragraph",
+                                  "text_prefix":  "The total amount payable to the Vendor on Completion is $",
+                                  "source_path":  "completion_account.vendor.net_proceeds",
+                                  "calc_ids":  [
+                                                   "CALC-021"
+                                               ],
+                                  "must_match":  "F055-R-20"
+                              }
+                          ],
+    "condition_inventory":  {
+                                "block_conditions":  [
+                                                         "COND-F055-001",
+                                                         "COND-F055-002",
+                                                         "COND-F055-003",
+                                                         "COND-F055-004",
+                                                         "COND-F055-005",
+                                                         "COND-F055-006",
+                                                         "COND-F055-007",
+                                                         "COND-F055-008",
+                                                         "COND-F055-009"
+                                                     ],
+                                "inline_conditions":  [
+
+                                                      ],
+                                "branch_chains":  [
+
+                                                  ]
+                            },
+    "calculation_ids_printed_or_used":  [
+                                            "CALC-007",
+                                            "CALC-008",
+                                            "CALC-009",
+                                            "CALC-010",
+                                            "CALC-011",
+                                            "CALC-012",
+                                            "CALC-013",
+                                            "CALC-014",
+                                            "CALC-015",
+                                            "CALC-016",
+                                            "CALC-017",
+                                            "CALC-019",
+                                            "CALC-020",
+                                            "CALC-021"
+                                        ],
+    "upstream_only_calculation_ids":  [
+                                          "CALC-003",
+                                          "CALC-004"
+                                      ],
+    "no_derivation_calculation_ids":  [
+                                          "CALC-018"
+                                      ],
+    "prohibited_account_calculation_ids":  [
+                                               "CALC-022"
+                                           ],
+    "prohibited_printed_paths":  [
+                                     "apportionments.property_tax.monthly_amount",
+                                     "cpf_refunds.entries[].amount",
+                                     "loan_redemptions.entries[].amount",
+                                     "agent.commission_rate_percent"
+                                 ],
+    "money_format":  {
+                         "pattern":  "9,999.00",
+                         "literal_currency_symbol":  "$",
+                         "rounding":  "2dp half-up at money boundary",
+                         "property_tax_rate_format":  "2 decimal places",
+                         "monthly_maintenance_format":  "standard money",
+                         "monthly_rent_currency_prefix":  false,
+                         "closing_total_format":  "standard money"
+                     },
+    "conditional_row_layout_rule":  {
+                                        "physical_rows_are_retained":  true,
+                                        "description":  "All 20 physical rows remain. Conditional cell content resolves to included or omitted wrappers."
+                                    },
+    "document_invariants":  {
+                                "cpf_and_loan_independent":  true,
+                                "single_mortgagee_required":  true,
+                                "external_redemption_amounts_only":  true,
+                                "individual_redemption_entries_printed":  false,
+                                "agent_commission_derived":  false,
+                                "zero_amount_is_answered":  true,
+                                "deposit_mutation_permitted":  false,
+                                "stakeholding_release_max_occurrences":  1,
+                                "property_tax_always_prints":  true,
+                                "maintenance_before_property_tax":  true,
+                                "month_day_breakdown_printed":  false,
+                                "property_tax_monthly_amount_printed":  false,
+                                "final_total_occurrences":  2
+                            },
+    "golden_scenarios":  [
+                             "baseline-no-redemption",
+                             "commercial-gst",
+                             "cpf-only",
+                             "loan-multiple-same-mortgagee",
+                             "cpf-and-loan-coexist",
+                             "tenanted",
+                             "mcst-and-stakeholding",
+                             "full-complexity"
+                         ],
+    "fail_closed_scenarios":  [
+                                  "different-mortgagees",
+                                  "selected-redemption-missing-data",
+                                  "stakeholding-release-mismatch",
+                                  "missing-property-tax-input",
+                                  "subtotal-mismatch",
+                                  "final-mismatch"
+                              ]
+}

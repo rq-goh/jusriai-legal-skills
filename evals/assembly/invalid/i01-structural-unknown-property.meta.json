@@ -1,0 +1,12 @@
+{
+  "fixture": "i01-structural-unknown-property.json",
+  "expected": "invalid",
+  "purpose": "Unknown assembly properties must fail structural validation.",
+  "matter": {
+    "schema_version": "1.0.0"
+  },
+  "order_manifest": [
+    "SYN-P-01"
+  ],
+  "expected_check": "ASM-01"
+}

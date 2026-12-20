@@ -1,0 +1,12 @@
+﻿{
+    "name":  "Unresolved gating field",
+    "fixture":  "f010-unresolved-occupancy-gate.json",
+    "document":  "F010",
+    "phase":  "PRE_CALC",
+    "expected":  "invalid",
+    "expected_rules":  [
+                           "VAL-S02"
+                       ],
+    "purpose":  "property.occupancy is unanswered. It gates VAL-S13, so the correct result is one CONDITION_UNRESOLVED naming the gate, not a cascade of spurious tenancy missing-field errors.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

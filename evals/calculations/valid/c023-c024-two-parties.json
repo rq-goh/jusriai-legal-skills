@@ -1,0 +1,49 @@
+{
+    "schema_version":  "1.0.0",
+    "matter":  {
+                   "reference":  "PR2",
+                   "workflow":  "option_completed"
+               },
+    "vendors":  {
+                    "entries":  [
+                                    {
+                                        "name":  "Tan Ah Kow",
+                                        "party_type":  "individual",
+                                        "address":  "1 A Road"
+                                    },
+                                    {
+                                        "name":  "Lim Bee Choo",
+                                        "party_type":  "individual",
+                                        "address":  "2 B Road"
+                                    }
+                                ]
+                },
+    "purchasers":  {
+                       "entries":  [
+                                       {
+                                           "name":  "Example Purchaser One",
+                                           "party_type":  "individual",
+                                           "id_type":  "nric",
+                                           "id_number":  "S0000001A",
+                                           "address":  "20 Example Avenue"
+                                       },
+                                       {
+                                           "name":  "Example Purchaser Two",
+                                           "party_type":  "individual",
+                                           "id_type":  "nric",
+                                           "id_number":  "S0000001A",
+                                           "address":  "20 Example Avenue"
+                                       }
+                                   ]
+                   },
+    "option":  {
+                   "fee_amount":  1000
+               },
+    "deposit":  {
+                    "input_side":  "amount",
+                    "total_amount":  25000
+                },
+    "sale":  {
+                 "price_amount":  500000
+             }
+}

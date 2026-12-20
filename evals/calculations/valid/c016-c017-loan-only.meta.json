@@ -1,0 +1,16 @@
+{
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "name":  "Loan only, two facilities",
+    "purpose":  "CALC-017 sums two supplied facility amounts, which is why the facility type is effectively multi-valued. The CPF collection is absent and sums to 0.00.",
+    "fixture":  "c016-c017-loan-only.json",
+    "expect_paths":  {
+                         "cpf_refunds.total_amount":  0,
+                         "loan_redemptions.total_amount":  200000
+                     },
+    "expected":  "valid",
+    "document":  "F055",
+    "gates":  {
+                  "VAL-S08":  "passed",
+                  "VAL-S15":  "passed"
+              }
+}

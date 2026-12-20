@@ -1,0 +1,9 @@
+﻿{
+    "name":  "Supplied banking information is not made required",
+    "fixture":  "f060-banking-info-not-required.json",
+    "document":  "F060",
+    "phase":  "PRE_CALC",
+    "expected":  "valid",
+    "purpose":  "Validation never demands payment or banking values for F060. Nothing in matter.schema.json can hold them, so they cannot be required, and VAL-D11 separately prohibits populating them from any canonical field.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

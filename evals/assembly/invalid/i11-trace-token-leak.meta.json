@@ -1,0 +1,66 @@
+{
+  "fixture": "i11-trace-token-leak.json",
+  "expected": "invalid",
+  "purpose": "Trace identifiers must not leak into printed text.",
+  "matter": {
+    "schema_version": "1.0.0",
+    "matter": {
+      "reference": "SYN-001",
+      "workflow": "option_completed"
+    },
+    "property": {
+      "occupancy": "vacant",
+      "use_type": "residential",
+      "building_type": "flat",
+      "address": "1 TEST ROAD"
+    },
+    "vendors": {
+      "entries": [
+        {
+          "name": "Vendor One",
+          "party_type": "individual"
+        },
+        {
+          "name": "Vendor Two",
+          "party_type": "company"
+        }
+      ],
+      "count": 2,
+      "is_plural": true,
+      "names_joined": "Vendor One and Vendor Two"
+    },
+    "purchasers": {
+      "entries": [
+        {
+          "name": "Purchaser One",
+          "party_type": "individual",
+          "id_type": "nric",
+          "id_number": "S0000000A"
+        }
+      ],
+      "count": 1,
+      "is_plural": false,
+      "names_joined": "Purchaser One"
+    },
+    "sale": {
+      "price_amount": 1000000
+    },
+    "completion_account": {
+      "purchaser": {
+        "balance_payable": 900000
+      },
+      "vendor": {
+        "net_proceeds": 800000
+      }
+    },
+    "apportionments": {
+      "rent": {
+        "amount": 1200
+      }
+    }
+  },
+  "order_manifest": [
+    "SYN-LEAK"
+  ],
+  "expected_check": "ASM-11"
+}

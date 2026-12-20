@@ -1,0 +1,68 @@
+{
+    "schema_version":  "1.0.0",
+    "matter":  {
+                   "reference":  "SYN-X007",
+                   "workflow":  "option_completed"
+               },
+    "property":  {
+                     "address":  "1 Example Road",
+                     "use_type":  "residential",
+                     "building_type":  "landed",
+                     "occupancy":  "vacant"
+                 },
+    "vendors":  {
+                    "entries":  [
+                                    {
+                                        "name":  "Example Vendor One",
+                                        "address":  "10 Example Street"
+                                    }
+                                ]
+                },
+    "purchasers":  {
+                       "entries":  [
+                                       {
+                                           "name":  "Example Purchaser One",
+                                           "party_type":  "individual",
+                                           "id_type":  "nric",
+                                           "id_number":  "S0000001A",
+                                           "address":  "20 Example Avenue"
+                                       }
+                                   ]
+                   },
+    "sale":  {
+                 "price_amount":  1000000.00
+             },
+    "option":  {
+                   "date":  "2026-03-01",
+                   "period_input_side":  "period",
+                   "period_days":  14,
+                   "expiry_date":  "2026-03-15",
+                   "exercise_date":  "2026-03-10",
+                   "fee_amount":  10000.00,
+                   "nominee_permitted":  true,
+                   "furniture_included":  false
+               },
+    "deposit":  {
+                    "input_side":  "percentage",
+                    "percentage":  5,
+                    "total_amount":  50000.00,
+                    "amount_payable_on_exercise":  40000.00
+                },
+    "completion":  {
+                       "period_input_side":  "period",
+                       "period_weeks":  12,
+                       "scheduled_date":  "2026-06-02"
+                   },
+    "mcst":  {
+                 "subject_to_mcst":  false
+             },
+    "stakeholder_monies":  {
+                               "held_by_vendor_solicitors":  true
+                           },
+    "solicitors":  {
+                       "vendor":  {
+                                      "firm":  "Example Vendor Solicitors LLP",
+                                      "address":  "30 Example Tower"
+                                  }
+                   }
+}

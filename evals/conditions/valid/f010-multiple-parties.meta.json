@@ -1,0 +1,17 @@
+{
+  "expect_conditions": {
+    "INL-F010-003": "TRUE",
+    "INL-F010-005": "TRUE",
+    "INL-F010-009": "TRUE",
+    "INL-F010-011": "TRUE",
+    "INL-F010-012": "TRUE",
+    "INL-F010-013": "TRUE",
+    "INL-F010-014": "TRUE"
+  },
+  "name": "F010 multiple vendors and purchasers",
+  "data": "Synthetic only. No real client, address or identification data.",
+  "purpose": "Plural flags true select the plural inline wording throughout.",
+  "fixture": "f010-multiple-parties.json",
+  "expected": "valid",
+  "document": "F010"
+}

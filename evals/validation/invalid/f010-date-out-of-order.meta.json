@@ -1,0 +1,12 @@
+﻿{
+    "name":  "Option expiry precedes the option date",
+    "fixture":  "f010-date-out-of-order.json",
+    "document":  "F010",
+    "phase":  "PRE_CALC",
+    "expected":  "invalid",
+    "expected_rules":  [
+                           "VAL-S07"
+                       ],
+    "purpose":  "A transposed date. Caught before it propagates into every downstream figure.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

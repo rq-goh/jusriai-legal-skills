@@ -1,0 +1,14 @@
+{
+  "fixture": "v05-inline-manual-blank.json",
+  "expected": "valid",
+  "matter": {
+    "schema_version": "1.0.0",
+    "property": {
+      "address": "1 Synthetic Road"
+    }
+  },
+  "order_manifest": [
+    "SYN-I-P"
+  ],
+  "purpose": "Proves inline_manual_blank is valid inside paragraph.runs and remains a non-block inline node."
+}

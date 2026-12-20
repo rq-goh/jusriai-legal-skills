@@ -1,0 +1,12 @@
+{
+  "fixture": "i06-manual-blank-unknown-source.json",
+  "expected": "invalid",
+  "purpose": "Manual blank prohibited_sources must be canonical.",
+  "matter": {
+    "schema_version": "1.0.0"
+  },
+  "order_manifest": [
+    "SYN-BLANK-01"
+  ],
+  "expected_check": "ASM-06"
+}

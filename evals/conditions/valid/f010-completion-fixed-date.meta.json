@@ -1,0 +1,11 @@
+{
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "name":  "F010 completion fixed-date branch",
+    "purpose":  "The inline completion branch selects the fixed date when the date is the entered side.",
+    "expect_chains":  {
+                          "CHAIN-F010-C-04":  "F010-C-04.fixed_date"
+                      },
+    "fixture":  "f010-completion-fixed-date.json",
+    "expected":  "valid",
+    "document":  "F010"
+}

@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "matter": {
+    "reference": "P7-F050-COM",
+    "workflow": "option_completed"
+  },
+  "property": {
+    "address": "21 Commerce Tower",
+    "use_type": "commercial",
+    "occupancy": "vacant",
+    "annual_value": 60000,
+    "tax_rate_percent": 10,
+    "tax_billing_period": "annual",
+    "tax_period_start_date": "2026-01-01"
+  },
+  "sale": {
+    "price_amount": 800000
+  },
+  "option": {
+    "fee_amount": 2000
+  },
+  "deposit": {
+    "input_side": "amount",
+    "total_amount": 80000
+  },
+  "completion": {
+    "period_input_side": "date",
+    "scheduled_date": "2026-08-20"
+  },
+  "mcst": {
+    "subject_to_mcst": false
+  },
+  "gst": {
+    "applicable": true,
+    "amount": 72000,
+    "rate_percent": 9,
+    "base_amount": 800000
+  },
+  "apportionments": {
+    "start_date": "2026-08-21",
+    "property_tax": {
+      "end_date": "2026-12-31",
+      "monthly_amount": 500,
+      "whole_months": 3,
+      "first_partial_numerator": 11,
+      "first_partial_denominator": 31,
+      "final_partial_numerator": 31,
+      "final_partial_denominator": 31,
+      "amount": 2177.42
+    },
+    "rent": {
+      "end_date": "2026-10-31",
+      "monthly_amount": 0,
+      "whole_months": 1,
+      "first_partial_numerator": 11,
+      "first_partial_denominator": 31,
+      "final_partial_numerator": 31,
+      "final_partial_denominator": 31,
+      "amount": 0
+    },
+    "maintenance": {
+      "end_date": "2026-09-30",
+      "monthly_amount": 0,
+      "whole_months": 0,
+      "first_partial_numerator": 11,
+      "first_partial_denominator": 31,
+      "final_partial_numerator": 30,
+      "final_partial_denominator": 30,
+      "amount": 0
+    }
+  },
+  "completion_account": {
+    "purchaser": {
+      "price_less_credits": 792000,
+      "balance_payable": 794177.42
+    }
+  }
+}

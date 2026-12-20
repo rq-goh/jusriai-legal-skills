@@ -1,0 +1,11 @@
+{
+  "data": "Synthetic only. No real client, address or identification data.",
+  "name": "F011 branch chain with unresolved occupancy",
+  "purpose": "The no-ELSE F011 delivery chain cannot resolve when occupancy is absent. UNKNOWN is CONDITION_UNRESOLVED/ERROR, not a clean no-match.",
+  "fixture": "i02-chain-no-branch-matches.json",
+  "expected": "invalid",
+  "document": "F011",
+  "expect_chain_errors": [
+    "CHAIN-F011-C-10"
+  ]
+}

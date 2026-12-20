@@ -1,0 +1,19 @@
+{
+    "schema_version":  "1.0.0",
+    "redemption":  {
+                       "types":  [
+
+                                 ]
+                   },
+    "property":  {
+                     "use_type":  "residential",
+                     "building_type":  "landed",
+                     "occupancy":  "vacant"
+                 },
+    "mcst":  {
+                 "subject_to_mcst":  false
+             },
+    "stakeholder_monies":  {
+                               "held_by_vendor_solicitors":  false
+                           }
+}

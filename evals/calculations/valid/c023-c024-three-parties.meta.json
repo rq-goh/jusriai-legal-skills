@@ -1,0 +1,17 @@
+{
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "name":  "CALC-023/024 three parties, order preserved",
+    "purpose":  "Three or more: separated by \", \" with \" and \" before the last. LIST ORDER is preserved and never sorted - alphabetical order would give a different result here only by coincidence, so the reversed check below matters.",
+    "fixture":  "c023-c024-three-parties.json",
+    "expect_paths":  {
+                         "vendors.count":  3,
+                         "vendors.is_plural":  true,
+                         "vendors.names_joined":  "Alpha One, Beta Two and Gamma Three"
+                     },
+    "expected":  "valid",
+    "document":  "F010",
+    "gates":  {
+                  "VAL-S08":  "passed",
+                  "VAL-S15":  "passed"
+              }
+}

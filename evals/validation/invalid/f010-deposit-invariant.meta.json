@@ -1,0 +1,15 @@
+{
+    "name":  "Deposit does not reconcile",
+    "fixture":  "f010-deposit-invariant.json",
+    "document":  "F010",
+    "phase":  "CALC_DEPENDENT",
+    "expected":  "invalid",
+    "expected_rules":  [
+                           "VAL-S08"
+                       ],
+    "purpose":  "total_amount 50000 does not equal option fee 10000 plus amount payable on exercise 35000. Caught before it can reach a completion account. Scheduled after CALC-006, which produces deposit.amount_payable_on_exercise.",
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "available_calculations":  [
+                                   "CALC-006"
+                               ]
+}

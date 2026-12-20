@@ -1,0 +1,35 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "matter":  {
+                   "reference":  "SYN-X013",
+                   "workflow":  "option_completed"
+               },
+    "property":  {
+                     "address":  "7 Example Crescent",
+                     "use_type":  "residential",
+                     "building_type":  "flat",
+                     "occupancy":  "vacant",
+                     "annual_value":  36000.00,
+                     "tax_rate_percent":  4,
+                     "tax_billing_period":  "annual",
+                     "tax_period_start_date":  "2026-01-01"
+                 },
+    "sale":  {
+                 "price_amount":  1200000.00
+             },
+    "option":  {
+                   "date":  "2026-03-01",
+                   "exercise_date":  "2026-03-10",
+                   "fee_amount":  12000.00
+               },
+    "deposit":  {
+                    "total_amount":  60000.00,
+                    "amount_payable_on_exercise":  48000.00
+                },
+    "completion":  {
+                       "scheduled_date":  "2026-06-02"
+                   },
+    "mcst":  {
+                 "subject_to_mcst":  true
+             }
+}

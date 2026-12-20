@@ -1,0 +1,12 @@
+{
+  "fixture": "i09-numbering-missing-instance.json",
+  "expected": "invalid",
+  "purpose": "Numbered paragraph must resolve a declared numbering instance.",
+  "matter": {
+    "schema_version": "1.0.0"
+  },
+  "order_manifest": [
+    "SYN-C-01"
+  ],
+  "expected_check": "ASM-09"
+}

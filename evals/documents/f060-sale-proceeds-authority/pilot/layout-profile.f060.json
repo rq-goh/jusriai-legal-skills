@@ -1,0 +1,52 @@
+{
+  "document_id": "F060",
+  "profile_version": "0.1.0",
+  "base_styles": "legacy-f060-v1",
+  "page": {
+    "width_twips": 11909,
+    "height_twips": 16834,
+    "margin_top_twips": 1440,
+    "margin_bottom_twips": 1440,
+    "margin_left_twips": 1728,
+    "margin_right_twips": 1728,
+    "header_distance_twips": 288,
+    "footer_distance_twips": 288
+  },
+  "normal": {
+    "font": "Times New Roman",
+    "size_pt": 12,
+    "space_before_pt": 0,
+    "space_after_pt": 0,
+    "line_spacing": 1.0
+  },
+  "body": {
+    "font": "Arial",
+    "size_pt": 10
+  },
+  "banner": {
+    "font": "Times New Roman",
+    "size_pt": 12
+  },
+  "heading2": {
+    "font": "Arial",
+    "size_pt": 10,
+    "bold": true,
+    "alignment": "center"
+  },
+  "footer": {
+    "font": "Arial",
+    "size_pt": 9,
+    "color": "808080"
+  },
+  "signature": {
+    "signing_space_lines": 3,
+    "signature_rule": false
+  },
+  "review_notes": [
+    "Initial fixture-based renderer; visual fidelity not yet approved.",
+    "Signature rule omitted under the accepted builder contract.",
+    "Legacy cheque-payee trailing tabs are not reproduced.",
+    "Legacy paragraph-mark underlining is not reproduced.",
+    "Body alignment follows resolved assembly where specified."
+  ]
+}

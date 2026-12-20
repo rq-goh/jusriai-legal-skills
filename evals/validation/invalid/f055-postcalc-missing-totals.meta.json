@@ -1,0 +1,13 @@
+﻿{
+    "name":  "POST_CALC with no vendor totals",
+    "fixture":  "f055-postcalc-missing-totals.json",
+    "document":  "F055",
+    "phase":  "POST_CALC",
+    "expected":  "invalid",
+    "expected_rules":  [
+                           "VAL-S17",
+                           "VAL-D08"
+                       ],
+    "purpose":  "Neither vendor total is available, so the rows cannot be reconciled and the figure F055 prints twice does not exist.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

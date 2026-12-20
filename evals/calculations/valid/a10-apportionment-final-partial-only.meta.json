@@ -1,0 +1,20 @@
+{
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "name":  "a10-apportionment-final-partial-only",
+    "purpose":  "Final partial only: firstA true, lastB false, so Y is zero and only Z is present.",
+    "fixture":  "a10-apportionment-final-partial-only.json",
+    "expect_paths":  {
+                         "apportionments.start_date":  "2026-08-01",
+                         "apportionments.property_tax.whole_months":  2,
+                         "apportionments.property_tax.first_partial_numerator":  0,
+                         "apportionments.property_tax.first_partial_denominator":  1,
+                         "apportionments.property_tax.final_partial_numerator":  15,
+                         "apportionments.property_tax.final_partial_denominator":  31
+                     },
+    "expected":  "valid",
+    "document":  "F050",
+    "gates":  {
+                  "VAL-S08":  "passed",
+                  "VAL-S15":  "passed"
+              }
+}

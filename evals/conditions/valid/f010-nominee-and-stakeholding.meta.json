@@ -1,0 +1,13 @@
+{
+    "expect_conditions":  {
+                              "INL-F010-001":  "TRUE",
+                              "INL-F010-004":  "TRUE",
+                              "INL-F010-006":  "FALSE"
+                          },
+    "name":  "F010 nominee, stakeholding, no furniture",
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "purpose":  "Three independent inline flags. furniture_included FALSE is a real answered value, not an absence.",
+    "fixture":  "f010-nominee-and-stakeholding.json",
+    "expected":  "valid",
+    "document":  "F010"
+}

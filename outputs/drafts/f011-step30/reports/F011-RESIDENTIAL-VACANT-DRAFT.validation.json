@@ -1,0 +1,480 @@
+{
+  "docx": "outputs/drafts/f011-step30/F011-RESIDENTIAL-VACANT-DRAFT.docx",
+  "meta": {
+    "scenario": "02-residential-vacant-single.json",
+    "occupancy": "vacant",
+    "parties": {
+      "vendors": 1,
+      "purchasers": 1
+    },
+    "omitted_conditional_clauses": [
+      "C-14",
+      "C-19",
+      "C-20"
+    ],
+    "modelled_last_clause": 23
+  },
+  "summary": {
+    "pass": 62,
+    "fail": 0,
+    "info": 3,
+    "total_checks": 62
+  },
+  "results": [
+    {
+      "id": "PKG-01",
+      "group": "package",
+      "result": "PASS",
+      "title": "zip container integrity (testzip)",
+      "detail": "first bad entry: None"
+    },
+    {
+      "id": "PKG-02",
+      "group": "package",
+      "result": "PASS",
+      "title": "required package parts present",
+      "detail": "missing: []"
+    },
+    {
+      "id": "PKG-03",
+      "group": "package",
+      "result": "PASS",
+      "title": "every XML part is well-formed",
+      "detail": ""
+    },
+    {
+      "id": "PKG-04",
+      "group": "package",
+      "result": "PASS",
+      "title": "document relationships resolve to package parts",
+      "detail": "unresolved: []"
+    },
+    {
+      "id": "PKG-05",
+      "group": "package",
+      "result": "PASS",
+      "title": "header and footer parts declared in content types",
+      "detail": "headers=['word/header1.xml'] footers=['word/footer1.xml']"
+    },
+    {
+      "id": "PKG-06",
+      "group": "package",
+      "result": "PASS",
+      "title": "document title set to the F011 title",
+      "detail": "title=F011 Option for Property under Development"
+    },
+    {
+      "id": "PRIV-01",
+      "group": "privacy",
+      "result": "PASS",
+      "title": "no personal names (from the source metadata) or e-mail addresses in any package part",
+      "detail": "parts with a personal needle: []"
+    },
+    {
+      "id": "PRIV-02",
+      "group": "privacy",
+      "result": "PASS",
+      "title": "creator and lastModifiedBy are the neutral renderer name",
+      "detail": "creator=jusriAI F011 renderer; lastModifiedBy=jusriAI F011 renderer"
+    },
+    {
+      "id": "PAGE-01",
+      "group": "layout",
+      "result": "PASS",
+      "title": "A4 page size, margins and header/footer distances equal the original",
+      "detail": "output=['11907', '16840', '1440', '1440', '1440', '1440', '720', '720'] source=['11907', '16840', '1440', '1440', '1440', '1440', '720', '720']"
+    },
+    {
+      "id": "PAGE-02",
+      "group": "layout",
+      "result": "PASS",
+      "title": "exactly one section, as in the source",
+      "detail": ""
+    },
+    {
+      "id": "HDR-01",
+      "group": "header",
+      "result": "PASS",
+      "title": "header carries a real PAGE field (begin, instrText, separate, end)",
+      "detail": "instrText=['PAGE'] fldChar=['begin', 'separate', 'end']"
+    },
+    {
+      "id": "HDR-02",
+      "group": "header",
+      "result": "PASS",
+      "title": "draft label present in header",
+      "detail": "1SYNTHETIC DEVELOPMENT DRAFT - NOT AN APPROVED LEGAL INSTRUMENT"
+    },
+    {
+      "id": "FTR-01",
+      "group": "footer",
+      "result": "PASS",
+      "title": "footer text identical to the original footer",
+      "detail": "output='F011 Option for Property under Development ' source='F011 Option for Property under Development '"
+    },
+    {
+      "id": "LEG-01",
+      "group": "wording",
+      "result": "PASS",
+      "title": "35 token-free source paragraphs printed verbatim (tabs and whitespace normalised)",
+      "detail": "missing: []"
+    },
+    {
+      "id": "LEG-02",
+      "group": "wording",
+      "result": "PASS",
+      "title": "obsolete '200 .' acceptance-year stub is not printed",
+      "detail": ""
+    },
+    {
+      "id": "LEG-03",
+      "group": "wording",
+      "result": "PASS",
+      "title": "37 unconditional literal segments from token paragraphs appear in the DOCX",
+      "detail": "missing: []"
+    },
+    {
+      "id": "LEG-04",
+      "group": "wording",
+      "result": "PASS",
+      "title": "distinctive F011 wording and timing preserved verbatim",
+      "detail": "missing: []"
+    },
+    {
+      "id": "TOK-01",
+      "group": "tokens",
+      "result": "PASS",
+      "title": "no unresolved HotDocs token, control word, replacement character, trace id or legacy field name in printed text",
+      "detail": "hits: []"
+    },
+    {
+      "id": "EXCL-01",
+      "group": "scope",
+      "result": "PASS",
+      "title": "no F010-only wording (MCST, valuer)",
+      "detail": "hits: []"
+    },
+    {
+      "id": "SRC-OBS-01",
+      "group": "wording",
+      "result": "INFO",
+      "title": "source wording refers to 'this Option to Purchase' in A-03 (preserved; for lawyer review)",
+      "detail": "source paragraphs containing the phrase: 1. The document title is 'Option for Property under Development'. Not changed."
+    },
+    {
+      "id": "MON-01",
+      "group": "money",
+      "result": "PASS",
+      "title": "option money: words then figures (S-09 and C-08) match fixture",
+      "detail": "expected 'Fifteen Thousand Dollars only (15,000.00)'"
+    },
+    {
+      "id": "MON-02",
+      "group": "money",
+      "result": "PASS",
+      "title": "sale price: words then figures (C-01) match fixture",
+      "detail": "expected 'Singapore Dollars One Million Five Hundred Thousand Dollars ($1,500,000.00)'"
+    },
+    {
+      "id": "MON-03",
+      "group": "money",
+      "result": "PASS",
+      "title": "F011-A-04 prints the CALC-006 deposit amount (amount_payable_on_exercise) in figures",
+      "detail": "expected 60,000.00; line: 'We enclose our cheque for the balance of the Deposit amounting to $ 60,000.00 in favour of _________'"
+    },
+    {
+      "id": "DATE-01",
+      "group": "dates",
+      "result": "PASS",
+      "title": "F011-C-04 Original Agreement date and developer name match fixture",
+      "detail": "expected '20 January 2025' and 'Sample Housing Developer Pte Ltd'"
+    },
+    {
+      "id": "DATE-03",
+      "group": "dates",
+      "result": "PASS",
+      "title": "F011-C-05 completion period in weeks matches fixture",
+      "detail": "8 weeks"
+    },
+    {
+      "id": "DATE-04",
+      "group": "dates",
+      "result": "PASS",
+      "title": "F011-C-11 option period figures match fixture",
+      "detail": "21 days"
+    },
+    {
+      "id": "CASE-01",
+      "group": "wording",
+      "result": "PASS",
+      "title": "party names printed in uppercase in recital and signature blocks",
+      "detail": ""
+    },
+    {
+      "id": "BR-01",
+      "group": "branch",
+      "result": "PASS",
+      "title": "F011-C-10 prints exactly the branch for the occupancy",
+      "detail": "occupancy=vacant; present=['vacant']"
+    },
+    {
+      "id": "BR-03",
+      "group": "branch",
+      "result": "PASS",
+      "title": "F011-C-25 access clause present exactly when occupancy is not no_top",
+      "detail": "occupancy=vacant; present=True"
+    },
+    {
+      "id": "BR-04",
+      "group": "branch",
+      "result": "PASS",
+      "title": "commercial GST sentence and schedule exactly when property is commercial",
+      "detail": "commercial=False"
+    },
+    {
+      "id": "BR-05",
+      "group": "branch",
+      "result": "PASS",
+      "title": "sale-price sentence prints exactly once",
+      "detail": "count=1"
+    },
+    {
+      "id": "BR-06",
+      "group": "branch",
+      "result": "PASS",
+      "title": "nominee wording follows option.nominee_permitted",
+      "detail": "nominee_permitted=False"
+    },
+    {
+      "id": "BR-07",
+      "group": "branch",
+      "result": "PASS",
+      "title": "furniture inventory phrase follows option.furniture_included",
+      "detail": "furniture_included=True"
+    },
+    {
+      "id": "BR-08",
+      "group": "branch",
+      "result": "PASS",
+      "title": "F011-C-14 agent clause present exactly when an agent is answered",
+      "detail": "agent answered=False"
+    },
+    {
+      "id": "BR-12",
+      "group": "branch",
+      "result": "PASS",
+      "title": "F011-C-19 stakeholding clause present exactly when the amount is answered (zero counts as answered)",
+      "detail": "answered=False amount=None"
+    },
+    {
+      "id": "BR-14",
+      "group": "branch",
+      "result": "PASS",
+      "title": "F011-C-20 Residential Property Act clause exactly for landed residential property",
+      "detail": "landed=False residential=True"
+    },
+    {
+      "id": "BR-15",
+      "group": "branch",
+      "result": "PASS",
+      "title": "flat-only common-property wording in sub-items 7.2 and 7.5 exactly for flats",
+      "detail": "flat=True"
+    },
+    {
+      "id": "ACC-01",
+      "group": "acceptance",
+      "result": "PASS",
+      "title": "F011-A-03 singular or plural acceptance wording matches purchaser count",
+      "detail": "purchasers=1; line='I Demo Purchaser Alpha of 13 Sample Road Singapore'"
+    },
+    {
+      "id": "NUM-01",
+      "group": "numbering",
+      "result": "PASS",
+      "title": "numbering: all three source definitions declared; used instances equal the scenario's lists (EARLY and LATE always, GST only for commercial); each used instance equals one source definition",
+      "detail": "declared ['EARLY', 'GST', 'LATE']; used numIds ['12', '14']; matched {'12': ['EARLY'], '14': ['LATE']}; expected use ['EARLY', 'LATE']"
+    },
+    {
+      "id": "NUM-02",
+      "group": "numbering",
+      "result": "PASS",
+      "title": "clauses C-01 to C-07 use the EARLY list (7)",
+      "detail": "found 7"
+    },
+    {
+      "id": "NUM-03",
+      "group": "numbering",
+      "result": "PASS",
+      "title": "later list level 1: six requisition and ten completion sub-items",
+      "detail": "found 16"
+    },
+    {
+      "id": "NUM-04",
+      "group": "numbering",
+      "result": "PASS",
+      "title": "later list level 0 holds C-08 to C-26 less omitted conditional clauses",
+      "detail": "expected 16 (omitted ['C-14', 'C-19', 'C-20']); found 16"
+    },
+    {
+      "id": "NUM-05",
+      "group": "numbering",
+      "result": "PASS",
+      "title": "GST list has one (c) item only for commercial property",
+      "detail": "found 0"
+    },
+    {
+      "id": "NUM-06",
+      "group": "numbering",
+      "result": "PASS",
+      "title": "last clause number equals the Step 27 checkpoint count (22, 23, 23, 24, 26)",
+      "detail": "modelled last clause 23; checkpoint 23 (vacant)"
+    },
+    {
+      "id": "NUM-MODEL",
+      "group": "numbering",
+      "result": "INFO",
+      "title": "Word display of numbering is modelled, not rendered",
+      "detail": "Rendered numbering has not been observed in Word or LibreOffice. The modelled labels follow the spec's rule."
+    },
+    {
+      "id": "NUM-08",
+      "group": "numbering",
+      "result": "PASS",
+      "title": "sub-items are the source's sixteen level-1 items in source order (six requisitions, ten completion documents)",
+      "detail": "output 16, source 16"
+    },
+    {
+      "id": "TBL-01",
+      "group": "signatures",
+      "result": "PASS",
+      "title": "recital and execution tables: order and count follow party counts; grids equal the source",
+      "detail": "expected [(6723,), (4361, 4678), (4361, 4252)]; found [(6723,), (4361, 4678), (4361, 4252)]"
+    },
+    {
+      "id": "TBL-02",
+      "group": "signatures",
+      "result": "PASS",
+      "title": "table grids are the source grids (twips)",
+      "detail": "source grids [(4361, 4252), (4361, 4678), (6723,)]"
+    },
+    {
+      "id": "TBL-03",
+      "group": "layout",
+      "result": "INFO",
+      "title": "vendor execution grid total versus text width",
+      "detail": "grid 9039 twips against text width 9027: the source has the same overhang"
+    },
+    {
+      "id": "SIG-01",
+      "group": "signatures",
+      "result": "PASS",
+      "title": "one witness line per execution table",
+      "detail": "found 2, expected 2"
+    },
+    {
+      "id": "SIG-02",
+      "group": "signatures",
+      "result": "PASS",
+      "title": "one NRIC / Passport No. label per execution table",
+      "detail": "found 2"
+    },
+    {
+      "id": "SIG-03",
+      "group": "signatures",
+      "result": "PASS",
+      "title": "vendor individual / company branch per party (F011-X-02)",
+      "detail": "mismatch: []"
+    },
+    {
+      "id": "SIG-04",
+      "group": "signatures",
+      "result": "PASS",
+      "title": "purchaser individual / company branch per party (F011-A-07)",
+      "detail": "mismatch: []"
+    },
+    {
+      "id": "BLK-01",
+      "group": "blanks",
+      "result": "PASS",
+      "title": "witness signature blanks (23 underscores): one per execution table",
+      "detail": "found 2, expected 2"
+    },
+    {
+      "id": "BLK-02",
+      "group": "blanks",
+      "result": "PASS",
+      "title": "party signature blanks (22) plus corporate signatory blanks for company parties",
+      "detail": "found 2, expected 2"
+    },
+    {
+      "id": "BLK-03",
+      "group": "blanks",
+      "result": "PASS",
+      "title": "cheque payee blank (25) printed once",
+      "detail": "found 1"
+    },
+    {
+      "id": "BLK-04",
+      "group": "blanks",
+      "result": "PASS",
+      "title": "purchaser solicitor name (16) and address (46) blanks printed once each",
+      "detail": "found 16:1 46:1"
+    },
+    {
+      "id": "BLK-05",
+      "group": "blanks",
+      "result": "PASS",
+      "title": "execution and acceptance date lines are open blanks, with no typed day, month or year",
+      "detail": "exec='IN WITNESS  I hereunto set my hands this            day of            '; acc='Dated this            day of                                  .'"
+    },
+    {
+      "id": "BLK-06",
+      "group": "blanks",
+      "result": "PASS",
+      "title": "identity-number value cells stay empty (manual); no value is typed into an NRIC / Passport No. cell",
+      "detail": "cells=2 non-empty=[]"
+    },
+    {
+      "id": "ACC-02",
+      "group": "acceptance",
+      "result": "PASS",
+      "title": "acceptance copy: heading once, after execution and before the subject line",
+      "detail": "heading [98], subject [99], last IN WITNESS 89"
+    },
+    {
+      "id": "ACC-03",
+      "group": "acceptance",
+      "result": "PASS",
+      "title": "acceptance subject line keeps the source mixed-case 'PuRCHASE' and the uppercase address",
+      "detail": "PuRCHASE OF Property AT : 11 SYNTHETIC GARDENS #09-01 SINGAPORE 000011"
+    },
+    {
+      "id": "ACC-04",
+      "group": "acceptance",
+      "result": "PASS",
+      "title": "one purchaser acceptance table per purchaser",
+      "detail": "found 1"
+    },
+    {
+      "id": "ACC-05",
+      "group": "acceptance",
+      "result": "PASS",
+      "title": "cheque (A-04) and solicitor (A-05) sentences present",
+      "detail": ""
+    },
+    {
+      "id": "ASM-EQ-01",
+      "group": "renderer",
+      "result": "PASS",
+      "title": "DOCX body text equals assembly text in order (whitespace and tabs ignored)",
+      "detail": "first difference: None"
+    },
+    {
+      "id": "ASM-EQ-02",
+      "group": "renderer",
+      "result": "PASS",
+      "title": "table count equals assembly table count",
+      "detail": "docx 3, assembly 3"
+    }
+  ]
+}

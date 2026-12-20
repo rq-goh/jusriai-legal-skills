@@ -1,0 +1,12 @@
+{
+  "fixture": "i04-missing-input-trace.json",
+  "expected": "invalid",
+  "purpose": "Input canonical trace must resolve in the canonical matter.",
+  "matter": {
+    "schema_version": "1.0.0"
+  },
+  "order_manifest": [
+    "SYN-P-01"
+  ],
+  "expected_check": "ASM-04"
+}

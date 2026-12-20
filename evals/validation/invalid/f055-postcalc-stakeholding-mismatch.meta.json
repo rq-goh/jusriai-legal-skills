@@ -1,0 +1,12 @@
+﻿{
+    "name":  "POST_CALC, release does not match the deposit",
+    "fixture":  "f055-postcalc-stakeholding-mismatch.json",
+    "document":  "F055",
+    "phase":  "POST_CALC",
+    "expected":  "invalid",
+    "expected_rules":  [
+                           "VAL-D07"
+                       ],
+    "purpose":  "Stakeholding is held but the release is 10000 against an amount payable on exercise of 60000. The legacy field reuse could understate the deposit; this guard makes that impossible.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

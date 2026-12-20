@@ -1,0 +1,12 @@
+﻿{
+    "name":  "Loan selected with no loan entry",
+    "fixture":  "f055-loan-selected-no-entries.json",
+    "document":  "F055",
+    "phase":  "PRE_CALC",
+    "expected":  "invalid",
+    "expected_rules":  [
+                           "VAL-D04"
+                       ],
+    "purpose":  "A selected redemption type with no data would print an empty deduction row.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

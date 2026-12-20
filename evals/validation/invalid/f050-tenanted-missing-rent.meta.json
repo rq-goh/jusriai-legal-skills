@@ -1,0 +1,12 @@
+﻿{
+    "name":  "Tenanted account missing rent figures",
+    "fixture":  "f050-tenanted-missing-rent.json",
+    "document":  "F050",
+    "phase":  "PRE_CALC",
+    "expected":  "invalid",
+    "expected_rules":  [
+                           "VAL-S13"
+                       ],
+    "purpose":  "The gate is active; the security deposit is supplied but the three rent inputs are not.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

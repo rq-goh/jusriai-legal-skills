@@ -1,0 +1,9 @@
+﻿{
+    "name":  "Vacant occupancy does not demand tenancy fields",
+    "fixture":  "f010-vacant-no-tenancy-demanded.json",
+    "document":  "F010",
+    "phase":  "PRE_CALC",
+    "expected":  "valid",
+    "purpose":  "Proves the inactive branch is not required: property.occupancy is vacant, so VAL-S13 is inactive and tenancy.tenant_name and tenancy.agreement_date are never reported missing.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

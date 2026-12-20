@@ -1,0 +1,12 @@
+{
+    "expect_conditions":  {
+                              "COND-F011-005":  "FALSE",
+                              "COND-F011-004":  "TRUE"
+                          },
+    "name":  "F011 != operator",
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "purpose":  "The ONLY negation in the accepted set. occupancy != no_top is FALSE for a pre-TOP property, suppressing the access clause. The old implementation silently mishandled unsupported syntax; here it is a first-class operator.",
+    "fixture":  "f011-not-equals-no-top.json",
+    "expected":  "valid",
+    "document":  "F011"
+}

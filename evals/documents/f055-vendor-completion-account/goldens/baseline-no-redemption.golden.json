@@ -1,0 +1,3237 @@
+{
+  "kind": "document",
+  "trace": {
+    "document_id": "F055",
+    "spec_block_id": "F055-DOCUMENT",
+    "canonical_fields": [],
+    "calculation_ids": [],
+    "validation_ids": [],
+    "rendering_primitive_ids": [],
+    "wording_source": "document_spec"
+  },
+  "order": 0,
+  "document_key": "completion-account-vendor",
+  "title": "Completion Account to Vendor Client",
+  "base_styles": "legacy-f055-v1",
+  "spec_version": "1.0.0",
+  "matter_ref": "F055-DOC-BASELINE-NO-REDEMPTION",
+  "required_styles": [
+    "Title",
+    "Header",
+    "Heading2",
+    "Footer"
+  ],
+  "sections": [
+    {
+      "kind": "section",
+      "trace": {
+        "document_id": "F055",
+        "spec_block_id": "F055-SECTION-01",
+        "canonical_fields": [],
+        "calculation_ids": [],
+        "validation_ids": [],
+        "rendering_primitive_ids": [
+          "REN-040"
+        ],
+        "wording_source": "document_spec"
+      },
+      "order": 0,
+      "page_width": 11907,
+      "page_height": 16840,
+      "margin_top": 1152,
+      "margin_bottom": 1152,
+      "margin_left": 1440,
+      "margin_right": 1440,
+      "footer": {
+        "kind": "footer",
+        "trace": {
+          "document_id": "F055",
+          "spec_block_id": "F055-FOOTER",
+          "canonical_fields": [],
+          "calculation_ids": [],
+          "validation_ids": [],
+          "rendering_primitive_ids": [
+            "REN-040"
+          ],
+          "wording_source": "document_spec"
+        },
+        "order": 0,
+        "blocks": [
+          {
+            "kind": "paragraph",
+            "order": 0,
+            "runs": [
+              {
+                "kind": "run",
+                "order": 0,
+                "text": "F055 - Completion Account to Vendor Client",
+                "trace": {
+                  "calculation_ids": [],
+                  "canonical_fields": [],
+                  "document_id": "F055",
+                  "rendering_primitive_ids": [
+                    "REN-040"
+                  ],
+                  "spec_block_id": "F055-FOOTER",
+                  "validation_ids": [],
+                  "wording_source": "document_spec"
+                }
+              }
+            ],
+            "style": "Footer",
+            "trace": {
+              "calculation_ids": [],
+              "canonical_fields": [],
+              "document_id": "F055",
+              "rendering_primitive_ids": [
+                "REN-040"
+              ],
+              "spec_block_id": "F055-FOOTER",
+              "validation_ids": [],
+              "wording_source": "document_spec"
+            }
+          }
+        ],
+        "is_empty": false
+      },
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "order": 0,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "COMPLETION ACCOUNT RELATING TO SALE OF",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F055",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F055-H-01",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "Title",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F055",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F055-H-01",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "paragraph",
+          "order": 1,
+          "runs": [],
+          "style": "Title",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F055",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F055-H-02",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "paragraph",
+          "order": 2,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "9 Example Way",
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [
+                  "property.address"
+                ],
+                "document_id": "F055",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F055-H-03",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "style": "Title",
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [
+              "property.address"
+            ],
+            "document_id": "F055",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F055-H-03",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "count": 1,
+          "kind": "spacer",
+          "order": 3,
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F055",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F055-H-04",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "column_widths": [
+            4518,
+            2340,
+            2385
+          ],
+          "default_borders": {
+            "bottom": {
+              "color": "auto",
+              "size": 4,
+              "space": 0,
+              "style": "single"
+            },
+            "left": {
+              "color": "auto",
+              "size": 4,
+              "space": 0,
+              "style": "single"
+            },
+            "right": {
+              "color": "auto",
+              "size": 4,
+              "space": 0,
+              "style": "single"
+            },
+            "top": {
+              "color": "auto",
+              "size": 4,
+              "space": 0,
+              "style": "single"
+            }
+          },
+          "kind": "table",
+          "layout": "fixed",
+          "order": 4,
+          "rows": [
+            {
+              "cells": [
+                {
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [
+                        {
+                          "kind": "run",
+                          "order": 0,
+                          "text": "Sale Price",
+                          "trace": {
+                            "calculation_ids": [],
+                            "canonical_fields": [],
+                            "document_id": "F055",
+                            "rendering_primitive_ids": [],
+                            "spec_block_id": "F055-R-01",
+                            "validation_ids": [],
+                            "wording_source": "document_spec"
+                          }
+                        }
+                      ],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-01",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 0,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-01-C1",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 4518
+                },
+                {
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-01-C2",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 1,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-01-C2",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2340
+                },
+                {
+                  "blocks": [
+                    {
+                      "alignment": "right",
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [
+                        {
+                          "kind": "run",
+                          "order": 0,
+                          "text": "$",
+                          "trace": {
+                            "calculation_ids": [],
+                            "canonical_fields": [
+                              "sale.price_amount"
+                            ],
+                            "document_id": "F055",
+                            "rendering_primitive_ids": [
+                              "REN-004"
+                            ],
+                            "spec_block_id": "F055-R-01",
+                            "validation_ids": [],
+                            "wording_source": "document_spec"
+                          }
+                        },
+                        {
+                          "kind": "run",
+                          "order": 1,
+                          "text": "500,000.00",
+                          "trace": {
+                            "calculation_ids": [],
+                            "canonical_fields": [
+                              "sale.price_amount"
+                            ],
+                            "document_id": "F055",
+                            "rendering_primitive_ids": [
+                              "REN-001"
+                            ],
+                            "spec_block_id": "F055-R-01",
+                            "validation_ids": [],
+                            "wording_source": "document_spec"
+                          }
+                        }
+                      ],
+                      "tab_stops": [
+                        {
+                          "alignment": "decimal",
+                          "leader": "none",
+                          "position": 7020
+                        }
+                      ],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [
+                          "sale.price_amount"
+                        ],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [
+                          "REN-001",
+                          "REN-004"
+                        ],
+                        "spec_block_id": "F055-R-01",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 2,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-01-C3",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2385
+                }
+              ],
+              "kind": "row",
+              "order": 0,
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F055",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F055-R-01",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            },
+            {
+              "cells": [
+                {
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-02-C1",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 0,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-02-C1",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 4518
+                },
+                {
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-02-C2",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 1,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-02-C2",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2340
+                },
+                {
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-02-C3",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 2,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-02-C3",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2385
+                }
+              ],
+              "kind": "row",
+              "order": 1,
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F055",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F055-R-02",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            },
+            {
+              "cells": [
+                {
+                  "blocks": [
+                    {
+                      "condition_source": "COND-F055-001",
+                      "kind": "resolved_conditional",
+                      "order": 0,
+                      "outcome": "omitted",
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [
+                          "property.use_type"
+                        ],
+                        "condition_source": "COND-F055-001",
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-03",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 0,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-03-C1",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 4518
+                },
+                {
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-03-C2",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 1,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-03-C2",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2340
+                },
+                {
+                  "blocks": [
+                    {
+                      "condition_source": "COND-F055-001",
+                      "kind": "resolved_conditional",
+                      "order": 0,
+                      "outcome": "omitted",
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [
+                          "property.use_type"
+                        ],
+                        "condition_source": "COND-F055-001",
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-03",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 2,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-03-C3",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2385
+                }
+              ],
+              "kind": "row",
+              "order": 2,
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F055",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F055-R-03",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            },
+            {
+              "cells": [
+                {
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [
+                        {
+                          "kind": "run",
+                          "order": 0,
+                          "text": "LESS",
+                          "trace": {
+                            "calculation_ids": [],
+                            "canonical_fields": [],
+                            "document_id": "F055",
+                            "rendering_primitive_ids": [],
+                            "spec_block_id": "F055-R-04",
+                            "validation_ids": [],
+                            "wording_source": "document_spec"
+                          }
+                        }
+                      ],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-04",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 0,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-04-C1",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 4518
+                },
+                {
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-04-C2",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 1,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-04-C2",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2340
+                },
+                {
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-04-C3",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 2,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-04-C3",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2385
+                }
+              ],
+              "kind": "row",
+              "order": 3,
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F055",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F055-R-04",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            },
+            {
+              "cells": [
+                {
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [
+                        {
+                          "kind": "run",
+                          "order": 0,
+                          "text": "Deposit (Option fee + fee paid on exercise of option)",
+                          "trace": {
+                            "calculation_ids": [],
+                            "canonical_fields": [],
+                            "document_id": "F055",
+                            "rendering_primitive_ids": [],
+                            "spec_block_id": "F055-R-05",
+                            "validation_ids": [],
+                            "wording_source": "document_spec"
+                          }
+                        }
+                      ],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-05",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 0,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-05-C1",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 4518
+                },
+                {
+                  "blocks": [
+                    {
+                      "alignment": "right",
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [
+                        {
+                          "kind": "run",
+                          "order": 0,
+                          "text": "$",
+                          "trace": {
+                            "calculation_ids": [
+                              "CALC-007"
+                            ],
+                            "canonical_fields": [
+                              "deposit.total_amount"
+                            ],
+                            "document_id": "F055",
+                            "rendering_primitive_ids": [
+                              "REN-004"
+                            ],
+                            "spec_block_id": "F055-R-05",
+                            "validation_ids": [],
+                            "wording_source": "document_spec"
+                          }
+                        },
+                        {
+                          "kind": "run",
+                          "order": 1,
+                          "text": "25,000.00",
+                          "trace": {
+                            "calculation_ids": [
+                              "CALC-007"
+                            ],
+                            "canonical_fields": [
+                              "deposit.total_amount"
+                            ],
+                            "document_id": "F055",
+                            "rendering_primitive_ids": [
+                              "REN-001"
+                            ],
+                            "spec_block_id": "F055-R-05",
+                            "validation_ids": [],
+                            "wording_source": "document_spec"
+                          }
+                        }
+                      ],
+                      "tab_stops": [
+                        {
+                          "alignment": "decimal",
+                          "leader": "none",
+                          "position": 5040
+                        }
+                      ],
+                      "trace": {
+                        "calculation_ids": [
+                          "CALC-007"
+                        ],
+                        "canonical_fields": [
+                          "deposit.total_amount"
+                        ],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [
+                          "REN-001",
+                          "REN-004"
+                        ],
+                        "spec_block_id": "F055-R-05",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 1,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-05-C2",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2340
+                },
+                {
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-05-C3",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 2,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-05-C3",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2385
+                }
+              ],
+              "kind": "row",
+              "order": 4,
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F055",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F055-R-05",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            },
+            {
+              "cells": [
+                {
+                  "blocks": [
+                    {
+                      "condition_source": "COND-F055-002",
+                      "kind": "resolved_conditional",
+                      "order": 0,
+                      "outcome": "omitted",
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [
+                          "redemption.types"
+                        ],
+                        "condition_source": "COND-F055-002",
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-06",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 0,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-06-C1",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 4518
+                },
+                {
+                  "blocks": [
+                    {
+                      "condition_source": "COND-F055-002",
+                      "kind": "resolved_conditional",
+                      "order": 0,
+                      "outcome": "omitted",
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [
+                          "redemption.types"
+                        ],
+                        "condition_source": "COND-F055-002",
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-06",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 1,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-06-C2",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2340
+                },
+                {
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-06-C3",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 2,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-06-C3",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2385
+                }
+              ],
+              "kind": "row",
+              "order": 5,
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F055",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F055-R-06",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            },
+            {
+              "cells": [
+                {
+                  "blocks": [
+                    {
+                      "condition_source": "COND-F055-003",
+                      "kind": "resolved_conditional",
+                      "order": 0,
+                      "outcome": "omitted",
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [
+                          "redemption.types"
+                        ],
+                        "condition_source": "COND-F055-003",
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-07",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 0,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-07-C1",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 4518
+                },
+                {
+                  "blocks": [
+                    {
+                      "condition_source": "COND-F055-003",
+                      "kind": "resolved_conditional",
+                      "order": 0,
+                      "outcome": "omitted",
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [
+                          "redemption.types"
+                        ],
+                        "condition_source": "COND-F055-003",
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-07",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 1,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-07-C2",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2340
+                },
+                {
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-07-C3",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 2,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-07-C3",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2385
+                }
+              ],
+              "kind": "row",
+              "order": 6,
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F055",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F055-R-07",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            },
+            {
+              "cells": [
+                {
+                  "blocks": [
+                    {
+                      "condition_source": "COND-F055-004",
+                      "kind": "resolved_conditional",
+                      "order": 0,
+                      "outcome": "omitted",
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [
+                          "property.occupancy"
+                        ],
+                        "condition_source": "COND-F055-004",
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-08",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 0,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-08-C1",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 4518
+                },
+                {
+                  "blocks": [
+                    {
+                      "condition_source": "COND-F055-004",
+                      "kind": "resolved_conditional",
+                      "order": 0,
+                      "outcome": "omitted",
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [
+                          "property.occupancy"
+                        ],
+                        "condition_source": "COND-F055-004",
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-08",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 1,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-08-C2",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2340
+                },
+                {
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-08-C3",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 2,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-08-C3",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2385
+                }
+              ],
+              "kind": "row",
+              "order": 7,
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F055",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F055-R-08",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            },
+            {
+              "cells": [
+                {
+                  "blocks": [
+                    {
+                      "condition_source": "COND-F055-005",
+                      "kind": "resolved_conditional",
+                      "order": 0,
+                      "outcome": "omitted",
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [
+                          "property.occupancy"
+                        ],
+                        "condition_source": "COND-F055-005",
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-09",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 0,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-09-C1",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 4518
+                },
+                {
+                  "blocks": [
+                    {
+                      "condition_source": "COND-F055-005",
+                      "kind": "resolved_conditional",
+                      "order": 0,
+                      "outcome": "omitted",
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [
+                          "property.occupancy"
+                        ],
+                        "condition_source": "COND-F055-005",
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-09",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 1,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-09-C2",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2340
+                },
+                {
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-09-C3",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 2,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-09-C3",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2385
+                }
+              ],
+              "kind": "row",
+              "order": 8,
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F055",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F055-R-09",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            },
+            {
+              "cells": [
+                {
+                  "blocks": [
+                    {
+                      "condition_source": "COND-F055-006",
+                      "kind": "resolved_conditional",
+                      "order": 0,
+                      "outcome": "omitted",
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "condition_source": "COND-F055-006",
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-10",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 0,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-10-C1",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 4518
+                },
+                {
+                  "blocks": [
+                    {
+                      "condition_source": "COND-F055-006",
+                      "kind": "resolved_conditional",
+                      "order": 0,
+                      "outcome": "omitted",
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "condition_source": "COND-F055-006",
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-10",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 1,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-10-C2",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2340
+                },
+                {
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-10-C3",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 2,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-10-C3",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2385
+                }
+              ],
+              "kind": "row",
+              "order": 9,
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F055",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F055-R-10",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            },
+            {
+              "cells": [
+                {
+                  "blocks": [
+                    {
+                      "condition_source": "COND-F055-007",
+                      "kind": "resolved_conditional",
+                      "order": 0,
+                      "outcome": "omitted",
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "condition_source": "COND-F055-007",
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-11",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 0,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-11-C1",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 4518
+                },
+                {
+                  "blocks": [
+                    {
+                      "condition_source": "COND-F055-007",
+                      "kind": "resolved_conditional",
+                      "order": 0,
+                      "outcome": "omitted",
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "condition_source": "COND-F055-007",
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-11",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 1,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-11-C2",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2340
+                },
+                {
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-11-C3",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 2,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-11-C3",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2385
+                }
+              ],
+              "kind": "row",
+              "order": 10,
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F055",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F055-R-11",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            },
+            {
+              "cells": [
+                {
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-12-C1",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 0,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-12-C1",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 4518
+                },
+                {
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-12-C2",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 1,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-12-C2",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2340
+                },
+                {
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-12-C3",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": {
+                      "color": "auto",
+                      "size": 4,
+                      "space": 0,
+                      "style": "single"
+                    },
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 2,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-12-C3",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2385
+                }
+              ],
+              "kind": "row",
+              "order": 11,
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F055",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F055-R-12",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            },
+            {
+              "cells": [
+                {
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-13-C1",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 0,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-13-C1",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 4518
+                },
+                {
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-13-C2",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": {
+                      "color": "auto",
+                      "size": 4,
+                      "space": 0,
+                      "style": "single"
+                    },
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 1,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-13-C2",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2340
+                },
+                {
+                  "blocks": [
+                    {
+                      "alignment": "right",
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [
+                        {
+                          "bold": true,
+                          "kind": "run",
+                          "order": 0,
+                          "text": "$ ",
+                          "trace": {
+                            "calculation_ids": [
+                              "CALC-019"
+                            ],
+                            "canonical_fields": [
+                              "completion_account.vendor.proceeds_before_apportionments"
+                            ],
+                            "document_id": "F055",
+                            "rendering_primitive_ids": [
+                              "REN-004"
+                            ],
+                            "spec_block_id": "F055-R-13",
+                            "validation_ids": [],
+                            "wording_source": "document_spec"
+                          }
+                        },
+                        {
+                          "bold": true,
+                          "kind": "run",
+                          "order": 1,
+                          "text": "475,000.00",
+                          "trace": {
+                            "calculation_ids": [
+                              "CALC-019"
+                            ],
+                            "canonical_fields": [
+                              "completion_account.vendor.proceeds_before_apportionments"
+                            ],
+                            "document_id": "F055",
+                            "rendering_primitive_ids": [
+                              "REN-001"
+                            ],
+                            "spec_block_id": "F055-R-13",
+                            "validation_ids": [],
+                            "wording_source": "document_spec"
+                          }
+                        }
+                      ],
+                      "tab_stops": [
+                        {
+                          "alignment": "decimal",
+                          "leader": "none",
+                          "position": 7020
+                        }
+                      ],
+                      "trace": {
+                        "calculation_ids": [
+                          "CALC-019"
+                        ],
+                        "canonical_fields": [
+                          "completion_account.vendor.proceeds_before_apportionments"
+                        ],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [
+                          "REN-001",
+                          "REN-004"
+                        ],
+                        "spec_block_id": "F055-R-13",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 2,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-13-C3",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2385
+                }
+              ],
+              "kind": "row",
+              "order": 12,
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F055",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F055-R-13",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            },
+            {
+              "cells": [
+                {
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-14-C1",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 0,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-14-C1",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 4518
+                },
+                {
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-14-C2",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 1,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-14-C2",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2340
+                },
+                {
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-14-C3",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": {
+                      "color": "auto",
+                      "size": 4,
+                      "space": 0,
+                      "style": "single"
+                    }
+                  },
+                  "kind": "cell",
+                  "order": 2,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-14-C3",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2385
+                }
+              ],
+              "kind": "row",
+              "order": 13,
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F055",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F055-R-14",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            },
+            {
+              "cells": [
+                {
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [
+                        {
+                          "kind": "run",
+                          "order": 0,
+                          "text": "ADD",
+                          "trace": {
+                            "calculation_ids": [],
+                            "canonical_fields": [],
+                            "document_id": "F055",
+                            "rendering_primitive_ids": [],
+                            "spec_block_id": "F055-R-15",
+                            "validation_ids": [],
+                            "wording_source": "document_spec"
+                          }
+                        }
+                      ],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-15",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 0,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-15-C1",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 4518
+                },
+                {
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-15-C2",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 1,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-15-C2",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2340
+                },
+                {
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-15-C3",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 2,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-15-C3",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2385
+                }
+              ],
+              "kind": "row",
+              "order": 14,
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F055",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F055-R-15",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            },
+            {
+              "cells": [
+                {
+                  "blocks": [
+                    {
+                      "condition_source": "COND-F055-008",
+                      "kind": "resolved_conditional",
+                      "order": 0,
+                      "outcome": "omitted",
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [
+                          "mcst.subject_to_mcst"
+                        ],
+                        "condition_source": "COND-F055-008",
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-16",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 0,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-16-C1",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 4518
+                },
+                {
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-16-C2",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 1,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-16-C2",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2340
+                },
+                {
+                  "blocks": [
+                    {
+                      "condition_source": "COND-F055-008",
+                      "kind": "resolved_conditional",
+                      "order": 0,
+                      "outcome": "omitted",
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [
+                          "mcst.subject_to_mcst"
+                        ],
+                        "condition_source": "COND-F055-008",
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-16",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 2,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-16-C3",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2385
+                }
+              ],
+              "kind": "row",
+              "order": 15,
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F055",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F055-R-16",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            },
+            {
+              "cells": [
+                {
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [
+                        {
+                          "kind": "run",
+                          "order": 0,
+                          "text": "Apportionment of Property Tax",
+                          "trace": {
+                            "calculation_ids": [],
+                            "canonical_fields": [],
+                            "document_id": "F055",
+                            "rendering_primitive_ids": [],
+                            "spec_block_id": "F055-R-17",
+                            "validation_ids": [],
+                            "wording_source": "document_spec"
+                          }
+                        }
+                      ],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-17",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    },
+                    {
+                      "kind": "paragraph",
+                      "order": 1,
+                      "runs": [
+                        {
+                          "kind": "run",
+                          "order": 0,
+                          "text": "from 21 August 2026 to 31 December 2026 @ 10.00 % pa on IRAS Annual Value of $30,000.00",
+                          "trace": {
+                            "calculation_ids": [
+                              "CALC-009",
+                              "CALC-010"
+                            ],
+                            "canonical_fields": [
+                              "apportionments.start_date",
+                              "apportionments.property_tax.end_date",
+                              "property.tax_rate_percent",
+                              "property.annual_value"
+                            ],
+                            "document_id": "F055",
+                            "rendering_primitive_ids": [
+                              "REN-001",
+                              "REN-004",
+                              "REN-005",
+                              "REN-006"
+                            ],
+                            "spec_block_id": "F055-R-17",
+                            "validation_ids": [],
+                            "wording_source": "document_spec"
+                          }
+                        }
+                      ],
+                      "trace": {
+                        "calculation_ids": [
+                          "CALC-009",
+                          "CALC-010"
+                        ],
+                        "canonical_fields": [
+                          "apportionments.start_date",
+                          "apportionments.property_tax.end_date",
+                          "property.tax_rate_percent",
+                          "property.annual_value"
+                        ],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [
+                          "REN-001",
+                          "REN-004",
+                          "REN-005",
+                          "REN-006"
+                        ],
+                        "spec_block_id": "F055-R-17",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 0,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-17-C1",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 4518
+                },
+                {
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-17-C2",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 1,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-17-C2",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2340
+                },
+                {
+                  "blocks": [
+                    {
+                      "alignment": "right",
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [
+                        {
+                          "kind": "run",
+                          "order": 0,
+                          "text": "$ ",
+                          "trace": {
+                            "calculation_ids": [
+                              "CALC-014"
+                            ],
+                            "canonical_fields": [
+                              "apportionments.property_tax.amount"
+                            ],
+                            "document_id": "F055",
+                            "rendering_primitive_ids": [
+                              "REN-004"
+                            ],
+                            "spec_block_id": "F055-R-17",
+                            "validation_ids": [],
+                            "wording_source": "document_spec"
+                          }
+                        },
+                        {
+                          "kind": "run",
+                          "order": 1,
+                          "text": "1,088.71",
+                          "trace": {
+                            "calculation_ids": [
+                              "CALC-014"
+                            ],
+                            "canonical_fields": [
+                              "apportionments.property_tax.amount"
+                            ],
+                            "document_id": "F055",
+                            "rendering_primitive_ids": [
+                              "REN-001"
+                            ],
+                            "spec_block_id": "F055-R-17",
+                            "validation_ids": [],
+                            "wording_source": "document_spec"
+                          }
+                        }
+                      ],
+                      "tab_stops": [
+                        {
+                          "alignment": "decimal",
+                          "leader": "none",
+                          "position": 7020
+                        }
+                      ],
+                      "trace": {
+                        "calculation_ids": [
+                          "CALC-014"
+                        ],
+                        "canonical_fields": [
+                          "apportionments.property_tax.amount"
+                        ],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [
+                          "REN-001",
+                          "REN-004"
+                        ],
+                        "spec_block_id": "F055-R-17",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 2,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-17-C3",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2385
+                }
+              ],
+              "kind": "row",
+              "order": 16,
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F055",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F055-R-17",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            },
+            {
+              "cells": [
+                {
+                  "blocks": [
+                    {
+                      "condition_source": "COND-F055-009",
+                      "kind": "resolved_conditional",
+                      "order": 0,
+                      "outcome": "omitted",
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [
+                          "stakeholder_monies.held_by_vendor_solicitors"
+                        ],
+                        "condition_source": "COND-F055-009",
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-18",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 0,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-18-C1",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 4518
+                },
+                {
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-18-C2",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 1,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-18-C2",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2340
+                },
+                {
+                  "blocks": [
+                    {
+                      "condition_source": "COND-F055-009",
+                      "kind": "resolved_conditional",
+                      "order": 0,
+                      "outcome": "omitted",
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [
+                          "stakeholder_monies.held_by_vendor_solicitors"
+                        ],
+                        "condition_source": "COND-F055-009",
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-18",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 2,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-18-C3",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2385
+                }
+              ],
+              "kind": "row",
+              "order": 17,
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F055",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F055-R-18",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            },
+            {
+              "cells": [
+                {
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-19-C1",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 0,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-19-C1",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 4518
+                },
+                {
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-19-C2",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 1,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-19-C2",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2340
+                },
+                {
+                  "blocks": [
+                    {
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-19-C3",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": {
+                      "color": "auto",
+                      "size": 4,
+                      "space": 0,
+                      "style": "single"
+                    },
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 2,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-19-C3",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2385
+                }
+              ],
+              "kind": "row",
+              "order": 18,
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F055",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F055-R-19",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            },
+            {
+              "cells": [
+                {
+                  "blocks": [
+                    {
+                      "alignment": "right",
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [
+                        {
+                          "bold": true,
+                          "kind": "run",
+                          "order": 0,
+                          "text": "COMPLETION TOTAL",
+                          "trace": {
+                            "calculation_ids": [],
+                            "canonical_fields": [],
+                            "document_id": "F055",
+                            "rendering_primitive_ids": [],
+                            "spec_block_id": "F055-R-20",
+                            "validation_ids": [],
+                            "wording_source": "document_spec"
+                          }
+                        }
+                      ],
+                      "trace": {
+                        "calculation_ids": [],
+                        "canonical_fields": [],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [],
+                        "spec_block_id": "F055-R-20",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": {
+                      "color": "auto",
+                      "size": 4,
+                      "space": 0,
+                      "style": "single"
+                    },
+                    "top": "nil"
+                  },
+                  "grid_span": 2,
+                  "kind": "cell",
+                  "order": 0,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-20-C1",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 6858
+                },
+                {
+                  "blocks": [
+                    {
+                      "alignment": "right",
+                      "kind": "paragraph",
+                      "order": 0,
+                      "runs": [
+                        {
+                          "bold": true,
+                          "kind": "run",
+                          "order": 0,
+                          "text": "$ ",
+                          "trace": {
+                            "calculation_ids": [
+                              "CALC-021"
+                            ],
+                            "canonical_fields": [
+                              "completion_account.vendor.net_proceeds"
+                            ],
+                            "document_id": "F055",
+                            "rendering_primitive_ids": [
+                              "REN-004"
+                            ],
+                            "spec_block_id": "F055-R-20",
+                            "validation_ids": [],
+                            "wording_source": "document_spec"
+                          }
+                        },
+                        {
+                          "bold": true,
+                          "kind": "run",
+                          "order": 1,
+                          "text": "476,088.71",
+                          "trace": {
+                            "calculation_ids": [
+                              "CALC-021"
+                            ],
+                            "canonical_fields": [
+                              "completion_account.vendor.net_proceeds"
+                            ],
+                            "document_id": "F055",
+                            "rendering_primitive_ids": [
+                              "REN-001"
+                            ],
+                            "spec_block_id": "F055-R-20",
+                            "validation_ids": [],
+                            "wording_source": "document_spec"
+                          }
+                        }
+                      ],
+                      "tab_stops": [
+                        {
+                          "alignment": "decimal",
+                          "leader": "none",
+                          "position": 7020
+                        }
+                      ],
+                      "trace": {
+                        "calculation_ids": [
+                          "CALC-021"
+                        ],
+                        "canonical_fields": [
+                          "completion_account.vendor.net_proceeds"
+                        ],
+                        "document_id": "F055",
+                        "rendering_primitive_ids": [
+                          "REN-001",
+                          "REN-004"
+                        ],
+                        "spec_block_id": "F055-R-20",
+                        "validation_ids": [],
+                        "wording_source": "document_spec"
+                      }
+                    }
+                  ],
+                  "borders": {
+                    "bottom": "nil",
+                    "left": "nil",
+                    "right": "nil",
+                    "top": "nil"
+                  },
+                  "kind": "cell",
+                  "order": 1,
+                  "trace": {
+                    "calculation_ids": [],
+                    "canonical_fields": [],
+                    "document_id": "F055",
+                    "rendering_primitive_ids": [],
+                    "spec_block_id": "F055-R-20-C3",
+                    "validation_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "width": 2385
+                }
+              ],
+              "kind": "row",
+              "order": 19,
+              "trace": {
+                "calculation_ids": [],
+                "canonical_fields": [],
+                "document_id": "F055",
+                "rendering_primitive_ids": [],
+                "spec_block_id": "F055-R-20",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F055",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F055-T-01",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "count": 1,
+          "kind": "spacer",
+          "order": 5,
+          "trace": {
+            "calculation_ids": [],
+            "canonical_fields": [],
+            "document_id": "F055",
+            "rendering_primitive_ids": [],
+            "spec_block_id": "F055-Z-POSTTABLE",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        },
+        {
+          "kind": "paragraph",
+          "order": 6,
+          "runs": [
+            {
+              "kind": "run",
+              "order": 0,
+              "text": "The total amount payable to the Vendor on Completion is $476,088.71",
+              "trace": {
+                "calculation_ids": [
+                  "CALC-021"
+                ],
+                "canonical_fields": [
+                  "completion_account.vendor.net_proceeds"
+                ],
+                "document_id": "F055",
+                "rendering_primitive_ids": [
+                  "REN-001",
+                  "REN-004"
+                ],
+                "spec_block_id": "F055-F-01",
+                "validation_ids": [],
+                "wording_source": "document_spec"
+              }
+            }
+          ],
+          "trace": {
+            "calculation_ids": [
+              "CALC-021"
+            ],
+            "canonical_fields": [
+              "completion_account.vendor.net_proceeds"
+            ],
+            "document_id": "F055",
+            "rendering_primitive_ids": [
+              "REN-001",
+              "REN-004"
+            ],
+            "spec_block_id": "F055-F-01",
+            "validation_ids": [],
+            "wording_source": "document_spec"
+          }
+        }
+      ]
+    }
+  ]
+}

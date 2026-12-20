@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "matter": {
+    "reference": "P6-F060-MULTI",
+    "workflow": "option_completed"
+  },
+  "property": {
+    "address": "88 Sample Avenue\nSingapore 333333"
+  },
+  "vendors": {
+    "entries": [
+      {
+        "name": "Alpha Vendor",
+        "party_type": "individual",
+        "address": "1 First Address\nSingapore 100001"
+      },
+      {
+        "name": "Beta Vendor",
+        "party_type": "individual",
+        "address": "2 Second Address\nSingapore 100002"
+      },
+      {
+        "name": "Gamma Vendor Pte Ltd",
+        "party_type": "company",
+        "address": "3 Third Address\nSingapore 100003"
+      }
+    ],
+    "names_joined": "Alpha Vendor, Beta Vendor and Gamma Vendor Pte Ltd"
+  },
+  "completion": {
+    "scheduled_date": "2026-12-02"
+  },
+  "solicitors": {
+    "vendor": {
+      "firm": "Sample Legal LLP",
+      "address": "9 Legal Plaza\nSingapore 444444",
+      "contact_name": "Taylor Lawyer"
+    }
+  }
+}

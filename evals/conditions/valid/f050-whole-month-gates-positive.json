@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "mcst": {
+    "subject_to_mcst": true
+  },
+  "apportionments": {
+    "property_tax": {
+      "whole_months": 2
+    },
+    "maintenance": {
+      "whole_months": 1
+    }
+  }
+}

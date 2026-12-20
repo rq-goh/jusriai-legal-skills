@@ -1,0 +1,13 @@
+{
+    "name":  "required derived value unavailable",
+    "fixture":  "i04-missing-derived-value.json",
+    "document":  "F010",
+    "expected":  "invalid",
+    "purpose":  "The number-agreement variants READ vendors.is_plural, which CALC-023 produces. The vendor list is present but the derived flag was never computed, so the condition must fail CONDITION_UNRESOLVED rather than resolve to FALSE and silently emit singular wording. This is the one place a condition genuinely consumes a derived value; a row that merely DISPLAYS a calculated amount is not a condition dependency and carries none.",
+    "expect_condition_errors":  [
+                                    "INL-F010-003",
+                                    "INL-F010-011",
+                                    "INL-F010-012"
+                                ],
+    "data":  "Synthetic only. No real client, address or identification data."
+}

@@ -1,0 +1,19 @@
+{
+    "schema_version":  "1.0.0",
+    "solicitors":  {
+                       "vendor":  {
+                                      "firm":  "Example LLP",
+                                      "address":  "30 Example Tower",
+                                      "contact_name":  "Example Solicitor"
+                                  }
+                   },
+    "property":  {
+                     "address":  "11 Example Lane"
+                 },
+    "vendors":  {
+                    "names_joined":  "Example Vendor One"
+                },
+    "completion":  {
+                       "scheduled_date":  "2026-06-02"
+                   }
+}

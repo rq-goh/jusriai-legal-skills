@@ -1,0 +1,20 @@
+{
+    "expected":  "invalid",
+    "gates":  {
+                  "VAL-S08":  "passed",
+                  "VAL-S15":  "passed"
+              },
+    "expect_blocked":  [
+                           "CALC-009",
+                           "CALC-012",
+                           "CALC-013",
+                           "CALC-014",
+                           "CALC-015",
+                           "CALC-022"
+                       ],
+    "name":  "Missing prerequisite: no completion date",
+    "purpose":  "CALC-009 needs completion.scheduled_date. CALC-003 is SKIPPED because the date branch is selected but the date is absent, so the dependency is genuinely unsatisfied rather than legitimately authoritative. The block must propagate to the whole apportionment chain and the account total.",
+    "fixture":  "i01-missing-completion-date.json",
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "document":  "F050"
+}

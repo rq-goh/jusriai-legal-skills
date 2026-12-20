@@ -1,0 +1,9 @@
+﻿{
+    "name":  "Externally supplied CPF and lender figures remain inputs",
+    "fixture":  "f055-external-amounts-supplied.json",
+    "document":  "F055",
+    "phase":  "PRE_CALC",
+    "expected":  "valid",
+    "purpose":  "Both amounts arrive from the CPF Board and the lender and are accepted as inputs. Nothing computes, estimates or reconciles them, and no CPF accrued interest is calculated.",
+    "data":  "Synthetic only. No real client, address or identification data."
+}

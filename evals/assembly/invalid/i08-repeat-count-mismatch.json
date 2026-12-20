@@ -1,0 +1,98 @@
+{
+  "kind": "document",
+  "trace": {
+    "document_id": "SYNTHETIC",
+    "spec_block_id": "ROOT",
+    "canonical_fields": [],
+    "calculation_ids": [],
+    "validation_ids": [],
+    "rendering_primitive_ids": [],
+    "wording_source": "document_spec"
+  },
+  "order": 0,
+  "document_key": "synthetic-assembly",
+  "title": "Synthetic assembly test",
+  "base_styles": "test-base",
+  "spec_version": "phase5-test",
+  "matter_ref": "SYN-001",
+  "required_styles": [
+    "Normal"
+  ],
+  "sections": [
+    {
+      "kind": "section",
+      "trace": {
+        "document_id": "SYNTHETIC",
+        "spec_block_id": "SEC-01",
+        "canonical_fields": [],
+        "calculation_ids": [],
+        "validation_ids": [],
+        "rendering_primitive_ids": [],
+        "wording_source": "document_spec"
+      },
+      "order": 0,
+      "page_width": 11907,
+      "page_height": 16840,
+      "margin_top": 1440,
+      "margin_bottom": 1440,
+      "margin_left": 1440,
+      "margin_right": 1440,
+      "blocks": [
+        {
+          "kind": "resolved_repeat",
+          "trace": {
+            "document_id": "SYNTHETIC",
+            "spec_block_id": "SYN-REP-01",
+            "canonical_fields": [],
+            "calculation_ids": [],
+            "validation_ids": [],
+            "rendering_primitive_ids": [],
+            "wording_source": "document_spec"
+          },
+          "order": 0,
+          "collection_source": "vendors.entries",
+          "iterations": [
+            {
+              "index": 0,
+              "blocks": [
+                {
+                  "kind": "paragraph",
+                  "trace": {
+                    "document_id": "SYNTHETIC",
+                    "spec_block_id": "SYN-REP-01",
+                    "canonical_fields": [
+                      "vendors.entries[].name"
+                    ],
+                    "calculation_ids": [],
+                    "validation_ids": [],
+                    "rendering_primitive_ids": [],
+                    "wording_source": "document_spec"
+                  },
+                  "order": 0,
+                  "runs": [
+                    {
+                      "kind": "run",
+                      "trace": {
+                        "document_id": "SYNTHETIC",
+                        "spec_block_id": "SYN-REP-01",
+                        "canonical_fields": [
+                          "vendors.entries[].name"
+                        ],
+                        "calculation_ids": [],
+                        "validation_ids": [],
+                        "rendering_primitive_ids": [],
+                        "wording_source": "document_spec"
+                      },
+                      "order": 0,
+                      "text": "Vendor One"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

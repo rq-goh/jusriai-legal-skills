@@ -1,0 +1,40 @@
+{
+    "schema_version":  "1.0.0",
+    "matter":  {
+                   "reference":  "C002",
+                   "workflow":  "option_completed"
+               },
+    "option":  {
+                   "date":  "2026-08-01",
+                   "period_input_side":  "expiry_date",
+                   "expiry_date":  "2026-08-31",
+                   "fee_amount":  1000
+               },
+    "vendors":  {
+                    "entries":  [
+                                    {
+                                        "name":  "Example Vendor One",
+                                        "party_type":  "individual",
+                                        "address":  "10 Example Street\n#01-01"
+                                    }
+                                ]
+                },
+    "purchasers":  {
+                       "entries":  [
+                                       {
+                                           "name":  "Example Purchaser One",
+                                           "party_type":  "individual",
+                                           "id_type":  "nric",
+                                           "id_number":  "S0000001A",
+                                           "address":  "20 Example Avenue"
+                                       }
+                                   ]
+                   },
+    "deposit":  {
+                    "input_side":  "amount",
+                    "total_amount":  25000
+                },
+    "sale":  {
+                 "price_amount":  500000
+             }
+}

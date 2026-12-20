@@ -1,0 +1,11 @@
+{
+  "expect_conditions": {
+    "COND-F055-006": "FALSE"
+  },
+  "name": "ANSWERED false: JSON null",
+  "data": "Synthetic only. No real client, address or identification data.",
+  "purpose": "JSON null is not a valid canonical number under matter.schema.json. If schema validation is bypassed, ANSWERED still treats null as unanswered rather than truthy.",
+  "fixture": "answered-null-is-unanswered.json",
+  "expected": "invalid",
+  "document": "F055"
+}

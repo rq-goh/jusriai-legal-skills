@@ -1,0 +1,30 @@
+{
+    "expected":  "valid",
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "name":  "CALC-006/007 amount path, entered deposit preserved",
+    "expect_paths":  {
+                         "deposit.total_amount":  25000,
+                         "deposit.amount_payable_on_exercise":  24000,
+                         "deposit.percentage":  5
+                     },
+    "fixture":  "c007-deposit-amount-path-preserved.json",
+    "expect_preserved":  [
+                             "deposit.total_amount"
+                         ],
+    "document":  "F010",
+    "expect_availability":  {
+                                "deposit.total_amount":  "AUTHORITATIVE_INPUT_PRESENT",
+                                "deposit.percentage":  "DERIVED_BY_CALCULATION",
+                                "deposit.amount_payable_on_exercise":  "DERIVED_BY_CALCULATION"
+                            },
+    "purpose":  "DEPOSIT AMOUNT INPUT PATH. deposit.input_side = amount, so CALC-005 is SKIPPED_NOT_REQUIRED rather than failed. CALC-006 must still execute from the entered deposit.total_amount and must not block merely because CALC-005 did not run. CALC-007 then derives the reverse percentage without overwriting the entered total. Round-trips against c005: 5.00% of 500,000.00 and an entered 25,000.00 give the same three values.",
+    "expect_status":  {
+                          "CALC-005":  "SKIPPED_NOT_REQUIRED",
+                          "CALC-006":  "SUCCEEDED",
+                          "CALC-007":  "SUCCEEDED"
+                      },
+    "gates":  {
+                  "VAL-S08":  "passed",
+                  "VAL-S15":  "passed"
+              }
+}

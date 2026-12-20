@@ -1,0 +1,12 @@
+{
+    "expect_conditions":  {
+                              "COND-F010-001":  "FALSE",
+                              "COND-F010-003":  "TRUE"
+                          },
+    "name":  "F010 residential, landed",
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "purpose":  "The only combination that opens the Residential Property Act warranty: landed AND residential. GST is excluded.",
+    "fixture":  "f010-residential-landed.json",
+    "expected":  "valid",
+    "document":  "F010"
+}

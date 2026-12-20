@@ -1,0 +1,13 @@
+{
+    "schema_version": "1.0.0",
+    "completion": {
+        "period_input_side": "period",
+        "period_weeks": 12,
+        "scheduled_date": "2026-06-02"
+    },
+    "property": {
+        "use_type": "residential",
+        "building_type": "flat",
+        "occupancy": "vacant"
+    }
+}

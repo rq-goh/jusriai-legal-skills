@@ -1,0 +1,11 @@
+{
+    "data":  "Synthetic only. No real client, address or identification data.",
+    "name":  "wrong value type in the matter",
+    "expect_condition_errors":  [
+                                    "COND-F010-002"
+                                ],
+    "purpose":  "mcst.subject_to_mcst holds the string \"yes\" where the schema declares a boolean. Phase 1 would reject this; if that check is bypassed the evaluator must fail closed rather than coerce it to true.",
+    "fixture":  "i03-wrong-value-type.json",
+    "expected":  "invalid",
+    "document":  "F010"
+}
